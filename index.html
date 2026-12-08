@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" data-theme="dark">
 <head>
+  <link rel="manifest" href="./manifest.webmanifest">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0f1a">
@@ -391,9 +392,7 @@
     background: color-mix(in srgb, var(--anime-gold) 22%, transparent); color: var(--anime-gold-bright);
     box-shadow: var(--anime-glow-gold);
   }
-  .ph-xp { margin-top: 10px; }
-  .ph-xp .nums { display: flex; justify-content: space-between; font-size: .74rem; color: var(--text-dim); margin-bottom: 5px; }
-  .ph-xp .nums .cur { color: var(--text); font-weight: 700; }
+  /* ph-xp layout set with bar */
   .progress { height: 9px; background: var(--bg-elev-2); border-radius: 99px; overflow: hidden; position: relative; }
   .progress > span {
     display: block; height: 100%; border-radius: 99px; transition: width .6s ease;
@@ -1974,22 +1973,22 @@
   .progress-hero .ph-row { flex-direction: row; align-items: center; gap: 12px; }
   .progress-hero .ph-info { flex: 1; min-width: 0; text-align: left; }
   .ph-char { width: 84px; height: 84px; flex: 0 0 84px; }
-  .rank-line { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-bottom: 2px; }
+  .rank-line {
+    display: flex; align-items: baseline; gap: 6px; flex-wrap: nowrap;
+    margin-bottom: 2px; font-family: var(--font-display);
+  }
   .rank-line .lvl-lbl {
-    font-family: var(--font-display); font-size: 9px; color: var(--text-mute);
-    letter-spacing: .18em; text-transform: uppercase; font-weight: 600;
+    font-size: 13px; color: var(--text-dim);
+    letter-spacing: .06em; text-transform: uppercase; font-weight: 650;
   }
   .rank-line .level-num {
-    font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 1;
-    background: linear-gradient(135deg, var(--accent), var(--accent-4));
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent; color: transparent;
+    font-weight: 750; font-size: 15px; line-height: 1;
+    color: var(--text); letter-spacing: .02em;
   }
   .rank-line .rank-chip {
-    font-family: var(--font-display); font-size: 9px; font-weight: 700; color: var(--accent-3);
-    letter-spacing: .12em; text-transform: uppercase;
-    padding: 2px 8px; border: 1px solid rgba(103,232,249,.3); border-radius: 99px;
-    background: rgba(103,232,249,.08);
+    font-size: 13px; font-weight: 650; color: var(--text-dim);
+    letter-spacing: .04em; text-transform: uppercase;
+    padding: 0; border: 0; border-radius: 0; background: transparent;
   }
   .ph-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
   .ph-name .hello { color: var(--text-dim); font-weight: 400; font-size: 11px; }
@@ -1997,8 +1996,16 @@
     font-family: var(--font-mono); font-size: 8px; font-weight: 700;
     color: var(--text-mute); letter-spacing: .1em; text-transform: uppercase; margin-top: 8px;
   }
+  .ph-xp {
+    display: flex; align-items: center; gap: 10px; margin-top: 8px;
+  }
+  .ph-xp .nums {
+    display: flex; align-items: baseline; gap: 4px; flex: 0 0 auto;
+    font-size: .75rem; color: var(--text-dim); white-space: nowrap; margin: 0;
+  }
+  .ph-xp .nums .cur { color: var(--text); font-weight: 650; }
   .ph-xp .bar {
-    height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden;
+    flex: 1; min-width: 0; height: 6px; background: var(--surface-2); border-radius: 99px; overflow: hidden;
     box-shadow: inset 0 1px 2px rgba(0,0,0,.5);
   }
   .ph-xp .bar > span {
@@ -2232,7 +2239,7 @@
   .topbar .tb-btn { display: none; align-items: center; gap: 4px; color: var(--text-dim); font-weight: 600; font-size: 13px; }
   .topbar .tb-btn:active { transform: scale(.96); }
   body:not([data-page="today"]) .topbar .tb-back { display: flex; }
-  body:not([data-page="today"]) .topbar .tb-more { display: flex; font-size: 16px; line-height: 1; }
+  .topbar .tb-more { display: flex; font-size: 16px; line-height: 1; }
   body:not([data-page="today"]) .topbar .brand { position: absolute; left: 50%; transform: translateX(-50%); }
 body:not([data-page="today"]) .topbar .topbar-xp,
 body:not([data-page="today"]) .topbar .icon-btn { display: none; }
@@ -2284,24 +2291,48 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
   /* ===================== Fase 1 · Vida diaria ===================== */
   /* START NOW — ritual de arranque */
   .startnow-card {
-    position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px;
-    margin: 12px 0; padding: 16px 14px 14px; text-align: center; overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    display: flex; flex-direction: column; gap: 4px;
+    margin: 10px 0; padding: 10px 12px;
+    border: 1px solid var(--border);
     border-radius: var(--radius);
-    background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, var(--bg-elev)), color-mix(in srgb, #a855f7 14%, var(--bg-elev)));
+    background: var(--bg-elev);
+    text-align: left;
   }
-  .startnow-card::before {
-    content: ""; position: absolute; inset: -45%;
-    background: conic-gradient(from 0deg, transparent 0 72%, color-mix(in srgb, var(--accent-2) 22%, transparent) 86%, transparent);
-    animation: snSpin 7s linear infinite; opacity: .55; pointer-events: none;
+  .sn-eyebrow {
+    font-size: .68rem; letter-spacing: .08em; font-weight: 600;
+    color: var(--text-mute); text-transform: uppercase;
   }
-  @keyframes snSpin { to { transform: rotate(1turn); } }
-  .startnow-card > * { position: relative; }
-  .sn-eyebrow { font-size: .66rem; letter-spacing: .24em; font-weight: 800; color: var(--accent-2); }
-  .sn-title { font-size: 1.02rem; font-weight: 800; }
+  .sn-title { font-size: .88rem; font-weight: 650; color: var(--text); }
+  .sn-why {
+    font-size: .74rem; color: var(--text-dim); font-weight: 500;
+    line-height: 1.35;
+  }
+  .startnow-card.has-rec .sn-title { font-size: .9rem; font-weight: 650; }
+
   .sn-sub { font-size: .74rem; color: var(--text-dim); }
-  .sn-btn { margin-top: 8px; padding: 10px 22px; font-size: .9rem; }
+  .btn.sn-btn { margin-top: 6px; align-self: flex-start; padding: 5px 10px; font-size: .74rem; font-weight: 600; }
   .sn-task { margin-top: 6px; font-size: .7rem; color: var(--text-dim); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .qz-choices { display: flex; flex-direction: column; gap: 8px; }
+  .qz-choice {
+    text-align: left; padding: 10px 12px; border-radius: var(--radius);
+    border: 1px solid var(--border); background: var(--bg-elev-2);
+    font-size: .88rem; color: var(--text); cursor: pointer;
+  }
+  .qz-choice:hover { border-color: var(--accent); }
+  .qz-choice.correct { border-color: #34d399; background: color-mix(in srgb, #34d399 18%, var(--bg-elev)); }
+  .qz-choice.wrong { border-color: #f87171; background: color-mix(in srgb, #f87171 16%, var(--bg-elev)); }
+  .qz-choice:disabled { cursor: default; opacity: .95; }
+
+  .spend-alert {
+    margin: 10px 0 14px; padding: 10px 12px;
+    border: 1px solid color-mix(in srgb, #f87171 40%, var(--border));
+    border-radius: var(--radius);
+    background: color-mix(in srgb, #f87171 10%, var(--bg-elev));
+  }
+  .spend-alert .sa-title { font-size: .82rem; font-weight: 650; margin-bottom: 4px; }
+  .spend-alert .sa-item { font-size: .76rem; color: var(--text-dim); margin-top: 4px; }
+
 
   /* Energía — check-in de 1 toque */
   .energy-card { margin: 12px 0; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); }
@@ -2511,6 +2542,100 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
   .lg-st.undone { color: var(--text-dim); font-weight: 700; }
   .hd-rem { font-size: .64rem; color: var(--text-dim); }
   .rv-rem { font-size: .74rem; color: var(--text-dim); padding: 2px 0 12px; }
+
+  .pace-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: .66rem; font-weight: 800; letter-spacing: .04em;
+    text-transform: uppercase; padding: 3px 8px; border-radius: 99px;
+    border: 1px solid var(--border);
+  }
+  .pace-chip.ahead { color: var(--success); background: color-mix(in srgb, var(--success) 14%, transparent); border-color: color-mix(in srgb, var(--success) 35%, transparent); }
+  .pace-chip.onTrack { color: var(--accent-2); background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+  .pace-chip.behind { color: var(--danger); background: color-mix(in srgb, var(--danger) 14%, transparent); border-color: color-mix(in srgb, var(--danger) 35%, transparent); }
+  .pace-chip.none { color: var(--text-mute); }
+  .goal-stages { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; width: 100%; }
+  .goal-stage {
+    display: flex; align-items: center; gap: 8px; font-size: .78rem;
+    color: var(--text-dim); padding: 4px 0;
+  }
+  .goal-stage.done { color: var(--success); text-decoration: line-through; }
+  .goal-stage button.st-check {
+    width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--bg-elev-2); color: var(--text); flex: 0 0 auto; font-size: .7rem; cursor: pointer;
+  }
+  .goal-stage.done button.st-check { background: color-mix(in srgb, var(--success) 35%, transparent); border-color: var(--success); }
+
+
+  .task-steps { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
+  .task-step { display: flex; align-items: center; gap: 6px; font-size: .74rem; color: var(--text-dim); }
+  .task-step.done { color: var(--success); text-decoration: line-through; }
+  .task-step button.st-check {
+    width: 18px; height: 18px; border-radius: 5px; border: 1px solid var(--border);
+    background: var(--bg-elev-2); color: var(--text); flex: 0 0 auto; font-size: .65rem; cursor: pointer;
+  }
+  .task .act-tomorrow {
+    border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-dim);
+    border-radius: 8px; padding: 4px 6px; font-size: .66rem; font-weight: 700; cursor: pointer;
+  }
+  .abandoned-box {
+    margin-bottom: 14px; padding: 12px; border-radius: var(--radius);
+    border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent);
+    background: color-mix(in srgb, var(--warn) 10%, var(--bg-elev));
+  }
+  .abandoned-box .ab-title { font-weight: 800; font-size: .85rem; margin-bottom: 4px; }
+  .abandoned-box .ab-hint { font-size: .72rem; color: var(--text-mute); margin-bottom: 8px; }
+  .abandoned-box .ab-item { font-size: .8rem; padding: 4px 0; display: flex; justify-content: space-between; gap: 8px; }
+
+
+  .subj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .subj-card {
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 10px;
+  }
+  .subj-card .name { font-weight: 700; font-size: .86rem; }
+  .subj-card .meta { font-size: .7rem; color: var(--text-mute); margin-top: 4px; }
+  .subj-card .mastery { margin-top: 6px; height: 4px; background: var(--bg-elev-2); border-radius: 99px; overflow: hidden; }
+  .subj-card .mastery > span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--energy)); }
+  .card-row { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: .8rem; }
+  .acct-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .acct-row .amt { font-weight: 800; }
+  .acct-row.debt .amt { color: var(--danger); }
+
+
+  .budget-row { padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .budget-row .top { display: flex; justify-content: space-between; font-size: .82rem; font-weight: 700; }
+  .budget-row .bar { margin-top: 6px; height: 6px; background: var(--bg-elev-2); border-radius: 99px; overflow: hidden; }
+  .budget-row .bar > span { display: block; height: 100%; background: var(--accent); }
+  .budget-row.over .bar > span { background: var(--danger); }
+  .budget-row.over .top { color: var(--danger); }
+
+
+  .saving-row { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .saving-row .top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .saving-row .name { font-weight: 800; font-size: .86rem; }
+  .saving-row .meta { font-size: .72rem; color: var(--text-mute); margin-top: 2px; }
+  .saving-row .bar { margin-top: 8px; height: 7px; background: var(--bg-elev-2); border-radius: 99px; overflow: hidden; }
+  .saving-row .bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--success), var(--accent)); }
+  .saving-row .actions { display: flex; gap: 6px; margin-top: 8px; }
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .compare-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; }
+  .compare-box .v { font-size: 1.05rem; font-weight: 800; }
+  .compare-box .l { font-size: .68rem; color: var(--text-mute); margin-top: 2px; }
+  .compare-delta { margin-top: 8px; font-size: .8rem; font-weight: 700; }
+  .compare-delta.up { color: var(--danger); }
+  .compare-delta.down { color: var(--success); }
+
+
+  .backup-nudge {
+    margin: 8px 0 0; padding: 8px 10px; border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  }
+  .backup-nudge .bn-title { font-weight: 600; font-size: .78rem; color: var(--text-dim); }
+  .backup-nudge .bn-sub { font-size: .72rem; color: var(--text-mute); margin: 0; flex: 1 1 12rem; }
+  .backup-nudge .btn { padding: 5px 10px; font-size: .72rem; }
+
 </style>
 </head>
 <body data-page="today">
@@ -2536,22 +2661,13 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
     <div class="sync-indicator" id="sync-indicator" title="Modo local">
       <span class="dot-s"></span><span class="sync-txt">Local</span>
     </div>
-    <button class="tb-btn tb-more" id="tb-more" title="Más">⋯</button>
+    <button class="tb-btn tb-more" id="tb-more" title="Ajustes" data-i18n-title="settings.title">⋯</button>
   </div>
 </header>
 
 <main id="main-pages">  <!-- ---------- TODAY ---------- -->
   <section class="page" id="page-today">
-    <div class="setup-banner" id="setup-banner" style="display:none">
-      <span class="ic">⚙️</span>
-      <div>
-        <strong data-i18n="setup.title">Modo demo (localStorage)</strong><br>
-        <span data-i18n="setup.body">Los datos se guardan solo en este navegador. Conecta Supabase para sincronizar.</span>
-        <br><a href="#" id="setup-link" data-i18n="setup.link">Ver instrucciones →</a>
-      </div>
-    </div>
-
-    <!-- Hero de progreso (gamificación) — tarjeta del personaje (mockup mobile) -->
+    <!-- Perfil -->
     <div class="progress-hero" id="progress-hero" data-gamified>
       <div class="ph-row">
         <div class="ph-char" id="ph-char"></div>
@@ -2561,81 +2677,15 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
             <span class="level-num" id="ph-lvl">1</span>
             <span class="rank-chip" id="ph-rank">Novato</span>
           </div>
-          <div class="ph-name"><span class="hello" data-i18n="today.hello">Hola,</span> <span id="ph-warrior-name">Guerrero Dorado</span></div>
           <div class="ph-xp">
-            <div class="bar"><span id="ph-bar" style="width:0%"></span></div>
             <div class="nums"><span class="cur"><b id="ph-cur">0</b> XP</span><span class="tot" id="ph-need">/ 100</span></div>
+            <div class="bar"><span id="ph-bar" style="width:0%"></span></div>
           </div>
-          <div class="ph-pills">
-            <span class="streak-pill">🔥 <b id="ph-streak">0</b> <span data-i18n="today.days">días</span></span>
-            <span class="ph-state-chip" id="ph-state-chip" data-state="repose">Reposo</span>
-          </div>
-          <div class="ph-stage-tag" id="ph-stage-tag">ETAPA 1/5 · Guerrero Inicial</div>
         </div>
       </div>
     </div>
 
-    <div class="q-mini" id="mission-card">
-      <div class="lbl" data-i18n="today.mission">Misión de hoy</div>
-      <div class="txt" id="mission-txt" data-i18n-ph="today.missionPlaceholder">¿Qué vas a conseguir hoy?</div>
-    </div>
-
-    <div class="startnow-card" id="startnow-card">
-      <div class="sn-eyebrow">⚡ START NOW</div>
-      <div class="sn-title" data-i18n="startnow.title">¿Empezamos ya?</div>
-      <div class="sn-sub" data-i18n="startnow.sub">5 minutos. Solo empieza.</div>
-      <button class="btn sn-btn" id="btn-startnow">▶ <span data-i18n="startnow.cta">Empezar ahora</span></button>
-      <div class="sn-task" id="sn-task"></div>
-    </div>
-
-    <div class="section">
-      <div class="section-head"><h2 data-i18n="today.focus">Objetivo en foco</h2></div>
-      <div class="focus-card" id="focus-card">
-        <div class="label" data-i18n="today.noFocus">Sin objetivo activo</div>
-        <div class="title" id="focus-title">—</div>
-        <div class="progress"><span id="focus-bar" style="width:0%"></span></div>
-        <div class="meta"><span id="focus-pct">0%</span><span id="focus-next"></span></div>
-      </div>
-    </div>
-
-    <div class="energy-card">
-      <div class="section-head"><h2 data-i18n="energy.title">Energía</h2><span class="count" id="energy-moments"></span></div>
-      <div id="energy-body"></div>
-    </div>
-
-    <div class="section">
-      <div class="section-head">
-        <h2 data-i18n="today.tasks">Tareas de hoy</h2>
-        <span class="count" id="tasks-count">0</span>
-      </div>
-      <div id="task-list"></div>
-    </div>
-
-    <div class="section">
-      <div class="section-head">
-        <h2 data-i18n="today.habits">Hábitos de hoy</h2>
-        <span class="count" id="habits-count">0/0</span>
-      </div>
-      <div class="habit-row" id="habit-row"></div>
-    </div>
-
-    <div class="section">
-      <div class="section-head">
-        <h2 data-i18n="today.challenge">Desafío del día</h2>
-        <span class="count" id="today-challenge-streak"></span>
-      </div>
-      <div class="today-challenge" id="today-challenge"></div>
-    </div>
-
-    <div class="rv-mini" id="daily-review-card">
-      <span class="ic">🌙</span>
-      <div class="grow">
-        <div class="t" data-i18n="review.dailyTitle">Revisión del día</div>
-        <div class="d" id="rv-mini-state"></div>
-      </div>
-      <button class="btn" id="rv-mini-btn"></button>
-    </div>
-
+    <!-- Frase del día -->
     <div class="quote-card" id="quote-card">
       <span class="quote-mark">&ldquo;</span>
       <div class="quote-body">
@@ -2653,7 +2703,53 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
       </div>
     </div>
 
-    <div class="hint" data-i18n="today.hint">Toca un hábito para registrar · Toca el círculo para completar una tarea</div>
+    <!-- Desafío -->
+    <div class="section">
+      <div class="section-head">
+        <h2 data-i18n="today.challenge">Desafío del día</h2>
+        <span class="count" id="today-challenge-streak"></span>
+      </div>
+      <div class="today-challenge" id="today-challenge"></div>
+    </div>
+
+    <!-- Objetivo -->
+    <div class="section">
+      <div class="section-head"><h2 data-i18n="today.focus">Objetivo en foco</h2></div>
+      <div class="focus-card" id="focus-card">
+        <div class="label" data-i18n="today.noFocus">Sin objetivo activo</div>
+        <div class="title" id="focus-title">—</div>
+        <div class="progress"><span id="focus-bar" style="width:0%"></span></div>
+        <div class="meta"><span id="focus-pct">0%</span><span id="focus-next"></span></div>
+      </div>
+    </div>
+
+    <!-- Tareas -->
+    <div class="section">
+      <div class="section-head">
+        <h2 data-i18n="today.tasks">Tareas de hoy</h2>
+        <span class="count" id="tasks-count">0</span>
+      </div>
+      <div id="task-list"></div>
+    </div>
+
+    <!-- Hábitos -->
+    <div class="section">
+      <div class="section-head">
+        <h2 data-i18n="today.habits">Hábitos de hoy</h2>
+        <span class="count" id="habits-count">0/0</span>
+      </div>
+      <div class="habit-row" id="habit-row"></div>
+    </div>
+
+    <!-- Revisión -->
+    <div class="rv-mini" id="daily-review-card">
+      <span class="ic">🌙</span>
+      <div class="grow">
+        <div class="t" data-i18n="review.dailyTitle">Revisión del día</div>
+        <div class="d" id="rv-mini-state"></div>
+      </div>
+      <button class="btn" id="rv-mini-btn"></button>
+    </div>
   </section>
 
   <!-- ---------- GOALS ---------- -->
@@ -2692,11 +2788,22 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
     <div class="page-sub" data-i18n="learning.sub">Registra cada sesión de estudio</div>
     <div class="btn-row" style="margin-bottom:14px">
       <button class="btn" id="btn-add-learning" data-i18n="learning.add">+ Sesión de estudio</button>
+      <button class="btn ghost" id="btn-add-card" data-i18n="learning.addCard">+ Tarjeta</button>
+      <button class="btn ghost" id="btn-review-cards" data-i18n="learning.review">Repasar</button>
+      <button class="btn ghost" id="btn-quiz-cards" data-i18n="learning.quiz">Quiz</button>
     </div>
     <div class="stats-grid">
       <div class="stat-box"><div class="v" id="learn-total">0</div><div class="l" data-i18n="learning.totalSessions">Sesiones</div></div>
       <div class="stat-box"><div class="v" id="learn-min">0</div><div class="l" data-i18n="learning.totalMinutes">Minutos</div></div>
       <div class="stat-box"><div class="v" id="learn-streak">0</div><div class="l" data-i18n="learning.dayStreak">Días seguidos</div></div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h2 data-i18n="learning.subjects">Materias</h2></div>
+      <div id="learn-subjects"></div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h2 data-i18n="learning.cards">Tarjetas</h2><span class="tag" id="learn-cards-due"></span></div>
+      <div id="learn-cards-list"></div>
     </div>
     <div id="learning-list"></div>
   </section>
@@ -2871,6 +2978,38 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
     <div class="page-sub" data-i18n="finance.sub">Tus ingresos y gastos de un vistazo</div>
 
     <div class="finance-summary" id="finance-summary"></div>
+    <div id="finance-alerts"></div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2 data-i18n="finance.accounts">Cuentas</h2>
+        <button class="btn ghost" id="btn-account-add" data-i18n="finance.addAccount">+ Cuenta</button>
+      </div>
+      <div id="finance-accounts"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2 data-i18n="finance.budgets">Presupuestos</h2>
+        <button class="btn ghost" id="btn-budget-add" data-i18n="finance.addBudget">+ Presupuesto</button>
+      </div>
+      <div id="finance-budgets"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2 data-i18n="finance.savings">Ahorro</h2>
+        <button class="btn ghost" id="btn-saving-add" data-i18n="finance.addSaving">+ Meta de ahorro</button>
+      </div>
+      <div id="finance-savings"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2 data-i18n="finance.monthCompare">Comparativa mensual</h2>
+      </div>
+      <div id="finance-compare"></div>
+    </div>
 
     <div class="section">
       <div class="section-head">
@@ -2906,6 +3045,9 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
       </div>
       <div class="field"><label data-i18n="focus.task">Tarea (opcional)</label>
         <select id="fx-task" style="width:100%;max-width:100%;padding:9px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-elev-2);color:var(--text);font:inherit"></select>
+      </div>
+      <div class="field"><label data-i18n="focus.goal">Objetivo (opcional)</label>
+        <select id="fx-goal" style="width:100%;max-width:100%;padding:9px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-elev-2);color:var(--text);font:inherit"></select>
       </div>
       <div class="field"><label data-i18n="focus.subjectLabel">Tema libre (opcional)</label>
         <input type="text" id="fx-subject-input" data-i18n-ph="focus.subjectPh" placeholder="¿En qué te concentras?">
@@ -3122,6 +3264,15 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
     </div>
 
     <div class="section">
+      <div class="section-head"><h2 data-i18n="settings.install">Instalar / offline</h2></div>
+      <div class="field"><small data-i18n="settings.installHint" style="display:block;margin-bottom:10px">En el navegador: menú → «Añadir a pantalla de inicio». Offline usa el service worker local (sw.js).</small></div>
+      <div class="btn-row">
+        <button class="btn ghost" id="btn-sw-status" type="button" data-i18n="settings.swCheck">Comprobar offline</button>
+      </div>
+      <div id="sw-status" style="font-size:.74rem;color:var(--text-dim);margin-top:6px"></div>
+    </div>
+
+    <div class="section">
       <div class="section-head"><h2 data-i18n="settings.backup">Copia de seguridad</h2></div>
       <div class="field"><small data-i18n="settings.backupHint" style="display:block;margin-bottom:10px">Exporta todos tus datos en un archivo JSON o restaura una copia anterior. Recomendado antes de cada actualización.</small></div>
       <div class="btn-row">
@@ -3231,7 +3382,9 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
         <button data-v="3" class="active">3</button><button data-v="4">4</button><button data-v="5">5</button>
       </div>
     </div>
+    <div class="field"><label data-i18n="goalform.start">Fecha de inicio</label><input id="g-start" type="date"></div>
     <div class="field"><label data-i18n="goalform.date">Fecha objetivo (opcional)</label><input id="g-date" type="date"></div>
+    <div class="field"><label data-i18n="goalform.stages">Etapas (una por línea)</label><textarea id="g-stages" rows="4" data-i18n-ph="goalform.stagesHint" placeholder="tuck planche&#10;advanced tuck&#10;straddle&#10;full"></textarea></div>
     <div class="btn-row">
       <button class="btn ghost" data-close data-i18n="goalform.cancel">Cancelar</button>
       <button class="btn full" id="g-save" data-i18n="goalform.save">Guardar</button>
@@ -3278,6 +3431,9 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
         <button data-v="#06b6d4" style="background:#06b6d4"></button>
       </div>
     </div>
+    <div class="field"><label data-i18n="habitform.goal">Vincular a objetivo</label>
+      <select id="h-goal" style="width:100%;padding:9px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-elev-2);color:var(--text);font:inherit"></select>
+    </div>
     <div class="btn-row">
       <button class="btn ghost" data-close data-i18n="habitform.cancel">Cancelar</button>
       <button class="btn full" id="h-save" data-i18n="habitform.save">Guardar</button>
@@ -3291,6 +3447,7 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
     <h3 id="task-form-title" data-i18n="taskform.titleNew">Nueva tarea</h3>
     <div class="field"><label data-i18n="taskform.title">Título</label><input id="t-title" type="text"></div>
     <div class="field"><label data-i18n="taskform.notes">Notas (opcional)</label><textarea id="t-notes"></textarea></div>
+    <div class="field"><label data-i18n="taskform.steps">Pasos (uno por línea)</label><textarea id="t-steps" rows="3" data-i18n-ph="taskform.stepsHint" placeholder="paso 1&#10;paso 2"></textarea></div>
     <div class="field"><label data-i18n="taskform.priority">Prioridad</label>
       <div class="chips" id="t-prio">
         <button data-v="1">🔥 1</button><button data-v="2">2</button>
@@ -3315,6 +3472,18 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
     <div class="field"><label data-i18n="learning.subject">Materia / tema</label><input id="l-subject" type="text" placeholder="Ej. Inglés, Piano, React..."></div>
     <div class="field"><label data-i18n="learning.minutes">Minutos</label><input id="l-minutes" type="number" min="1" value="30"></div>
     <div class="field"><label data-i18n="learning.notes">Notas (opcional)</label><textarea id="l-notes"></textarea></div>
+    <div class="field"><label data-i18n="learning.mastery">Dominio (1-5)</label>
+      <div class="chips" id="l-mastery">
+        <button data-v="1">1</button><button data-v="2">2</button>
+        <button data-v="3" class="active">3</button><button data-v="4">4</button><button data-v="5">5</button>
+      </div>
+    </div>
+    <div class="field"><label data-i18n="learning.linkGoal">Vincular a objetivo</label>
+      <select id="l-goal" style="width:100%;padding:9px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-elev-2);color:var(--text);font:inherit"></select>
+    </div>
+    <div class="field"><label data-i18n="learning.linkProject">Vincular a proyecto</label>
+      <select id="l-project" style="width:100%;padding:9px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-elev-2);color:var(--text);font:inherit"></select>
+    </div>
     <div class="btn-row">
       <button class="btn ghost" data-close data-i18n="learning.cancel">Cancelar</button>
       <button class="btn full" id="l-save" data-i18n="learning.save">Registrar</button>
@@ -3323,6 +3492,100 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
 </div>
 
 <!-- ===================== Modal: Knowledge form (Fase 3) ===================== -->
+
+<div class="overlay" id="overlay-card">
+  <div class="sheet">
+    <h3 data-i18n="learning.addCard">+ Tarjeta</h3>
+    <div class="field"><label data-i18n="learning.subject">Materia / tema</label><input id="c-subject" type="text"></div>
+    <div class="field"><label data-i18n="learning.front">Frente</label><textarea id="c-front" rows="2"></textarea></div>
+    <div class="field"><label data-i18n="learning.back">Dorso</label><textarea id="c-back" rows="2"></textarea></div>
+    <div class="btn-row">
+      <button class="btn ghost" data-close>Cancelar</button>
+      <button class="btn full" id="c-save">Guardar</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="overlay-card-review">
+  <div class="sheet">
+    <h3 data-i18n="learning.review">Repasar</h3>
+    <div id="cr-subject" class="tag" style="margin-bottom:8px"></div>
+    <div id="cr-front" style="font-size:1.1rem;font-weight:700;margin-bottom:12px"></div>
+    <div id="cr-back" style="display:none;font-size:1rem;color:var(--text-dim);margin-bottom:12px;white-space:pre-wrap"></div>
+    <div class="btn-row" id="cr-actions">
+      <button class="btn full" id="cr-reveal" data-i18n="learning.reveal">Mostrar</button>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="overlay" id="overlay-card-quiz">
+  <div class="sheet">
+    <h3 data-i18n="learning.quiz">Quiz</h3>
+    <div id="qz-progress" class="tag" style="margin-bottom:8px"></div>
+    <div id="qz-subject" class="tag" style="margin-bottom:8px"></div>
+    <div id="qz-front" style="font-size:1.1rem;font-weight:700;margin-bottom:14px"></div>
+    <div id="qz-choices" class="qz-choices"></div>
+    <div id="qz-feedback" style="display:none;margin-top:10px;font-size:.85rem"></div>
+    <div class="btn-row" style="margin-top:12px">
+      <button class="btn ghost" id="qz-close" data-i18n="common.close">Cerrar</button>
+      <button class="btn full" id="qz-next" style="display:none" data-i18n="learning.quizNext">Siguiente</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay-saving">
+  <div class="sheet">
+    <h3 data-i18n="finance.addSaving">+ Meta de ahorro</h3>
+    <div class="field"><label data-i18n="finance.savingName">Meta</label><input id="sv-name" type="text"></div>
+    <div class="field"><label data-i18n="finance.savingTarget">Objetivo</label><input id="sv-target" type="number" step="0.01" min="0" value="500"></div>
+    <div class="field"><label data-i18n="finance.savingSaved">Ahorrado</label><input id="sv-saved" type="number" step="0.01" min="0" value="0"></div>
+    <div class="field"><label data-i18n="finance.savingDeadline">Fecha (opcional)</label><input id="sv-date" type="date"></div>
+    <div class="btn-row">
+      <button class="btn ghost" data-close>Cancelar</button>
+      <button class="btn full" id="sv-save">Guardar</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="overlay-saving-add">
+  <div class="sheet">
+    <h3 data-i18n="finance.savingAdd">Añadir ahorro</h3>
+    <div class="field"><label data-i18n="finance.savingSaved">Ahorrado</label><input id="sv-add-amt" type="number" step="0.01" min="0" value="10"></div>
+    <div class="btn-row">
+      <button class="btn ghost" data-close>Cancelar</button>
+      <button class="btn full" id="sv-add-save">Guardar</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="overlay-budget">
+  <div class="sheet">
+    <h3 data-i18n="finance.addBudget">+ Presupuesto</h3>
+    <div class="field"><label data-i18n="finance.budgetCat">Categoría</label><input id="bg-cat" type="text" placeholder="comida, transporte..."></div>
+    <div class="field"><label data-i18n="finance.budgetLimit">Límite</label><input id="bg-limit" type="number" step="0.01" min="0" value="100"></div>
+    <div class="btn-row">
+      <button class="btn ghost" data-close>Cancelar</button>
+      <button class="btn full" id="bg-save">Guardar</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="overlay-account">
+  <div class="sheet">
+    <h3 data-i18n="finance.addAccount">+ Cuenta</h3>
+    <div class="field"><label data-i18n="finance.accountName">Nombre</label><input id="ac-name" type="text"></div>
+    <div class="field"><label data-i18n="finance.accountBal">Saldo</label><input id="ac-bal" type="number" step="0.01" value="0"></div>
+    <div class="field"><label data-i18n="finance.accountType">Tipo</label>
+      <div class="seg" id="ac-type">
+        <button data-v="bank" class="active" data-i18n="finance.bank">Banco</button>
+        <button data-v="cash" data-i18n="finance.cash">Efectivo</button>
+        <button data-v="debt" data-i18n="finance.debt">Deuda</button>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn ghost" data-close>Cancelar</button>
+      <button class="btn full" id="ac-save">Guardar</button>
+    </div>
+  </div>
+</div>
 <div class="overlay" id="overlay-knowledge">
   <div class="sheet">
     <h3 data-i18n="knowledge.formTitle">Nueva nota</h3>
@@ -3384,6 +3647,9 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
       </div>
     </div>
     <div class="field"><label data-i18n="journal.text">¿Cómo ha ido el día?</label><textarea id="j-text" style="min-height:120px"></textarea></div>
+    <div class="field"><label data-i18n="journal.helped">¿Qué te ha motivado o ayudado?</label><textarea id="j-helped" rows="2"></textarea></div>
+    <div class="field"><label data-i18n="journal.blocked">¿Qué te ha frenado?</label><textarea id="j-blocked" rows="2"></textarea></div>
+    <div class="field"><label data-i18n="journal.lesson">Aprendizaje o error del día</label><textarea id="j-lesson" rows="2"></textarea></div>
     <div class="btn-row">
       <button class="btn ghost" data-close data-i18n="journal.cancel">Cancelar</button>
       <button class="btn full" id="j-save" data-i18n="journal.save">Guardar</button>
@@ -3398,6 +3664,8 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
     <div class="field"><label data-i18n="projects.name">Nombre</label><input id="p-name" type="text" placeholder="Ej. Lanzar blog personal"></div>
     <div class="field"><label data-i18n="projects.desc">Descripción</label><textarea id="p-desc"></textarea></div>
     <div class="field"><label data-i18n="projects.target">Fecha objetivo</label><input id="p-date" type="date"></div>
+    <div class="field"><label data-i18n="projects.stages">Etapas (una por línea)</label><textarea id="p-stages" rows="4" data-i18n-ph="projects.stagesHint" placeholder="Investigar&#10;Prototipo&#10;Publicar"></textarea></div>
+    <div class="field"><label data-i18n="projects.resources">Recursos (opcional)</label><textarea id="p-resources" rows="2" placeholder="tiempo, herramientas, enlaces…"></textarea></div>
     <div class="btn-row">
       <button class="btn ghost" data-close data-i18n="projects.cancel">Cancelar</button>
       <button class="btn full" id="p-save" data-i18n="projects.save">Crear</button>
@@ -3875,7 +4143,7 @@ const I18N = {
     "today.focus":"Objetivo en foco","today.noFocus":"Sin objetivo activo","today.habits":"Hábitos","today.tasks":"Tareas",
     "today.challenge":"Desafío del día","today.challengeStreak":"racha","today.challengeDone":"Desafío completado","today.challengeDoIt":"Lo hice","today.challengeSkip":"Saltar","today.challengeAnother":"Otro desafío","today.challengeTryAnother":"Intentar otro",
     "today.hint":"Toca un hábito para registrar · Toca el círculo para completar una tarea",
-    "today.hello":"Hola,","today.days":"días","today.priorityProject":"Proyecto prioritario","today.milestones":"hitos","today.mission":"Misión de hoy",
+    "today.hello":"Hola,","today.days":"días","today.priorityProject":"Proyecto prioritario","today.milestones":"hitos","today.mission":"Misión de hoy","today.backupNudge":"Exporta una copia de seguridad","today.backupNudgeSub":"Tu vida está solo en este navegador. Guarda un JSON antes de borrar datos o cambiar de dispositivo.","today.backupNow":"Descargar copia",
     "today.missionPlaceholder":"¿Qué vas a conseguir hoy?","today.missionEdit":"Toca para editar tu misión",
     "today.goodMorning":"Buenos días","today.goodAfternoon":"Buenas tardes","today.goodEvening":"Buenas noches",
     "today.tasksDone":"tareas completadas","today.habitsDone":"hábitos completados","today.whatToday":"¿Qué quieres conseguir hoy?",
@@ -3884,22 +4152,22 @@ const I18N = {
     "settings.quote":"Frase del día","settings.quoteHint":"Una frase motivadora cada día en la página Hoy",
     "settings.quoteCats":"Categorías","settings.quoteCatsHint":"Elige qué tipos de frases ver",
     "quote.cat.anime_long":"Anime (estilo superación)","quote.cat.philosopher_long":"Filósofos (dominio público)","quote.cat.original_long":"Originales (IA)",
-    "goals.title":"Objetivos","goals.sub":"Convierte cada meta en acciones diarias","goals.add":"+ Nuevo objetivo",
+    "goals.title":"Objetivos","goals.sub":"Convierte cada meta en acciones diarias","goals.add":"+ Nuevo objetivo","pace.ahead":"Adelante","pace.onTrack":"Al día","pace.behind":"Retraso","pace.none":"Sin plazo","pace.expected":"Esperado {n}%","pace.stages":"{done}/{total} etapas","pace.review":"Ritmo de objetivos",
     "goals.empty":"Aún no tienes objetivos.","goals.emptyCta":"Crea tu primer objetivo","goals.complete":"Completar","goals.reopen":"Reabrir",
     "tasks.title":"Tareas","tasks.sub":"Todas tus tareas, ordenadas por prioridad","tasks.add":"+ Nueva tarea",
     "tasks.empty":"No hay tareas. Añade la primera.",
     "habits.title":"Hábitos","habits.sub":"Pequeñas acciones repetidas construyen grandes cambios","habits.add":"+ Nuevo hábito",
     "habits.empty":"Aún no tienes hábitos.","habits.streak":"racha","habits.today":"Hoy","habits.currentStreak":"Racha actual",
     "habits.bestStreak":"Mejor racha","habits.totalDays":"Días totales","habits.last28days":"Últimos 28 días","habits.detail":"Ver detalle",
-    "learning.title":"Aprendizaje","learning.sub":"Registra cada sesión de estudio","learning.add":"+ Sesión de estudio",
+    "learning.title":"Aprendizaje","learning.sub":"Registra cada sesión de estudio","learning.add":"+ Sesión de estudio","learning.mastery":"Dominio (1-5)","learning.linkGoal":"Vincular a objetivo","learning.linkProject":"Vincular a proyecto","learning.subjects":"Materias","learning.cards":"Tarjetas","learning.addCard":"+ Tarjeta","learning.review":"Repasar","learning.front":"Frente","learning.back":"Dorso","learning.reveal":"Mostrar","learning.again":"Otra vez","learning.good":"Bien","learning.due":"{n} pendientes","learning.noDue":"Nada que repasar","learning.quiz":"Quiz","learning.quizNext":"Siguiente","learning.quizNeed":"Necesitas al menos 2 tarjetas","learning.quizProgress":"{i}/{n}","learning.quizCorrect":"Correcto","learning.quizWrong":"Era: {a}","finance.spendAlerts":"Gastos poco habituales","finance.spendAlertItem":"{cat}: {amount} (media {avg})","common.close":"Cerrar","finance.accounts":"Cuentas","finance.addAccount":"+ Cuenta","finance.netWorth":"Patrimonio","finance.accountName":"Nombre","finance.accountBal":"Saldo","finance.accountType":"Tipo","finance.cash":"Efectivo","finance.bank":"Banco","finance.debt":"Deuda","finance.budgets":"Presupuestos","finance.addBudget":"+ Presupuesto","finance.budgetLimit":"Límite","finance.budgetCat":"Categoría","finance.budgetUsed":"{used} / {limit}","finance.overBudget":"Pasado","finance.savings":"Ahorro","finance.addSaving":"+ Meta de ahorro","finance.savingName":"Meta","finance.savingTarget":"Objetivo","finance.savingSaved":"Ahorrado","finance.savingDeadline":"Fecha (opcional)","finance.savingAdd":"Añadir ahorro","finance.monthCompare":"Comparativa mensual","finance.thisMonth":"Este mes","finance.lastMonth":"Mes pasado","finance.deltaSpend":"Cambio en gasto",
     "learning.totalSessions":"Sesiones","learning.totalMinutes":"Minutos","learning.dayStreak":"Días seguidos","learning.empty":"Aún no has registrado sesiones.",
     "learning.formTitle":"Sesión de estudio","learning.subject":"Materia / tema","learning.minutes":"Minutos","learning.notes":"Notas (opcional)",
     "learning.cancel":"Cancelar","learning.save":"Registrar","learning.min":"min",
     "journal.title":"Diario","journal.sub":"Reflexiona sobre tu día","journal.add":"+ Nueva entrada","journal.empty":"Tu diario está vacío.",
-    "journal.formTitle":"Nueva entrada","journal.mood":"Estado de ánimo","journal.text":"¿Cómo ha ido el día?","journal.cancel":"Cancelar","journal.save":"Guardar",
+    "journal.formTitle":"Nueva entrada","journal.mood":"Estado de ánimo","journal.text":"¿Cómo ha ido el día?","journal.helped":"¿Qué te ha motivado o ayudado?","journal.blocked":"¿Qué te ha frenado?","journal.lesson":"Aprendizaje o error del día","journal.cancel":"Cancelar","journal.save":"Guardar",
     "projects.title":"Proyectos","projects.sub":"Emprendimientos más grandes que un objetivo","projects.add":"+ Nuevo proyecto",
     "projects.empty":"Aún no tienes proyectos.","projects.complete":"Completar","projects.reopen":"Reabrir",
-    "projects.formTitle":"Nuevo proyecto","projects.name":"Nombre","projects.desc":"Descripción","projects.target":"Fecha objetivo",
+    "projects.formTitle":"Nuevo proyecto","projects.name":"Nombre","projects.desc":"Descripción","projects.target":"Fecha objetivo","projects.stages":"Etapas (una por línea)","projects.stagesHint":"Investigar\nPrototipo\nPublicar","projects.resources":"Recursos (opcional)",
     "projects.cancel":"Cancelar","projects.save":"Crear","projects.active":"Activo","projects.done":"Completado",
     "progress.title":"Personaje","progress.sub":"Tu evolución, visualizada","progress.level":"Nivel","progress.totalXp":"XP total",
     "progress.currentStreak":"Racha","progress.study":"Estudio","progress.attributes":"Atributos",
@@ -3941,11 +4209,11 @@ const I18N = {
     "settings.showStats":"Mostrar estadísticas","settings.showStatsHint":"Resumen numérico en el progreso",
     "settings.supabase":"Cuenta","settings.supabaseHint":"Inicia sesión para sincronizar entre dispositivos.",
     "settings.account":"Cuenta","settings.supabaseUrl":"URL","settings.supabaseKey":"Clave anónima","settings.save":"Guardar","settings.reset":"Borrar datos demo",
-    "settings.backup":"Copia de seguridad","settings.backupHint":"Exporta todos tus datos en un archivo JSON o restaura una copia anterior. Recomendado antes de cada actualización.","settings.backupExport":"Exportar copia","settings.backupImport":"Importar copia","settings.backupImportConfirm":"¿Restaurar esta copia? Se reemplazarán TODOS los datos actuales de este navegador.","settings.backupOk":"Copia restaurada correctamente","settings.backupInvalid":"El archivo no es una copia válida de LifeOS",
+    "settings.install":"Instalar / offline","settings.installHint":"En el navegador: menú → «Añadir a pantalla de inicio». Offline usa el service worker local (sw.js).","settings.swCheck":"Comprobar offline","settings.swOk":"Service worker: {s}","settings.swMissing":"Service worker no registrado aún. Recarga la página.","settings.swNo":"Este navegador no permite service workers.","settings.backup":"Copia de seguridad","settings.backupHint":"Exporta todos tus datos en un archivo JSON o restaura una copia anterior. Recomendado antes de cada actualización.","settings.backupExport":"Exportar copia","settings.backupImport":"Importar copia","settings.backupImportConfirm":"¿Restaurar esta copia? Se reemplazarán TODOS los datos actuales de este navegador.","settings.backupOk":"Copia restaurada correctamente","settings.backupInvalid":"El archivo no es una copia válida de LifeOS",
     "nav.focus":"Concentración","nav.reviews":"Revisiones",
-    "startnow.title":"¿Empezamos ya?","startnow.sub":"5 minutos. Solo empieza.","startnow.cta":"Empezar ahora","startnow.free":"Sin tareas pendientes — concentración libre",
+    "startnow.title":"¿Empezamos ya?","startnow.sub":"5 minutos. Solo empieza.","startnow.cta":"Empezar ahora","startnow.free":"Sin tareas pendientes — concentración libre","startnow.eyebrow":"EMPIEZA AQUÍ","startnow.freeTitle":"Concentración libre","startnow.whyPriority":"Prioridad alta de hoy","startnow.whyGoal":"Impacta tu objetivo","startnow.whyEnergy":"Encaja con tu energía de ahora","startnow.whyHabit":"Hábito pendiente de hoy","startnow.whyTime":"Cabe en el tiempo que tienes","startnow.whyFree":"Nada pendiente: empieza igual","startnow.whyOverdue":"Va con retraso","startnow.minutes":"{n} min","startnow.ctaStart":"Empezar · {n} min",
     "energy.title":"Energía","energy.ask":"¿Cómo va tu energía ahora?","energy.logged":"Nivel registrado — toca para actualizarlo","energy.l1":"Muy baja","energy.l2":"Baja","energy.l3":"Normal","energy.l4":"Alta","energy.l5":"A tope","energy.today":"hoy","energy.moment.morning":"mañana","energy.moment.midday":"tarde","energy.moment.evening":"noche",
-    "focus.title":"Concentración","focus.sub":"Sesiones de foco con timer inmersivo","focus.newSession":"Nueva sesión","focus.duration":"Duración","focus.task":"Tarea (opcional)","focus.subjectLabel":"Tema libre (opcional)","focus.subjectPh":"¿En qué te concentras?","focus.start":"▶ Iniciar concentración","focus.startNow":"START NOW","focus.freeSubject":"Concentración libre","focus.modeFocus":"Concentración","focus.modeBreak":"Descanso","focus.pause":"Pausar","focus.resume":"Reanudar","focus.stop":"Terminar","focus.sessionDone":"¡Sesión completada!","focus.breakDone":"Descanso terminado","focus.keepGoing":"Seguir 20 min más","focus.markDone":"Marcar tarea hecha","focus.backFocus":"Volver a concentrarme","focus.takeBreak":"Descanso 5 min","focus.another":"Otra sesión","focus.exit":"Salir","focus.statToday":"hoy","focus.stat7":"7 días","focus.statTotal":"sesiones","focus.history":"Sesiones recientes","focus.empty":"Aún no hay sesiones. La primera está a un toque.",
+    "focus.title":"Concentración","focus.sub":"Sesiones de foco con timer inmersivo","focus.newSession":"Nueva sesión","focus.duration":"Duración","focus.task":"Tarea (opcional)","focus.goal":"Objetivo (opcional)","focus.subjectLabel":"Tema libre (opcional)","focus.subjectPh":"¿En qué te concentras?","focus.start":"▶ Iniciar concentración","focus.startNow":"START NOW","focus.freeSubject":"Concentración libre","focus.modeFocus":"Concentración","focus.modeBreak":"Descanso","focus.pause":"Pausar","focus.resume":"Reanudar","focus.stop":"Terminar","focus.sessionDone":"¡Sesión completada!","focus.breakDone":"Descanso terminado","focus.keepGoing":"Seguir 20 min más","focus.markDone":"Marcar tarea hecha","focus.backFocus":"Volver a concentrarme","focus.takeBreak":"Descanso 5 min","focus.another":"Otra sesión","focus.exit":"Salir","focus.statToday":"hoy","focus.stat7":"7 días","focus.statTotal":"sesiones","focus.history":"Sesiones recientes","focus.empty":"Aún no hay sesiones. La primera está a un toque.",
     "review.title":"Revisiones","review.sub":"Diaria, semanal y mensual — guiadas","review.history":"Historial","review.empty":"Sin revisiones todavía.","review.dailyTitle":"Revisión del día","review.doneToday":"Hecha ✓","review.pendingToday":"Cierra el día con 1 minuto de reflexión","review.doIt":"Hacer","review.chipDone":"Hecha","review.chipPend":"Pendiente","review.kind.daily":"Diaria","review.kind.weekly":"Semanal","review.kind.monthly":"Mensual","review.save":"Guardar revisión","review.tasksCreated":"Tareas creadas","review.taskPh":"Tarea para la semana…","review.sum.tasks":"tareas","review.sum.learn":"estudio",
     "review.q.win":"¿Qué ha ido bien hoy?","review.q.learned":"¿Qué has aprendido?","review.q.tomorrow":"¿Lo más importante de mañana?","review.q.rating":"¿Cómo puntuarías el día?","review.q.winWeek":"¿Qué ha ido bien esta semana?","review.q.obstacle":"¿Qué te ha frenado?","review.q.nextFocus":"¿Cuál es tu foco de la semana que viene?","review.q.tasks":"Tareas para la semana que viene (se crean solas)","review.q.ratingWeek":"¿Cómo puntuarías la semana?","review.q.highlights":"¿Qué logros destacas este mes?","review.q.obstacleMonth":"¿Qué te ha frenado este mes?","review.q.nextFocusMonth":"¿Qué quieres priorizar el mes que viene?","review.q.ratingMonth":"¿Cómo puntuarías el mes?",
     "review.a.win":"Lo mejor","review.a.learned":"Aprendido","review.a.tomorrow":"Mañana","review.a.rating":"Puntuación","review.a.obstacle":"Obstáculo","review.a.nextFocus":"Próximo foco","review.a.highlights":"Logros",
@@ -3960,7 +4228,7 @@ const I18N = {
     "analysis.energy":"Energía por momento","analysis.energyInsight":"Tu energía media más alta es por la {f} ({v}/5). Protege ese momento para lo importante.","analysis.energyEmpty":"Registra tu energía en 3 momentos distintos para ver el patrón.",
     "analysis.tasks":"Energía × tareas","analysis.tasksInsight":"En días de energía alta completas el {a}% de tus tareas, frente al {b}% en días bajos: {d} puntos más.","analysis.tasksInsightNeg":"Sorprendente: completas más tareas en días de energía baja ({b}% frente a {a}%). Merece una revisión.","analysis.tasksEmpty":"Necesitas tareas en al menos 2 días de energía alta y 2 de baja.",
     "analysis.focus":"Energía × foco","analysis.focusInsight":"En días de energía alta concentras {a} min de media ({d} min más que en días bajos).","analysis.focusInsightNeg":"Tu foco se sostiene igual con energía baja: {a} min de media frente a {b}.","analysis.focusEmpty":"Necesitas foco en 2 días de energía alta y 2 de baja.",
-    "analysis.energyHigh":"Energía alta","analysis.energyLow":"Energía baja",
+    "analysis.energyHigh":"Energía alta","analysis.energyLow":"Energía baja","analysis.finance":"Evolución económica","analysis.financeEmpty":"Añade ingresos y gastos para ver la evolución.","analysis.spend":"gasto","analysis.income":"ingreso","analysis.financeInsightUp":"Gastaste {d}€ más que el mes pasado.","analysis.financeInsightDown":"Gastaste {d}€ menos que el mes pasado.",
     "kn.linkTo":"Vincular nota","kn.noResults":"Sin resultados para esa búsqueda","kn.noCandidates":"Todavía no hay nada que vincular",
     "theme.light":"Claro","theme.dark":"Oscuro","theme.system":"Sistema",
     "setup.title":"Modo local (sin sincronizar)","setup.body":"Los datos se guardan solo en este navegador. Inicia sesión para sincronizar entre dispositivos.",
@@ -3981,12 +4249,12 @@ const I18N = {
     "quickadd.cancel":"Cancelar","quickadd.save":"Añadir",
     "goalform.titleNew":"Nuevo objetivo","goalform.title":"Título","goalform.desc":"Descripción","goalform.type":"Tipo",
     "goalform.outcome":"Resultado","goalform.process":"Proceso","goalform.habitgoal":"Hábito","goalform.priority":"Prioridad",
-    "goalform.date":"Fecha objetivo (opcional)","goalform.cancel":"Cancelar","goalform.save":"Guardar",
+    "goalform.date":"Fecha objetivo (opcional)","goalform.start":"Fecha de inicio","goalform.stages":"Etapas (una por línea)","goalform.stagesHint":"Ej: tuck planche · advanced tuck · straddle · full","goalform.cancel":"Cancelar","goalform.save":"Guardar",
     "habitform.titleNew":"Nuevo hábito","habitform.name":"Nombre","habitform.emoji":"Emoji","habitform.frequency":"Frecuencia",
     "habitform.daily":"Diario","habitform.weekly":"Semanal","habitform.custom":"Días sueltos","habitform.days":"Días",
     "habitform.target":"Objetivo diario","habitform.minimum":"Mínimo para cumplir el día","habitform.color":"Color",
-    "habitform.cancel":"Cancelar","habitform.save":"Guardar",
-    "taskform.titleNew":"Nueva tarea","taskform.title":"Título","taskform.notes":"Notas (opcional)","taskform.priority":"Prioridad",
+    "habitform.goal":"Vincular a objetivo","habitform.cancel":"Cancelar","habitform.save":"Guardar",
+    "taskform.titleNew":"Nueva tarea","taskform.title":"Título","taskform.notes":"Notas (opcional)","taskform.steps":"Pasos (uno por línea)","taskform.stepsHint":"Divide la tarea en acciones pequeñas","tasks.reschedule":"Mañana","tasks.stepsDone":"{done}/{total} pasos","habits.abandonedTitle":"Hábitos que se enfrían","habits.abandonedHint":"Sin cumplir en los últimos días devidos","habits.missedDays":"{n} días fallados","taskform.priority":"Prioridad",
     "taskform.schedule":"Programar para","taskform.goal":"Vincular a objetivo (opcional)","taskform.cancel":"Cancelar","taskform.save":"Guardar",
     "toast.saved":"Guardado","toast.added":"Añadido","toast.deleted":"Eliminado","toast.habitDone":"¡Hábito completado! 🔥",
     "toast.taskDone":"¡Tarea completada! ✅","toast.reset":"Datos demo borrados","toast.settingsSaved":"Ajustes guardados",
@@ -4031,22 +4299,22 @@ const I18N = {
     "settings.quote":"Quote of the day","settings.quoteHint":"A motivational quote each day on the Today page",
     "settings.quoteCats":"Categories","settings.quoteCatsHint":"Choose which quote types you see",
     "quote.cat.anime_long":"Anime (growth style)","quote.cat.philosopher_long":"Philosophers (public domain)","quote.cat.original_long":"Original (AI)",
-    "goals.title":"Goals","goals.sub":"Turn every goal into daily actions","goals.add":"+ New goal",
+    "goals.title":"Goals","goals.sub":"Turn every goal into daily actions","goals.add":"+ New goal","pace.ahead":"Ahead","pace.onTrack":"On schedule","pace.behind":"Behind","pace.none":"No deadline","pace.expected":"Expected {n}%","pace.stages":"{done}/{total} stages","pace.review":"Goal pace",
     "goals.empty":"No goals yet.","goals.emptyCta":"Create your first goal","goals.complete":"Complete","goals.reopen":"Reopen",
     "tasks.title":"Tasks","tasks.sub":"All your tasks, sorted by priority","tasks.add":"+ New task",
     "tasks.empty":"No tasks yet. Add the first one.",
     "habits.title":"Habits","habits.sub":"Small repeated actions build big change","habits.add":"+ New habit",
     "habits.empty":"No habits yet.","habits.streak":"streak","habits.today":"Today","habits.currentStreak":"Current streak",
     "habits.bestStreak":"Best streak","habits.totalDays":"Total days","habits.last28days":"Last 28 days","habits.detail":"View detail",
-    "learning.title":"Learning","learning.sub":"Log every study session","learning.add":"+ Study session",
+    "learning.title":"Learning","learning.sub":"Log every study session","learning.add":"+ Study session","learning.mastery":"Mastery (1-5)","learning.linkGoal":"Link to goal","learning.linkProject":"Link to project","learning.subjects":"Subjects","learning.cards":"Cards","learning.addCard":"+ Card","learning.review":"Review","learning.front":"Front","learning.back":"Back","learning.reveal":"Reveal","learning.again":"Again","learning.good":"Good","learning.due":"{n} due","learning.noDue":"Nothing to review","learning.quiz":"Quiz","learning.quizNext":"Next","learning.quizNeed":"Need at least 2 cards","learning.quizProgress":"{i}/{n}","learning.quizCorrect":"Correct","learning.quizWrong":"Answer: {a}","finance.spendAlerts":"Unusual spending","finance.spendAlertItem":"{cat}: {amount} (avg {avg})","common.close":"Close","finance.accounts":"Accounts","finance.addAccount":"+ Account","finance.netWorth":"Net worth","finance.accountName":"Name","finance.accountBal":"Balance","finance.accountType":"Type","finance.cash":"Cash","finance.bank":"Bank","finance.debt":"Debt","finance.budgets":"Budgets","finance.addBudget":"+ Budget","finance.budgetLimit":"Limit","finance.budgetCat":"Category","finance.budgetUsed":"{used} / {limit}","finance.overBudget":"Over","finance.savings":"Savings","finance.addSaving":"+ Savings goal","finance.savingName":"Goal","finance.savingTarget":"Target","finance.savingSaved":"Saved","finance.savingDeadline":"Deadline (optional)","finance.savingAdd":"Add savings","finance.monthCompare":"Monthly comparison","finance.thisMonth":"This month","finance.lastMonth":"Last month","finance.deltaSpend":"Spend change",
     "learning.totalSessions":"Sessions","learning.totalMinutes":"Minutes","learning.dayStreak":"Day streak","learning.empty":"No sessions logged yet.",
     "learning.formTitle":"Study session","learning.subject":"Subject / topic","learning.minutes":"Minutes","learning.notes":"Notes (optional)",
     "learning.cancel":"Cancel","learning.save":"Log","learning.min":"min",
     "journal.title":"Journal","journal.sub":"Reflect on your day","journal.add":"+ New entry","journal.empty":"Your journal is empty.",
-    "journal.formTitle":"New entry","journal.mood":"Mood","journal.text":"How was your day?","journal.cancel":"Cancel","journal.save":"Save",
+    "journal.formTitle":"New entry","journal.mood":"Mood","journal.text":"How was your day?","journal.helped":"What helped or motivated you?","journal.blocked":"What blocked you?","journal.lesson":"Lesson or mistake today","journal.cancel":"Cancel","journal.save":"Save",
     "projects.title":"Projects","projects.sub":"Bigger than a single goal","projects.add":"+ New project",
     "projects.empty":"No projects yet.","projects.complete":"Complete","projects.reopen":"Reopen",
-    "projects.formTitle":"New project","projects.name":"Name","projects.desc":"Description","projects.target":"Target date",
+    "projects.formTitle":"New project","projects.name":"Name","projects.desc":"Description","projects.target":"Target date","projects.stages":"Stages (one per line)","projects.stagesHint":"Research\nPrototype\nShip","projects.resources":"Resources (optional)",
     "projects.cancel":"Cancel","projects.save":"Create","projects.active":"Active","projects.done":"Completed",
     "progress.title":"Character","progress.sub":"Your evolution, visualized","progress.level":"Level","progress.totalXp":"Total XP",
     "progress.currentStreak":"Streak","progress.study":"Study","progress.attributes":"Attributes",
@@ -4088,11 +4356,11 @@ const I18N = {
     "settings.showStats":"Show stats","settings.showStatsHint":"Numeric summary on progress page",
     "settings.supabase":"Account","settings.supabaseHint":"Log in to sync across devices.",
     "settings.account":"Account","settings.supabaseUrl":"URL","settings.supabaseKey":"Anon key","settings.save":"Save","settings.reset":"Clear demo data",
-    "settings.backup":"Backup","settings.backupHint":"Export all your data to a JSON file or restore a previous backup. Recommended before every update.","settings.backupExport":"Export backup","settings.backupImport":"Import backup","settings.backupImportConfirm":"Restore this backup? ALL current data in this browser will be replaced.","settings.backupOk":"Backup restored successfully","settings.backupInvalid":"The file is not a valid LifeOS backup",
+    "settings.install":"Install / offline","settings.installHint":"In the browser: menu → Add to Home Screen. Offline uses the local service worker (sw.js).","settings.swCheck":"Check offline","settings.swOk":"Service worker: {s}","settings.swMissing":"Service worker not registered yet. Reload.","settings.swNo":"This browser does not support service workers.","settings.backup":"Backup","settings.backupHint":"Export all your data to a JSON file or restore a previous backup. Recommended before every update.","settings.backupExport":"Export backup","settings.backupImport":"Import backup","settings.backupImportConfirm":"Restore this backup? ALL current data in this browser will be replaced.","settings.backupOk":"Backup restored successfully","settings.backupInvalid":"The file is not a valid LifeOS backup",
     "nav.focus":"Focus","nav.reviews":"Reviews",
-    "startnow.title":"Shall we begin?","startnow.sub":"5 minutes. Just start.","startnow.cta":"Start now","startnow.free":"No pending tasks — free focus",
+    "startnow.title":"Shall we begin?","startnow.sub":"5 minutes. Just start.","startnow.cta":"Start now","startnow.free":"No pending tasks — free focus","startnow.eyebrow":"START HERE","startnow.freeTitle":"Free focus","startnow.whyPriority":"High priority today","startnow.whyGoal":"Moves your goal","startnow.whyEnergy":"Fits your energy now","startnow.whyHabit":"Habit still open today","startnow.whyTime":"Fits the time you have","startnow.whyFree":"Nothing pending: start anyway","startnow.whyOverdue":"Overdue","startnow.minutes":"{n} min","startnow.ctaStart":"Start · {n} min",
     "energy.title":"Energy","energy.ask":"How's your energy right now?","energy.logged":"Logged — tap to update","energy.l1":"Very low","energy.l2":"Low","energy.l3":"Normal","energy.l4":"High","energy.l5":"Full","energy.today":"today","energy.moment.morning":"morning","energy.moment.midday":"midday","energy.moment.evening":"evening",
-    "focus.title":"Focus","focus.sub":"Focus sessions with an immersive timer","focus.newSession":"New session","focus.duration":"Duration","focus.task":"Task (optional)","focus.subjectLabel":"Free topic (optional)","focus.subjectPh":"What are you focusing on?","focus.start":"▶ Start focus","focus.startNow":"START NOW","focus.freeSubject":"Free focus","focus.modeFocus":"Focus","focus.modeBreak":"Break","focus.pause":"Pause","focus.resume":"Resume","focus.stop":"End","focus.sessionDone":"Session complete!","focus.breakDone":"Break over","focus.keepGoing":"Keep going 20 min","focus.markDone":"Mark task done","focus.backFocus":"Back to focus","focus.takeBreak":"5-min break","focus.another":"Another session","focus.exit":"Exit","focus.statToday":"today","focus.stat7":"7 days","focus.statTotal":"sessions","focus.history":"Recent sessions","focus.empty":"No sessions yet. Your first one is one tap away.",
+    "focus.title":"Focus","focus.sub":"Focus sessions with an immersive timer","focus.newSession":"New session","focus.duration":"Duration","focus.task":"Task (optional)","focus.goal":"Goal (optional)","focus.subjectLabel":"Free topic (optional)","focus.subjectPh":"What are you focusing on?","focus.start":"▶ Start focus","focus.startNow":"START NOW","focus.freeSubject":"Free focus","focus.modeFocus":"Focus","focus.modeBreak":"Break","focus.pause":"Pause","focus.resume":"Resume","focus.stop":"End","focus.sessionDone":"Session complete!","focus.breakDone":"Break over","focus.keepGoing":"Keep going 20 min","focus.markDone":"Mark task done","focus.backFocus":"Back to focus","focus.takeBreak":"5-min break","focus.another":"Another session","focus.exit":"Exit","focus.statToday":"today","focus.stat7":"7 days","focus.statTotal":"sessions","focus.history":"Recent sessions","focus.empty":"No sessions yet. Your first one is one tap away.",
     "review.title":"Reviews","review.sub":"Daily, weekly and monthly — guided","review.history":"History","review.empty":"No reviews yet.","review.dailyTitle":"Daily review","review.doneToday":"Done ✓","review.pendingToday":"Close the day with 1 minute of reflection","review.doIt":"Do it","review.chipDone":"Done","review.chipPend":"Pending","review.kind.daily":"Daily","review.kind.weekly":"Weekly","review.kind.monthly":"Monthly","review.save":"Save review","review.tasksCreated":"Tasks created","review.taskPh":"Task for the week…","review.sum.tasks":"tasks","review.sum.learn":"study",
     "review.q.win":"What went well today?","review.q.learned":"What did you learn?","review.q.tomorrow":"What matters most tomorrow?","review.q.rating":"How would you rate the day?","review.q.winWeek":"What went well this week?","review.q.obstacle":"What held you back?","review.q.nextFocus":"What's your focus next week?","review.q.tasks":"Tasks for next week (created automatically)","review.q.ratingWeek":"How would you rate the week?","review.q.highlights":"Which achievements stand out this month?","review.q.obstacleMonth":"What held you back this month?","review.q.nextFocusMonth":"What will you prioritize next month?","review.q.ratingMonth":"How would you rate the month?",
     "review.a.win":"Best part","review.a.learned":"Learned","review.a.tomorrow":"Tomorrow","review.a.rating":"Rating","review.a.obstacle":"Obstacle","review.a.nextFocus":"Next focus","review.a.highlights":"Highlights",
@@ -4107,7 +4375,7 @@ const I18N = {
     "analysis.energy":"Energy by time of day","analysis.energyInsight":"Your highest average energy is in the {f} ({v}/5). Protect that moment for what matters.","analysis.energyEmpty":"Log your energy in 3 different moments to see the pattern.",
     "analysis.tasks":"Energy × tasks","analysis.tasksInsight":"On high-energy days you complete {a}% of your tasks versus {b}% on low-energy days: {d} points more.","analysis.tasksInsightNeg":"Surprising: you complete more tasks on low-energy days ({b}% vs {a}%). Worth a review.","analysis.tasksEmpty":"You need tasks on at least 2 high-energy days and 2 low-energy days.",
     "analysis.focus":"Energy × focus","analysis.focusInsight":"On high-energy days you average {a} focus minutes ({d} more than on low-energy days).","analysis.focusInsightNeg":"Your focus holds up on low-energy days too: {a} average minutes versus {b}.","analysis.focusEmpty":"You need focus on 2 high-energy days and 2 low-energy days.",
-    "analysis.energyHigh":"High energy","analysis.energyLow":"Low energy",
+    "analysis.energyHigh":"High energy","analysis.energyLow":"Low energy","analysis.finance":"Money trend","analysis.financeEmpty":"Add income and expenses to see the trend.","analysis.spend":"spend","analysis.income":"income","analysis.financeInsightUp":"You spent {d} more than last month.","analysis.financeInsightDown":"You spent {d} less than last month.",
     "kn.linkTo":"Link note","kn.noResults":"No results for that search","kn.noCandidates":"Nothing to link yet",
     "theme.light":"Light","theme.dark":"Dark","theme.system":"System",
     "setup.title":"Local mode (not synced)","setup.body":"Data is stored only in this browser. Log in to sync across devices.",
@@ -4128,12 +4396,12 @@ const I18N = {
     "quickadd.cancel":"Cancel","quickadd.save":"Add",
     "goalform.titleNew":"New goal","goalform.title":"Title","goalform.desc":"Description","goalform.type":"Type",
     "goalform.outcome":"Outcome","goalform.process":"Process","goalform.habitgoal":"Habit","goalform.priority":"Priority",
-    "goalform.date":"Target date (optional)","goalform.cancel":"Cancel","goalform.save":"Save",
+    "goalform.date":"Target date (optional)","goalform.start":"Start date","goalform.stages":"Stages (one per line)","goalform.stagesHint":"e.g. tuck planche · advanced tuck · straddle · full","goalform.cancel":"Cancel","goalform.save":"Save",
     "habitform.titleNew":"New habit","habitform.name":"Name","habitform.emoji":"Emoji","habitform.frequency":"Frequency",
     "habitform.daily":"Daily","habitform.weekly":"Weekly","habitform.custom":"Custom days","habitform.days":"Days",
     "habitform.target":"Daily target","habitform.minimum":"Minimum to count the day","habitform.color":"Color",
-    "habitform.cancel":"Cancel","habitform.save":"Save",
-    "taskform.titleNew":"New task","taskform.title":"Title","taskform.notes":"Notes (optional)","taskform.priority":"Priority",
+    "habitform.goal":"Link to goal","habitform.cancel":"Cancel","habitform.save":"Save",
+    "taskform.titleNew":"New task","taskform.title":"Title","taskform.notes":"Notes (optional)","taskform.steps":"Steps (one per line)","taskform.stepsHint":"Split the task into small actions","tasks.reschedule":"Tomorrow","tasks.stepsDone":"{done}/{total} steps","habits.abandonedTitle":"Habits going cold","habits.abandonedHint":"Missed on recent due days","habits.missedDays":"{n} missed days","taskform.priority":"Priority",
     "taskform.schedule":"Schedule for","taskform.goal":"Link to goal (optional)","taskform.cancel":"Cancel","taskform.save":"Save",
     "toast.saved":"Saved","toast.added":"Added","toast.deleted":"Deleted","toast.habitDone":"Habit done! 🔥",
     "toast.taskDone":"Task done! ✅","toast.reset":"Demo data cleared","toast.settingsSaved":"Settings saved",
@@ -4527,7 +4795,7 @@ function quoteShuffle() {
 function renderQuote() {
   const card = document.getElementById("quote-card");
   if (!card) return;
-  if (!state.gameSettings.showQuote) { card.style.display = "none"; return; }
+  // Hoy V2: la frase del día es elemento fijo del dashboard
   card.style.display = "";
   const { quote } = quoteOfDay();
   const loc = state.profile.locale === "es" ? "es" : "en";
@@ -4548,7 +4816,7 @@ function renderQuote() {
    las constantes (TDZ) deben estar inicializadas cuando loadState llame a
    migrateState, o el catch de loadState devolvería un estado vacío.
    ============================================================ */
-const SCHEMA_VERSION = 6; // v6 = Fase 5: agente (agent_actions + decisions)
+const SCHEMA_VERSION = 13; // project stages
 const MIGRATIONS = {
   // Fase 1 — vida diaria: concentración, energía y revisiones.
   2: (s) => {
@@ -4605,6 +4873,53 @@ const MIGRATIONS = {
     if (!Array.isArray(s.decisions)) s.decisions = [];
     if (s.ai && typeof s.ai.actions !== "boolean") s.ai.actions = false;
   },
+  // Phase 4 — goal pace: startDate + stages on every goal.
+  7: (s) => {
+    (s.goals || []).forEach(g => {
+      if (!Array.isArray(g.stages)) g.stages = [];
+      if (!g.startDate) {
+        const created = g.createdAt ? new Date(g.createdAt) : new Date();
+        let start = created.toISOString().slice(0, 10);
+        if (g.date && start > g.date) {
+          // Keep a valid window ending on the deadline
+          const d = new Date(g.date + "T00:00:00"); d.setMonth(d.getMonth() - 6);
+          start = d.toISOString().slice(0, 10);
+        }
+        g.startDate = start;
+      }
+    });
+  },
+  // Phase 5 — task substeps
+  8: (s) => {
+    (s.tasks || []).forEach(x => { if (!Array.isArray(x.steps)) x.steps = []; });
+  },
+  // Phase 6 — learning mastery/flashcards + finance accounts
+  9: (s) => {
+    if (!Array.isArray(s.flashcards)) s.flashcards = [];
+    if (!Array.isArray(s.accounts)) s.accounts = [];
+    (s.learnings || []).forEach(l => {
+      if (l.mastery == null) l.mastery = 3;
+    });
+  },
+  10: (s) => {
+    if (!Array.isArray(s.budgets)) s.budgets = [];
+  },
+  11: (s) => {
+    if (!Array.isArray(s.savings_goals)) s.savings_goals = [];
+  },
+  12: (s) => {
+    (s.journal || []).forEach(j => {
+      if (j.helped == null) j.helped = "";
+      if (j.blocked == null) j.blocked = "";
+      if (j.lesson == null) j.lesson = "";
+    });
+  },
+  13: (s) => {
+    (s.projects || []).forEach(p => {
+      if (!Array.isArray(p.stages)) p.stages = [];
+      if (p.resources == null) p.resources = "";
+    });
+  },
 };
 
 // Fase 3: expone las relaciones implícitas (task.goalId) como links[] equivalentes.
@@ -4634,14 +4949,18 @@ function migrateState(s) {
 }
 
 const defaultState = {
-  schemaVersion: 6,     // Fase 5: nace en la versión actual (los estados guardados migran en cadena)
+  schemaVersion: 13,    // Project stages + resources note
   profile: { name: "", timezone: "Europe/Madrid", locale: "es", theme: "system" },
   goals: [],
   tasks: [],
   habits: [],
   checkins: [],
-  learnings: [],         // {id, subject, minutes, notes, date, ts}
-  journal: [],           // {id, mood, text, date, ts}
+  learnings: [],         // {id, subject, minutes, notes, mastery, date, ts}
+  flashcards: [],        // {id, subject, front, back, due, interval, ease, reps}
+  accounts: [],          // {id, name, balance, type: cash|bank|debt}
+  budgets: [],           // {id, category, limit, month}
+  savings_goals: [],     // {id, name, target, saved, deadline}
+  journal: [],           // {id, mood, text, helped, blocked, lesson, date, ts}
   projects: [],          // {id, name, desc, date, status, createdAt}
   challenges: [],        // Fase 3: {id, templateId, date, status: skipped|done, note, ts}
   challengeStreak: 0,    // racha de desafíos aceptados
@@ -4687,11 +5006,24 @@ function saveState() {
 }
 
 function seedDemo(s) {
+  const plancheId = uid();
+  const start = todayStr();
+  const plusMonths = (n) => { const d = new Date(); d.setMonth(d.getMonth() + n); return d.toISOString().slice(0,10); };
   s.goals = [
-    { id: uid(), title: "Aprender inglés B2", desc: "Alcanzar nivel B2 para junio", type: "outcome",
-      status: "active", priority: 2, date: "2026-06-30", createdAt: Date.now() },
-    { id: uid(), title: "Correr media maratón", desc: "Terminar 21km en octubre", type: "outcome",
-      status: "active", priority: 3, date: "2026-10-15", createdAt: Date.now() - 86400000 },
+    { id: uid(), title: "Aprender inglés B2", desc: "Alcanzar nivel B2", type: "outcome",
+      status: "active", priority: 2, date: plusMonths(6), startDate: start, stages: [], createdAt: Date.now() },
+    { id: uid(), title: "Correr media maratón", desc: "Terminar 21km", type: "outcome",
+      status: "active", priority: 3, date: plusMonths(10), startDate: start, stages: [], createdAt: Date.now() - 86400000 },
+    { id: plancheId, title: "Full planche", desc: "Dominar la planche completa en 6 meses", type: "outcome",
+      status: "active", priority: 1, date: plusMonths(6),
+      startDate: start,
+      stages: [
+        { id: uid(), title: "Tuck planche hold 10s", done: false },
+        { id: uid(), title: "Advanced tuck 10s", done: false },
+        { id: uid(), title: "Straddle planche 5s", done: false },
+        { id: uid(), title: "Full planche 5s", done: false }
+      ],
+      createdAt: Date.now() },
   ];
   s.habits = [
     { id: uid(), name: "Meditar", emoji: "🧘", freq: "daily", days: [], target: 1, min: 1, unit: "veces", color: "#6366f1" },
@@ -6385,7 +6717,7 @@ document.querySelectorAll("[data-nav]").forEach(el => {
 // topbar XP clickable → progreso
 document.getElementById("topbar-xp").addEventListener("click", () => navTo("progress"));
 document.getElementById("tb-back").onclick = () => navTo("today");
-document.getElementById("tb-more").onclick = openDrawer;
+document.getElementById("tb-more").onclick = () => navTo("settings");
 document.getElementById("btn-coach").onclick = () => navTo("assistant"); // chispa global
 
 // Drawer de navegación extra (móvil)
@@ -6401,8 +6733,7 @@ const DRAWER_ITEMS = [
   { nav: "analysis", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>' },
   { nav: "focus", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' },
   { nav: "reviews", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>' },
-  { nav: "assistant", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>' },
-  { nav: "settings", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>' },
+  { nav: "assistant", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>' }
 ];
 function buildDrawer() {
   const grid = document.getElementById("drawer-grid");
@@ -6465,6 +6796,7 @@ const FocusService = (function () {
       minutes: Math.max(1, opts.minutes || 25),
       elapsed: 0,
       taskId: opts.taskId || null,
+      goalId: opts.goalId || null,
       subject: opts.subject || "",
       running: true,
     };
@@ -6475,12 +6807,21 @@ const FocusService = (function () {
 
   // Ritual anti-procrastinación: 5 min sobre la tarea prioritaria pendiente de hoy
   function startNow() {
-    const today = todayStr();
-    const pending = state.tasks
-      .filter(x => x.date === today && x.status !== "done")
-      .sort((a, b) => (a.prio || 3) - (b.prio || 3));
-    const top = pending[0] || null;
-    start({ mode: "startnow", minutes: 5, taskId: top ? top.id : null, subject: top ? top.title : t("focus.freeSubject") });
+    const rec = (typeof recommendNextAction === "function") ? recommendNextAction() : null;
+    if (rec && rec.kind === "habit" && rec.habit && (rec.habit.target || 1) <= 1) {
+      // Binary habit: logging it is the start action
+      incrementHabit(rec.habit, todayStr(), null);
+      toast(rec.title);
+      if (typeof renderToday === "function") renderToday();
+      return;
+    }
+    const minutes = 5; // anti-procrastination ritual; full estimate shown in the card
+    start({
+      mode: "startnow",
+      minutes,
+      taskId: rec && rec.kind === "task" ? rec.id : null,
+      subject: rec && rec.title ? rec.title : t("focus.freeSubject")
+    });
   }
 
   function tick() {
@@ -6500,7 +6841,7 @@ const FocusService = (function () {
     session = null;
     const minutes = early ? Math.max(1, Math.ceil(s.elapsed / 60)) : s.minutes;
     state.focus_sessions.unshift({
-      id: s.id, mode: s.mode, minutes, taskId: s.taskId,
+      id: s.id, mode: s.mode, minutes, taskId: s.taskId, goalId: s.goalId || null,
       subject: s.subject, date: todayStr(), ts: Date.now(),
     });
     let rewards = null;
@@ -7359,15 +7700,112 @@ const ActionRegistry = (function () {
 /* ---------- Renders Fase 1 ---------- */
 
 // Tarjeta START NOW en Hoy
+/* ============================================================
+   Phase 3 — Core loop: name the next action from priority,
+   energy, and available time, then start it in one tap.
+   ============================================================ */
+function estimateTaskMinutes(task) {
+  if (task && task.estMinutes) return Math.max(5, +task.estMinutes || 5);
+  const p = task && task.prio != null ? +task.prio : 3;
+  return ({ 1: 45, 2: 30, 3: 25, 4: 15, 5: 10 })[p] || 25;
+}
+function availableMinutesNow() {
+  const h = new Date().getHours();
+  if (h >= 21) return 15;
+  if (h >= 19) return 25;
+  if (h >= 13) return 45;
+  return 90;
+}
+function recommendNextAction() {
+  const today = todayStr();
+  const energy = (typeof EnergyService !== "undefined" && EnergyService.levelToday)
+    ? EnergyService.levelToday() : null;
+  const budget = availableMinutesNow();
+  const candidates = [];
+
+  state.tasks.filter(x => x.status !== "done" && x.date && x.date <= today).forEach(task => {
+    const mins = estimateTaskMinutes(task);
+    const overdue = task.date < today;
+    const linkedGoal = task.goalId ? state.goals.find(g => g.id === task.goalId && g.status === "active") : null;
+    let score = 100 - ((task.prio || 3) * 18);
+    if (linkedGoal) score += 22 - Math.min(10, (linkedGoal.priority || 3) * 2);
+    if (overdue) score += 28;
+    if (mins <= budget) score += 12;
+    else score -= Math.min(40, (mins - budget));
+    if (energy != null) {
+      if (energy <= 2) score += (mins <= 15 ? 24 : -20);
+      else if (energy >= 4) score += ((task.prio || 3) <= 2 ? 18 : -6);
+    }
+    const reasons = [];
+    if (overdue) reasons.push(t("startnow.whyOverdue"));
+    else if ((task.prio || 3) <= 2) reasons.push(t("startnow.whyPriority"));
+    if (linkedGoal) reasons.push(t("startnow.whyGoal"));
+    if (energy != null && ((energy <= 2 && mins <= 15) || (energy >= 4 && (task.prio || 3) <= 2)))
+      reasons.push(t("startnow.whyEnergy"));
+    if (mins <= budget) reasons.push(t("startnow.whyTime"));
+    candidates.push({
+      kind: "task", id: task.id, title: task.title, minutes: mins, score,
+      reason: reasons[0] || t("startnow.whyPriority"), task
+    });
+  });
+
+  state.habits.filter(h => isHabitDueToday(h, today) && habitValue(h, today) < (h.min || 1)).forEach(habit => {
+    const mins = 5;
+    let score = 70;
+    if (energy != null && energy <= 2) score += 30;
+    if (energy != null && energy >= 4) score -= 8;
+    if (mins <= budget) score += 10;
+    // Prefer a habit when no tasks remain for today
+    const openTodayTasks = state.tasks.some(x => x.date === today && x.status !== "done");
+    if (!openTodayTasks) score += 15;
+    candidates.push({
+      kind: "habit", id: habit.id, title: (habit.emoji ? habit.emoji + " " : "") + habit.name,
+      minutes: mins, score, reason: t("startnow.whyHabit"), habit
+    });
+  });
+
+  candidates.sort((a, b) => b.score - a.score || a.minutes - b.minutes);
+  if (!candidates.length) {
+    return {
+      kind: "free", id: null, title: t("startnow.freeTitle"),
+      minutes: 5, score: 0, reason: t("startnow.whyFree")
+    };
+  }
+  return candidates[0];
+}
+
 function renderStartNow() {
   const btn = document.getElementById("btn-startnow");
   if (!btn) return;
-  const today = todayStr();
-  const pending = state.tasks
-    .filter(x => x.date === today && x.status !== "done")
-    .sort((a, b) => (a.prio || 3) - (b.prio || 3));
+  const rec = recommendNextAction();
+  const card = document.getElementById("startnow-card");
+  if (card) card.classList.toggle("has-rec", !!rec);
+
+  const eyebrow = document.getElementById("sn-eyebrow");
+  if (eyebrow) eyebrow.textContent = t("startnow.eyebrow");
+
+  const title = document.getElementById("sn-title");
+  if (title) title.textContent = rec.title;
+
+  const why = document.getElementById("sn-why");
+  if (why) why.textContent = rec.reason || "";
+
+  const sub = document.getElementById("sn-sub");
+  if (sub) {
+    const minsLabel = t("startnow.minutes").replace("{n}", String(rec.minutes || 5));
+    sub.textContent = minsLabel + " · " + t("startnow.sub");
+  }
+
+  const cta = document.getElementById("sn-cta");
+  if (cta) cta.textContent = t("startnow.ctaStart").replace("{n}", "5");
+
   const el = document.getElementById("sn-task");
-  if (el) el.textContent = pending.length ? "→ " + pending[0].title : t("startnow.free");
+  if (el) {
+    if (rec.kind === "free") el.textContent = t("startnow.free");
+    else if (rec.kind === "habit") el.textContent = "→ " + rec.title;
+    else el.textContent = "→ " + rec.title;
+  }
+
   btn.onclick = () => FocusService.startNow();
 }
 
@@ -7396,6 +7834,7 @@ function renderEnergy() {
   body.querySelectorAll(".en-btn").forEach(b => b.onclick = () => {
     EnergyService.log(+b.dataset.v);
     renderEnergy();
+    renderStartNow();
     toast("+" + getXp("ENERGY_LOG") + " XP");
   });
 }
@@ -7423,6 +7862,12 @@ function renderFocus() {
     sel.innerHTML = '<option value="">—</option>' +
       pending.map(x => '<option value="' + x.id + '">' + escapeHtml(x.title) + "</option>").join("");
   }
+  const goalSel = document.getElementById("fx-goal");
+  if (goalSel) {
+    const goals = (state.goals || []).filter(g => g.status !== "done" && g.status !== "archived");
+    goalSel.innerHTML = '<option value="">—</option>' +
+      goals.map(g => '<option value="' + g.id + '">' + escapeHtml(g.title || g.name || "") + "</option>").join("");
+  }
   // Fase 2: las sesiones de 60 min las desbloquea «Flujo profundo» (c2)
   const durations = [15, 25, 45].concat(SkillService.isUnlocked("c2") ? [60] : []);
   const durEl = document.getElementById("fx-dur");
@@ -7440,9 +7885,11 @@ function renderFocus() {
     const minutes = active ? +active.dataset.v : 25;
     const taskId = sel && sel.value ? sel.value : null;
     const task = taskId ? state.tasks.find(x => x.id === taskId) : null;
+    const goalId = goalSel && goalSel.value ? goalSel.value : null;
+    const goal = goalId ? state.goals.find(x => x.id === goalId) : null;
     const subjectEl = document.getElementById("fx-subject-input");
-    const subject = (subjectEl && subjectEl.value.trim()) || (task ? task.title : "");
-    FocusService.start({ mode: "focus", minutes, taskId, subject });
+    const subject = (subjectEl && subjectEl.value.trim()) || (task ? task.title : "") || (goal ? (goal.title || goal.name || "") : "");
+    FocusService.start({ mode: "focus", minutes, taskId, goalId, subject });
   };
   const snBtn = document.getElementById("fx-startnow");
   if (snBtn) snBtn.onclick = () => FocusService.startNow();
@@ -7456,11 +7903,16 @@ function renderFocus() {
   const histEl = document.getElementById("fx-hist");
   if (histEl) {
     const items = state.focus_sessions.slice(0, 12);
-    histEl.innerHTML = items.length ? items.map(s =>
-      '<div class="fx-hist-row"><span class="ic">' +
+    histEl.innerHTML = items.length ? items.map(s => {
+      const g = s.goalId ? state.goals.find(x => x.id === s.goalId) : null;
+      const gLabel = g ? (g.title || g.name || "") : "";
+      return '<div class="fx-hist-row"><span class="ic">' +
       (s.mode === "break" ? "☕" : (s.mode === "startnow" ? "⚡" : "🎯")) + "</span>" +
-      '<div class="grow">' + escapeHtml(s.subject || t("focus.freeSubject")) + '<div class="d">' + s.date + "</div></div>" +
-      '<span class="m">' + s.minutes + " min</span></div>").join("")
+      '<div class="grow">' + escapeHtml(s.subject || t("focus.freeSubject")) +
+      (gLabel ? '<div class="d">' + escapeHtml(gLabel) + "</div>" : "") +
+      '<div class="d">' + s.date + "</div></div>" +
+      '<span class="m">' + s.minutes + " min</span></div>";
+    }).join("")
       : '<div style="color:var(--text-dim);font-size:.78rem">' + t("focus.empty") + "</div>";
   }
   applyI18n();
@@ -7497,12 +7949,22 @@ function reviewAnsweredHtml(rev) {
   return '<div class="rv-answers">' + (rows || t("review.empty")) + "</div>";
 }
 
+function reviewGoalPaceSummary() {
+  const active = state.goals.filter(g => g.status === "active" && g.date);
+  if (!active.length) return "";
+  const counts = { ahead: 0, onTrack: 0, behind: 0 };
+  active.forEach(g => { const p = goalPace(g); if (counts[p.status] != null) counts[p.status]++; });
+  return t("pace.review") + ": " +
+    counts.ahead + " " + t("pace.ahead") + " · " +
+    counts.onTrack + " " + t("pace.onTrack") + " · " +
+    counts.behind + " " + t("pace.behind");
+}
 function reviewSummary(kind) {
   const S = StatsService;
   const parts = [];
   if (kind === "daily") { const d = S.day(); parts.push(d.tasksDone + "/" + d.tasksTotal + " " + t("review.sum.tasks"), d.learnMinutes + "′ " + t("review.sum.learn"), d.xpEarned + " XP"); }
-  if (kind === "weekly") { const w = S.week(); parts.push(w.tasksDone + " " + t("review.sum.tasks"), w.learnMinutes + "′ " + t("review.sum.learn"), w.xpEarned + " XP"); }
-  if (kind === "monthly") { const m = S.month(); parts.push(m.tasksDone + " " + t("review.sum.tasks"), m.learnMinutes + "′ " + t("review.sum.learn"), m.xpEarned + " XP"); }
+  if (kind === "weekly") { const w = S.week(); parts.push(w.tasksDone + " " + t("review.sum.tasks"), w.learnMinutes + "′ " + t("review.sum.learn"), w.xpEarned + " XP"); const gp = reviewGoalPaceSummary(); if (gp) parts.push(gp); }
+  if (kind === "monthly") { const m = S.month(); parts.push(m.tasksDone + " " + t("review.sum.tasks"), m.learnMinutes + "′ " + t("review.sum.learn"), m.xpEarned + " XP"); const gp = reviewGoalPaceSummary(); if (gp) parts.push(gp); }
   return parts.join(" · ");
 }
 
@@ -7688,7 +8150,8 @@ function renderProgressBars() {
     document.getElementById("ph-bar").style.width = lp.pct + "%";
     // stats
     const stats = computeStats();
-    document.getElementById("ph-streak").textContent = Math.max(0, ...Object.values(stats.habitStreaks).map(s => s.current));
+    const streakEl = document.getElementById("ph-streak");
+    if (streakEl) streakEl.textContent = Math.max(0, ...Object.values(stats.habitStreaks).map(s => s.current));
     // Guerrero Dorado: nombre (usuario o guerrero), etapa de evolución y estado actual
     const evoCtx = CharacterController.evolution();
     const nameEl = document.getElementById("ph-warrior-name");
@@ -7789,16 +8252,12 @@ function renderToday() {
   renderProgressBars();
   renderQuote();
   renderTodayChallenge();
-  renderMission();
-  renderStartNow();
-  renderEnergy();
   renderDailyReviewCard();
   const today = todayStr();
   const todays = state.tasks.filter(x => x.date === today);
   const done = todays.filter(x => x.status === "done").length;
   const habitsDone = state.habits.filter(h => isHabitDueToday(h, today) && habitValue(h, today) >= h.min).length;
   const habitsTotal = state.habits.filter(h => isHabitDueToday(h, today)).length;
-  document.getElementById("setup-banner").style.display = currentUser ? "none" : "block";
 
   // Objetivo en foco
   const focus = state.goals.filter(g => g.status === "active").sort((a,b) => a.priority - b.priority)[0];
@@ -7811,8 +8270,12 @@ function renderToday() {
     document.getElementById("focus-pct").textContent = pct + "%";
     const linked = state.tasks.filter(x => x.goalId === focus.id);
     const linkedDone = linked.filter(x => x.status === "done").length;
-    document.getElementById("focus-next").textContent =
-      linked.length > 0 ? `${linkedDone}/${linked.length} ${t("today.milestones")}` : "—";
+    const pace = goalPace(focus);
+    const st = stagesProgress(focus);
+    let next = linked.length > 0 ? `${linkedDone}/${linked.length} ${t("today.milestones")}` : "—";
+    if (st) next = t("pace.stages").replace("{done}", st.done).replace("{total}", st.total);
+    if (pace.status !== "none") next += " · " + paceLabel(pace);
+    document.getElementById("focus-next").textContent = next;
   } else {
     focusCard.querySelector(".label").textContent = t("today.noFocus");
     document.getElementById("focus-title").textContent = "—";
@@ -7884,7 +8347,8 @@ function setMission(text) {
   renderMission();
 }
 // Tocar la tarjeta convierte la misión en un input editable (Enter guarda)
-document.getElementById("mission-card").addEventListener("click", () => {
+const missionCardEl = document.getElementById("mission-card");
+if (missionCardEl) missionCardEl.addEventListener("click", () => {
   if (document.getElementById("mission-input")) return;
   const txt = document.getElementById("mission-txt");
   const cur = missionToday();
@@ -7902,11 +8366,103 @@ document.getElementById("mission-card").addEventListener("click", () => {
   });
 });
 
+function parseStagesText(text) {
+  return String(text || "").split(/\n+/).map(s => s.trim()).filter(Boolean)
+    .map(title => ({ id: uid(), title, done: false }));
+}
+function stagesProgress(g) {
+  const stages = Array.isArray(g.stages) ? g.stages : [];
+  if (!stages.length) return null;
+  const done = stages.filter(s => s.done).length;
+  return { done, total: stages.length, pct: Math.round((done / stages.length) * 100) };
+}
 function goalProgress(g) {
+  const st = stagesProgress(g);
+  if (st) return st.pct;
   const linked = state.tasks.filter(x => x.goalId === g.id);
   if (linked.length === 0) return 0;
   const done = linked.filter(x => x.status === "done").length;
   return Math.round((done / linked.length) * 100);
+}
+function goalStartDate(g) {
+  if (g.startDate) return g.startDate;
+  if (g.createdAt) return new Date(g.createdAt).toISOString().slice(0, 10);
+  return todayStr();
+}
+/** Pace vs deadline: ahead / onTrack / behind, or none without a deadline. */
+function goalPace(g) {
+  if (!g || !g.date || g.status === "completed") {
+    return { status: "none", actual: goalProgress(g), expected: null, delta: 0, daysLeft: null };
+  }
+  const start = goalStartDate(g);
+  const end = g.date;
+  const t0 = new Date(start + "T00:00:00").getTime();
+  const t1 = new Date(end + "T00:00:00").getTime();
+  const now = new Date(todayStr() + "T00:00:00").getTime();
+  if (!(t1 > t0)) {
+    const actual0 = goalProgress(g);
+    const days0 = Math.round((t1 - now) / 86400000);
+    // Start after deadline (bad data) or inverted window: if the deadline already passed, it is behind.
+    if (now > t1 && actual0 < 100) {
+      return { status: "behind", actual: actual0, expected: 100, delta: actual0 - 100, daysLeft: days0 };
+    }
+    return { status: "none", actual: actual0, expected: null, delta: 0, daysLeft: days0 };
+  }
+  const elapsed = Math.max(0, Math.min(1, (now - t0) / (t1 - t0)));
+  const expected = Math.round(elapsed * 100);
+  const actual = goalProgress(g);
+  const delta = actual - expected;
+  const daysLeft = Math.round((t1 - now) / 86400000);
+  let status = "onTrack";
+  if (delta >= 10) status = "ahead";
+  else if (delta <= -10) status = "behind";
+  if (now > t1 && actual < 100) status = "behind";
+  return { status, actual, expected, delta, daysLeft };
+}
+function paceLabel(pace) {
+  if (!pace || pace.status === "none") return t("pace.none");
+  return t("pace." + pace.status);
+}
+function parseStepsText(text) {
+  return String(text || "").split(/\n+/).map(s => s.trim()).filter(Boolean)
+    .map(title => ({ id: uid(), title, done: false }));
+}
+function taskStepsProgress(task) {
+  const steps = Array.isArray(task.steps) ? task.steps : [];
+  if (!steps.length) return null;
+  const done = steps.filter(s => s.done).length;
+  return { done, total: steps.length, pct: Math.round((done / steps.length) * 100) };
+}
+function rescheduleTaskTomorrow(taskId) {
+  const x = state.tasks.find(t => t.id === taskId);
+  if (!x || x.status === "done") return;
+  const d = new Date(todayStr() + "T00:00:00");
+  d.setDate(d.getDate() + 1);
+  x.date = d.toISOString().slice(0, 10);
+  saveState();
+  toast(t("tasks.reschedule") + " · " + x.date);
+  const cur = document.querySelector(".page:not(.hidden)")?.id;
+  if (cur === "page-today") renderToday();
+  if (cur === "page-tasks") renderTasks();
+  if (typeof renderStartNow === "function") renderStartNow();
+}
+/** Habits due in the last 14 days that missed at least 3 due days. */
+function abandonedHabits() {
+  const out = [];
+  state.habits.forEach(h => {
+    let missed = 0, due = 0;
+    for (let i = 1; i <= 14; i++) {
+      const d = new Date(todayStr() + "T00:00:00");
+      d.setDate(d.getDate() - i);
+      const ds = d.toISOString().slice(0, 10);
+      if (!isHabitDueToday(h, ds)) continue;
+      due++;
+      if (habitValue(h, ds) < (h.min || 1)) missed++;
+    }
+    if (due >= 3 && missed >= 3) out.push({ habit: h, missed, due });
+  });
+  out.sort((a, b) => b.missed - a.missed);
+  return out;
 }
 
 function habitValue(habit, date) {
@@ -7969,21 +8525,34 @@ function taskCard(task) {
   const el = document.createElement("div");
   el.className = "task" + (task.status === "done" ? " done" : "");
   const goal = state.goals.find(g => g.id === task.goalId);
+  const sp = taskStepsProgress(task);
+  const stepsMeta = sp ? " · " + t("tasks.stepsDone").replace("{done}", sp.done).replace("{total}", sp.total) : "";
+  const stepsHtml = (Array.isArray(task.steps) && task.steps.length)
+    ? `<div class="task-steps">${task.steps.map((s, idx) => `
+        <div class="task-step${s.done ? " done" : ""}" data-step-idx="${idx}">
+          <button type="button" class="st-check">${s.done ? "✓" : ""}</button>
+          <span>${escapeHtml(s.title)}</span>
+        </div>`).join("")}</div>`
+    : "";
   el.innerHTML = `
     <button class="check" aria-label="done">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>
     </button>
     <div class="body">
       <div class="title">${escapeHtml(task.title)}</div>
-      <div class="meta">PRI ${task.prio || 3}${goal ? " · 🎯 " + escapeHtml(goal.title) : ""}${task.notes ? " · " + escapeHtml(task.notes) : ""}</div>
+      <div class="meta">PRI ${task.prio || 3}${goal ? " · 🎯 " + escapeHtml(goal.title) : ""}${task.notes ? " · " + escapeHtml(task.notes) : ""}${stepsMeta}</div>
+      ${stepsHtml}
     </div>
     <div class="row-actions">
+      ${task.status !== "done" ? `<button class="act-tomorrow" title="${t("tasks.reschedule")}">${t("tasks.reschedule")}</button>` : ""}
       <button class="act-edit" title="${t("common.edit")}">✎</button>
       <button class="danger" title="${t("common.delete")}">🗑️</button>
     </div>
     <span class="xp-val">+${getXp("TASK_COMPLETED")}</span>
-    <span class="prio prio-${task.prio}"></span>`;
+    <span class="prio prio-${task.prio || 3}"></span>`;
   el.querySelector(".check").onclick = () => toggleTask(task.id, el.querySelector(".check"));
+  const tom = el.querySelector(".act-tomorrow");
+  if (tom) tom.onclick = (e) => { e.stopPropagation(); rescheduleTaskTomorrow(task.id); };
   el.querySelector(".act-edit").onclick = (e) => { e.stopPropagation(); openTaskForm(task.id); };
   el.querySelector(".danger").onclick = (e) => {
     e.stopPropagation();
@@ -7995,6 +8564,24 @@ function taskCard(task) {
       toast(t("toast.deleted"));
     });
   };
+  el.querySelectorAll(".task-step .st-check").forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const row = btn.closest(".task-step");
+      const idx = +row.dataset.stepIdx;
+      if (!task.steps || !task.steps[idx]) return;
+      task.steps[idx].done = !task.steps[idx].done;
+      // Auto-complete task when every step is done
+      if (task.steps.length && task.steps.every(s => s.done) && task.status !== "done") {
+        task.status = "done";
+      }
+      saveState();
+      const cur = document.querySelector(".page:not(.hidden)")?.id;
+      if (cur === "page-today") renderToday();
+      else if (cur === "page-tasks") renderTasks();
+      else renderTasks();
+    };
+  });
   return el;
 }
 async function toggleTask(id, originEl) {
@@ -8060,6 +8647,19 @@ function renderGoals() {
     card.className = "list-card";
     const isDone = g.status === "completed";
     const badge = isDone ? `<span class="badge done">✓</span>` : `<span class="badge active">${g.priority}</span>`;
+    const pace = goalPace(g);
+    const st = stagesProgress(g);
+    const paceChip = `<span class="pace-chip ${pace.status}">${paceLabel(pace)}</span>`;
+    const expectTag = (pace.expected != null && g.date && !isDone)
+      ? `<span class="tag">${t("pace.expected").replace("{n}", String(pace.expected))}</span>` : "";
+    const stagesTag = st ? `<span class="tag">${t("pace.stages").replace("{done}", st.done).replace("{total}", st.total)}</span>` : "";
+    const stagesHtml = (Array.isArray(g.stages) && g.stages.length)
+      ? `<div class="goal-stages">${g.stages.map((s, idx) => `
+          <div class="goal-stage${s.done ? " done" : ""}" data-stage-idx="${idx}">
+            <button type="button" class="st-check">${s.done ? "✓" : ""}</button>
+            <span>${escapeHtml(s.title)}</span>
+          </div>`).join("")}</div>`
+      : "";
     card.innerHTML = `
       <div class="accent-bar" style="background:${g.priority <= 2 ? "#ef4444" : g.priority <= 3 ? "#f59e0b" : "#6366f1"}"></div>
       <div class="info">
@@ -8069,7 +8669,11 @@ function renderGoals() {
           <span class="tag">${g.type}</span>
           ${g.date ? `<span class="tag">📅 ${g.date}</span>` : ""}
           <span class="tag">${pct}%</span>
+          ${expectTag}
+          ${stagesTag}
+          ${!isDone ? paceChip : ""}
         </div>
+        ${stagesHtml}
       </div>
       <div class="row-actions">
         <button class="act-toggle" title="${t("common.toggle")}">${isDone ? "↺" : "✓"}</button>
@@ -8087,6 +8691,19 @@ function renderGoals() {
         deleteById("goals", g.id); saveState(); renderGoals(); toast(t("toast.deleted"));
       });
     };
+    card.querySelectorAll(".goal-stage .st-check").forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const row = btn.closest(".goal-stage");
+        const idx = +row.dataset.stageIdx;
+        if (!g.stages || !g.stages[idx]) return;
+        g.stages[idx].done = !g.stages[idx].done;
+        saveState(); renderGoals();
+        if (document.getElementById("page-today") && !document.getElementById("page-today").classList.contains("hidden")) {
+          renderToday();
+        }
+      };
+    });
     list.appendChild(card);
   });
 }
@@ -8125,6 +8742,16 @@ function renderHabits() {
     list.innerHTML = `<div class="empty"><div class="emoji">🌱</div><p>${t("habits.empty")}</p><button class="btn" onclick="openHabitForm()">${t("habits.add")}</button></div>`;
     return;
   }
+  const cold = abandonedHabits();
+  if (cold.length) {
+    const box = document.createElement("div");
+    box.className = "abandoned-box";
+    box.innerHTML = `<div class="ab-title">${t("habits.abandonedTitle")}</div>
+      <div class="ab-hint">${t("habits.abandonedHint")}</div>` +
+      cold.map(c => `<div class="ab-item"><span>${c.habit.emoji || ""} ${escapeHtml(c.habit.name)}</span>
+        <span>${t("habits.missedDays").replace("{n}", String(c.missed))}</span></div>`).join("");
+    list.appendChild(box);
+  }
   const today = todayStr();
   state.habits.forEach(h => {
     const val = habitValue(h, today);
@@ -8143,6 +8770,7 @@ function renderHabits() {
         <div class="tags">
           ${st.current > 0 ? `<span class="tag" style="color:#f97316">🔥 ${st.current} ${t("habits.streak")}</span>` : ""}
           <span class="tag">${t("habits.today")}: ${val}/${h.target}</span>
+          ${(() => { const g = h.goalId && state.goals.find(x => x.id === h.goalId); return g ? `<span class="tag">${escapeHtml(g.title || "")}</span>` : ""; })()}
         </div>
       </div>
       <div class="row-actions">
@@ -8215,11 +8843,153 @@ function openHabitDetail(habit) {
 }
 
 /* ---------- LEARNING ---------- */
+
+function subjectMasteryMap() {
+  const map = {};
+  state.learnings.forEach(l => {
+    const key = (l.subject || "").trim() || "?";
+    if (!map[key]) map[key] = { minutes: 0, sessions: 0, masterySum: 0 };
+    map[key].minutes += (+l.minutes || 0);
+    map[key].sessions += 1;
+    map[key].masterySum += (l.mastery != null ? +l.mastery : 3);
+  });
+  return Object.keys(map).map(name => ({
+    name,
+    minutes: map[name].minutes,
+    sessions: map[name].sessions,
+    mastery: map[name].sessions ? (map[name].masterySum / map[name].sessions) : 0
+  })).sort((a, b) => b.minutes - a.minutes);
+}
+function dueFlashcards() {
+  const today = todayStr();
+  return (state.flashcards || []).filter(c => !c.due || c.due <= today);
+}
+function gradeFlashcard(card, good) {
+  const today = todayStr();
+  card.reps = (card.reps || 0) + 1;
+  card.ease = card.ease || 2.3;
+  if (!good) {
+    card.interval = 0;
+    card.due = today;
+    card.ease = Math.max(1.3, card.ease - 0.2);
+  } else {
+    card.interval = !card.interval ? 1 : (card.interval === 1 ? 3 : Math.round(card.interval * card.ease));
+    card.ease = Math.min(3.0, card.ease + 0.05);
+    const d = new Date(today + "T00:00:00");
+    d.setDate(d.getDate() + card.interval);
+    card.due = d.toISOString().slice(0, 10);
+  }
+  saveState();
+}
+
+function shuffleInPlace(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+let quizQueue = [];
+let quizIndex = 0;
+let quizLocked = false;
+function quizDistractors(card, n) {
+  const pool = (state.flashcards || [])
+    .filter(c => c.id !== card.id && (c.back || "").trim() && (c.back || "") !== (card.back || ""))
+    .map(c => c.back.trim());
+  shuffleInPlace(pool);
+  const out = [];
+  for (const b of pool) {
+    if (!out.includes(b)) out.push(b);
+    if (out.length >= n) break;
+  }
+  return out;
+}
+function showQuizCard() {
+  quizLocked = false;
+  const card = quizQueue[quizIndex];
+  const nextBtn = document.getElementById("qz-next");
+  const feedback = document.getElementById("qz-feedback");
+  if (!card) {
+    closeOverlay("overlay-card-quiz");
+    renderLearning();
+    toast(t("learning.noDue"));
+    return;
+  }
+  document.getElementById("qz-progress").textContent =
+    t("learning.quizProgress").replace("{i}", String(quizIndex + 1)).replace("{n}", String(quizQueue.length));
+  document.getElementById("qz-subject").textContent = card.subject || "";
+  document.getElementById("qz-front").textContent = card.front || "";
+  feedback.style.display = "none"; feedback.textContent = "";
+  nextBtn.style.display = "none";
+  const correct = (card.back || "").trim() || "—";
+  const choices = shuffleInPlace([correct, ...quizDistractors(card, 3)]);
+  const host = document.getElementById("qz-choices");
+  host.innerHTML = "";
+  choices.forEach((choice) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "qz-choice";
+    btn.textContent = choice;
+    btn.onclick = () => {
+      if (quizLocked) return;
+      quizLocked = true;
+      const ok = choice === correct;
+      gradeFlashcard(card, ok);
+      Array.from(host.querySelectorAll(".qz-choice")).forEach((el) => {
+        el.disabled = true;
+        if (el.textContent === correct) el.classList.add("correct");
+        else if (el === btn && !ok) el.classList.add("wrong");
+      });
+      feedback.style.display = "block";
+      feedback.textContent = ok
+        ? t("learning.quizCorrect")
+        : t("learning.quizWrong").replace("{a}", correct);
+      nextBtn.style.display = "";
+    };
+    host.appendChild(btn);
+  });
+}
+
+function detectUnusualSpends() {
+  const finances = state.finances || [];
+  const today = new Date(todayStr() + "T00:00:00");
+  const recentCut = new Date(today); recentCut.setDate(recentCut.getDate() - 14);
+  const baseCut = new Date(today); baseCut.setDate(baseCut.getDate() - 90);
+  const recentISO = recentCut.toISOString().slice(0, 10);
+  const baseISO = baseCut.toISOString().slice(0, 10);
+  const byCat = {};
+  finances.filter(f => f.type === "expense" && f.date && f.date >= baseISO && f.date < recentISO)
+    .forEach(f => {
+      const cat = (f.category || "otros").toLowerCase();
+      (byCat[cat] = byCat[cat] || []).push(+f.amount || 0);
+    });
+  const avg = (arr) => arr.length ? arr.reduce((s, n) => s + n, 0) / arr.length : 0;
+  const alerts = [];
+  finances.filter(f => f.type === "expense" && f.date && f.date >= recentISO)
+    .forEach(f => {
+      const cat = (f.category || "otros").toLowerCase();
+      const hist = byCat[cat] || [];
+      if (hist.length < 2) return;
+      const a = avg(hist);
+      const amount = +f.amount || 0;
+      if (a > 0 && amount >= Math.max(a * 1.75, a + 15) && amount >= 20) {
+        alerts.push({ id: f.id, category: f.category || cat, amount, avg: a, date: f.date, note: f.note || "" });
+      }
+    });
+  alerts.sort((a, b) => b.amount / b.avg - a.amount / a.avg);
+  return alerts.slice(0, 5);
+}
+function netWorth() {
+  return (state.accounts || []).reduce((s, a) => {
+    const bal = +a.balance || 0;
+    return s + (a.type === "debt" ? -Math.abs(bal) : bal);
+  }, 0);
+}
+
 function renderLearning() {
   const stats = computeStats();
   document.getElementById("learn-total").textContent = stats.learnSessions;
   document.getElementById("learn-min").textContent = stats.learnMinutesTotal;
-  // racha de días con al menos 1 sesión
   const days = new Set(state.learnings.map(l => l.date));
   let lstreak = 0; let d = new Date(todayStr() + "T00:00:00");
   for (let i = 0; i < 365; i++) {
@@ -8228,21 +8998,46 @@ function renderLearning() {
     d.setDate(d.getDate() - 1);
   }
   document.getElementById("learn-streak").textContent = lstreak;
+
+  const subHost = document.getElementById("learn-subjects");
+  if (subHost) {
+    const subs = subjectMasteryMap();
+    subHost.innerHTML = subs.length
+      ? `<div class="subj-grid">${subs.map(s => `
+          <div class="subj-card">
+            <div class="name">${escapeHtml(s.name)}</div>
+            <div class="meta">${s.sessions} · ${s.minutes}′ · ★ ${s.mastery.toFixed(1)}</div>
+            <div class="mastery"><span style="width:${Math.min(100, s.mastery * 20)}%"></span></div>
+          </div>`).join("")}</div>`
+      : `<div class="empty"><p>${t("learning.empty")}</p></div>`;
+  }
+
+  const due = dueFlashcards();
+  const dueEl = document.getElementById("learn-cards-due");
+  if (dueEl) dueEl.textContent = due.length ? t("learning.due").replace("{n}", String(due.length)) : t("learning.noDue");
+  const cardsHost = document.getElementById("learn-cards-list");
+  if (cardsHost) {
+    const cards = (state.flashcards || []).slice().reverse().slice(0, 20);
+    cardsHost.innerHTML = cards.length
+      ? cards.map(c => `<div class="card-row"><span>${escapeHtml(c.subject || "")}: ${escapeHtml(c.front || "")}</span>
+          <span class="tag">${c.due || todayStr()}</span></div>`).join("")
+      : "";
+  }
+
   const list = document.getElementById("learning-list");
   list.innerHTML = "";
   if (state.learnings.length === 0) {
     list.innerHTML = `<div class="empty"><div class="emoji">📚</div><p>${t("learning.empty")}</p></div>`;
     return;
   }
-  state.learnings.slice().reverse().slice(0, 30).forEach(l => {
+  state.learnings.slice().reverse().slice(0, 40).forEach(l => {
     const card = document.createElement("div");
     card.className = "list-card";
     card.innerHTML = `
       <div class="accent-bar" style="background:var(--accent)"></div>
       <div class="info">
         <div class="t">${escapeHtml(l.subject)}</div>
-        <div class="s">${l.date} · ${l.minutes} ${t("learning.min")}</div>
-        ${l.notes ? `<div class="tags"><span class="tag">${escapeHtml(l.notes)}</span></div>` : ""}
+        <div class="s">${l.minutes}′ · ${l.date} · ★ ${l.mastery != null ? l.mastery : 3}${l.notes ? " · " + escapeHtml(l.notes) : ""}</div>
       </div>
       <div class="row-actions">
         <button class="act-edit" title="${t("common.edit")}">✎</button>
@@ -8297,11 +9092,17 @@ function renderJournal() {
     card.className = "list-card journal-card";
     // Vista previa truncada (sin highlight en la lista, para no romper layout)
     const preview = j.text.length > 120 ? j.text.slice(0, 120) + "…" : j.text;
+    const bits = [];
+    if (j.helped) bits.push("↑ " + j.helped);
+    if (j.blocked) bits.push("↓ " + j.blocked);
+    if (j.lesson) bits.push("✎ " + j.lesson);
+    const extra = bits.length ? ("\n" + bits.join(" · ")) : "";
+    const previewFull = preview + extra;
     card.innerHTML = `
       <div style="font-size:1.8rem">${j.mood}</div>
       <div class="info">
         <div class="t">${j.date}</div>
-        <div class="s" style="white-space:pre-wrap">${escapeHtml(preview)}</div>
+        <div class="s" style="white-space:pre-wrap">${escapeHtml(previewFull.length > 160 ? previewFull.slice(0,160) + "…" : previewFull)}</div>
       </div>
       <div class="row-actions">
         <button class="act-edit" title="${t("common.edit")}">✎</button>
@@ -8338,7 +9139,11 @@ function openJournalReader(id) {
   const q = journalFilters.text.trim();
   document.getElementById("reader-date").textContent = j.date;
   document.getElementById("reader-mood").textContent = j.mood;
-  document.getElementById("reader-text").innerHTML = highlightText(j.text, q);
+  const parts = [j.text || ""];
+  if (j.helped) parts.push("\n\n" + t("journal.helped") + "\n" + j.helped);
+  if (j.blocked) parts.push("\n\n" + t("journal.blocked") + "\n" + j.blocked);
+  if (j.lesson) parts.push("\n\n" + t("journal.lesson") + "\n" + j.lesson);
+  document.getElementById("reader-text").innerHTML = highlightText(parts.join(""), q);
   document.getElementById("journal-reader").classList.add("open");
 }
 function closeJournalReader() {
@@ -8358,6 +9163,14 @@ function renderProjects() {
     const card = document.createElement("div");
     card.className = "list-card";
     const isDone = p.status === "done";
+    const st = stagesProgress(p);
+    const stagesHtml = (Array.isArray(p.stages) && p.stages.length)
+      ? `<div class="goal-stages">${p.stages.map((s, idx) => `
+          <div class="goal-stage${s.done ? " done" : ""}" data-stage-idx="${idx}">
+            <button type="button" class="st-check">${s.done ? "✓" : ""}</button>
+            <span>${escapeHtml(s.title)}</span>
+          </div>`).join("")}</div>`
+      : "";
     card.innerHTML = `
       <div class="accent-bar" style="background:${isDone ? 'var(--success)' : 'var(--accent)'}"></div>
       <div class="info">
@@ -8366,7 +9179,10 @@ function renderProjects() {
         <div class="tags">
           ${p.date ? `<span class="tag">📅 ${p.date}</span>` : ""}
           <span class="tag">${isDone ? t("projects.done") : t("projects.active")}</span>
+          ${st ? `<span class="tag">${st.done}/${st.total}</span>` : ""}
+          ${p.resources ? `<span class="tag">${escapeHtml(p.resources).slice(0,40)}</span>` : ""}
         </div>
+        ${stagesHtml}
       </div>
       <div class="row-actions">
         <button class="act-toggle" title="${t("common.toggle")}">${isDone ? "↺" : "✓"}</button>
@@ -8381,6 +9197,15 @@ function renderProjects() {
         deleteById("projects", p.id); saveState(); renderProjects(); toast(t("toast.deleted"));
       });
     };
+    card.querySelectorAll(".goal-stage").forEach(row => {
+      row.querySelector(".st-check").onclick = (e) => {
+        e.stopPropagation();
+        const idx = +row.dataset.stageIdx;
+        if (!p.stages[idx]) return;
+        p.stages[idx].done = !p.stages[idx].done;
+        saveState(); renderProjects();
+      };
+    });
     list.appendChild(card);
   });
 }
@@ -8464,6 +9289,37 @@ function renderAnalysis() {
       t(delta >= 0 ? "analysis.focusInsight" : "analysis.focusInsightNeg")
         .replace("{a}", ef.high).replace("{b}", ef.low).replace("{d}", Math.abs(delta)));
   } else html += paCard("🎯", "analysis.focus", paEmptyKey("analysis.focusEmpty"));
+
+  // 6. Evolución económica (últimos 3 meses)
+  const months = [];
+  const now = new Date();
+  for (let i = 2; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const ym = d.toISOString().slice(0, 7);
+    const items = (state.finances || []).filter(f => (f.date || "").slice(0, 7) === ym);
+    const income = items.filter(f => f.type === "income").reduce((s, f) => s + (+f.amount || 0), 0);
+    const expense = items.filter(f => f.type === "expense").reduce((s, f) => s + (+f.amount || 0), 0);
+    months.push({ ym, income, expense, label: d.toLocaleString(L === "en" ? "en" : "es", { month: "short", year: "2-digit" }) });
+  }
+  const finEnough = months.some(m => m.income > 0 || m.expense > 0);
+  if (finEnough) {
+    const max = Math.max(...months.map(m => Math.max(m.income, m.expense)), 1);
+    const last = months[months.length - 1];
+    const prev = months[months.length - 2];
+    const delta = last.expense - prev.expense;
+    html += paCard("💶", "analysis.finance",
+      months.map(m =>
+        paBar(m.label + " · " + t("analysis.spend"), m.expense, max, "€", false) +
+        paBar(m.label + " · " + t("analysis.income"), m.income, max, "€", true)
+      ).join(""),
+      t(delta > 0 ? "analysis.financeInsightUp" : "analysis.financeInsightDown")
+        .replace("{d}", String(Math.abs(Math.round(delta)))));
+    const alerts = typeof detectUnusualSpends === "function" ? detectUnusualSpends() : [];
+    if (alerts.length) {
+      html += '<div class="pa-insight">⚠️ ' + t("finance.spendAlerts") + ": " +
+        alerts.slice(0, 2).map(a => escapeHtml(a.category)).join(", ") + "</div>";
+    }
+  } else html += paCard("💶", "analysis.finance", paEmptyKey("analysis.financeEmpty"));
 
   host.innerHTML = html;
 }
@@ -8642,10 +9498,112 @@ function renderFinance() {
   const expense = monthItems.filter(f => f.type==="expense").reduce((s,f)=>s+(+f.amount||0),0);
   const balance = income - expense;
   const fmt = n => n.toLocaleString(L, {minimumFractionDigits:2, maximumFractionDigits:2});
+  const worth = netWorth();
   summary.innerHTML = `
     <div class="fs-box income"><div class="v">+${fmt(income)}</div><div class="l">${L==="es"?"Ingresos":"Income"}</div></div>
     <div class="fs-box expense"><div class="v">-${fmt(expense)}</div><div class="l">${L==="es"?"Gastos":"Expenses"}</div></div>
-    <div class="fs-box balance"><div class="v">${balance>=0?"+":""}${fmt(balance)}</div><div class="l">${L==="es"?"Balance":"Balance"}</div></div>`;
+    <div class="fs-box balance"><div class="v">${balance>=0?"+":""}${fmt(balance)}</div><div class="l">${L==="es"?"Balance":"Balance"}</div></div>
+    <div class="fs-box balance"><div class="v">${fmt(worth)}</div><div class="l">${t("finance.netWorth")}</div></div>`;
+  const alertHost = document.getElementById("finance-alerts");
+  if (alertHost) {
+    const alerts = detectUnusualSpends();
+    if (!alerts.length) alertHost.innerHTML = "";
+    else {
+      const fmtA = n => n.toLocaleString(L, {minimumFractionDigits:0, maximumFractionDigits:0});
+      alertHost.innerHTML = `<div class="spend-alert"><div class="sa-title">${t("finance.spendAlerts")}</div>${
+        alerts.map(a => `<div class="sa-item">${t("finance.spendAlertItem")
+          .replace("{cat}", escapeHtml(a.category))
+          .replace("{amount}", fmtA(a.amount))
+          .replace("{avg}", fmtA(a.avg))}</div>`).join("")
+      }</div>`;
+    }
+  }
+  const acctHost = document.getElementById("finance-accounts");
+  if (acctHost) {
+    const accts = state.accounts || [];
+    acctHost.innerHTML = accts.length ? accts.map(a => `
+      <div class="acct-row ${a.type === "debt" ? "debt" : ""}">
+        <div><strong>${escapeHtml(a.name)}</strong> <span class="tag">${a.type}</span></div>
+        <div class="amt">${a.type === "debt" ? "-" : ""}${fmt(Math.abs(+a.balance || 0))}</div>
+      </div>`).join("") : `<div class="empty"><p>${t("finance.addAccount")}</p></div>`;
+  }
+  const budHost = document.getElementById("finance-budgets");
+  if (budHost) {
+    const monthBudgets = (state.budgets || []).filter(b => b.month === ym);
+    budHost.innerHTML = monthBudgets.length ? monthBudgets.map(b => {
+      const used = monthItems.filter(f => f.type === "expense" && (f.category || "").toLowerCase() === (b.category || "").toLowerCase())
+        .reduce((s, f) => s + (+f.amount || 0), 0);
+      const limit = +b.limit || 0;
+      const pct = limit > 0 ? Math.min(100, Math.round(used / limit * 100)) : 0;
+      const over = used > limit && limit > 0;
+      return `<div class="budget-row${over ? " over" : ""}">
+        <div class="top"><span>${escapeHtml(b.category)}${over ? " · " + t("finance.overBudget") : ""}</span>
+        <span>${t("finance.budgetUsed").replace("{used}", fmt(used)).replace("{limit}", fmt(limit))}</span></div>
+        <div class="bar"><span style="width:${pct}%"></span></div>
+      </div>`;
+    }).join("") : `<div class="empty"><p>${t("finance.addBudget")}</p></div>`;
+  }
+
+  const savHost = document.getElementById("finance-savings");
+  if (savHost) {
+    const goals = state.savings_goals || [];
+    savHost.innerHTML = "";
+    if (!goals.length) {
+      savHost.innerHTML = `<div class="empty"><p>${t("finance.addSaving")}</p></div>`;
+    } else {
+      goals.forEach(g => {
+        const target = +g.target || 0;
+        const saved = +g.saved || 0;
+        const pct = target > 0 ? Math.min(100, Math.round(saved / target * 100)) : 0;
+        const row = document.createElement("div");
+        row.className = "saving-row";
+        row.innerHTML = `
+          <div class="top">
+            <div>
+              <div class="name">${escapeHtml(g.name)}</div>
+              <div class="meta">${fmt(saved)} / ${fmt(target)}${g.deadline ? " · 📅 " + g.deadline : ""} · ${pct}%</div>
+            </div>
+          </div>
+          <div class="bar"><span style="width:${pct}%"></span></div>
+          <div class="actions">
+            <button class="btn ghost sv-add" type="button">${t("finance.savingAdd")}</button>
+            <button class="danger sv-del" type="button">🗑️</button>
+          </div>`;
+        row.querySelector(".sv-add").onclick = () => {
+          window._savingEditId = g.id;
+          document.getElementById("sv-add-amt").value = "10";
+          openOverlay("overlay-saving-add");
+        };
+        row.querySelector(".sv-del").onclick = () => {
+          confirmDelete(t("common.delete") + "?", () => {
+            state.savings_goals = (state.savings_goals || []).filter(x => x.id !== g.id);
+            saveState(); renderFinance(); toast(t("toast.deleted"));
+          });
+        };
+        savHost.appendChild(row);
+      });
+    }
+  }
+
+  const cmpHost = document.getElementById("finance-compare");
+  if (cmpHost) {
+    const prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+    const prevYm = prev.toISOString().slice(0, 7);
+    const prevItems = state.finances.filter(f => (f.date || "").slice(0, 7) === prevYm);
+    const prevExpense = prevItems.filter(f => f.type === "expense").reduce((s, f) => s + (+f.amount || 0), 0);
+    const prevIncome = prevItems.filter(f => f.type === "income").reduce((s, f) => s + (+f.amount || 0), 0);
+    const delta = expense - prevExpense;
+    const deltaCls = delta > 0 ? "up" : (delta < 0 ? "down" : "");
+    const deltaTxt = (delta > 0 ? "+" : "") + fmt(delta);
+    cmpHost.innerHTML = `
+      <div class="compare-grid">
+        <div class="compare-box"><div class="v">${fmt(expense)}</div><div class="l">${t("finance.thisMonth")} · ${L==="es"?"Gastos":"Spend"}</div></div>
+        <div class="compare-box"><div class="v">${fmt(prevExpense)}</div><div class="l">${t("finance.lastMonth")} · ${L==="es"?"Gastos":"Spend"}</div></div>
+        <div class="compare-box"><div class="v">+${fmt(income)}</div><div class="l">${t("finance.thisMonth")} · ${L==="es"?"Ingresos":"Income"}</div></div>
+        <div class="compare-box"><div class="v">+${fmt(prevIncome)}</div><div class="l">${t("finance.lastMonth")} · ${L==="es"?"Ingresos":"Income"}</div></div>
+      </div>
+      <div class="compare-delta ${deltaCls}">${t("finance.deltaSpend")}: ${deltaTxt}</div>`;
+  }
   // Lista (30 últimos)
   const items = state.finances.slice().reverse().slice(0, 30);
   list.innerHTML = "";
@@ -9630,6 +10588,10 @@ window.openGoalForm = function(editId) {
   document.getElementById("g-title").value = g ? g.title : "";
   document.getElementById("g-desc").value = g ? (g.desc || "") : "";
   document.getElementById("g-date").value = g && g.date ? g.date : "";
+  const startEl = document.getElementById("g-start");
+  if (startEl) startEl.value = g && g.startDate ? g.startDate : todayStr();
+  const stagesEl = document.getElementById("g-stages");
+  if (stagesEl) stagesEl.value = g && Array.isArray(g.stages) ? g.stages.map(s => s.title).join("\n") : "";
   gPrio = g ? g.priority : 2;
   gType = g ? g.type : "outcome";
   document.querySelectorAll("#g-prio button").forEach(b => b.classList.toggle("active", parseInt(b.dataset.v) === gPrio));
@@ -9650,17 +10612,28 @@ document.querySelectorAll("#g-type button").forEach(b => b.onclick = () => {
 document.getElementById("g-save").onclick = () => {
   const title = document.getElementById("g-title").value.trim();
   if (!title) { toast(t("toast.fillTitle")); return; }
+  const startDate = (document.getElementById("g-start") && document.getElementById("g-start").value) || todayStr();
+  const date = document.getElementById("g-date").value || null;
+  const stagesText = document.getElementById("g-stages") ? document.getElementById("g-stages").value : "";
   if (editingId) {
     const g = state.goals.find(x => x.id === editingId);
     if (g) {
       g.title = title; g.desc = document.getElementById("g-desc").value.trim();
-      g.type = gType; g.priority = gPrio; g.date = document.getElementById("g-date").value || null;
+      g.type = gType; g.priority = gPrio; g.date = date; g.startDate = startDate;
+      const prev = Array.isArray(g.stages) ? g.stages : [];
+      const titles = String(stagesText || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
+      g.stages = titles.map((tt, i) => {
+        const old = prev.find(s => s.title === tt) || prev[i];
+        return { id: (old && old.id) || uid(), title: tt, done: !!(old && old.done && old.title === tt) };
+      });
     }
     toast(t("toast.saved"));
   } else {
-    state.goals.push({ id: uid(), title, desc: document.getElementById("g-desc").value.trim(),
-      type: gType, status: "active", priority: gPrio, date: document.getElementById("g-date").value || null,
-      createdAt: Date.now() });
+    state.goals.push({
+      id: uid(), title, desc: document.getElementById("g-desc").value.trim(),
+      type: gType, status: "active", priority: gPrio, date, startDate,
+      stages: parseStagesText(stagesText), createdAt: Date.now()
+    });
     toast(t("toast.added"));
   }
   editingId = null;
@@ -9684,6 +10657,12 @@ window.openHabitForm = function(editId) {
   document.querySelectorAll("#h-days button").forEach(b => b.classList.toggle("active", hDays.includes(parseInt(b.dataset.v))));
   document.querySelectorAll("#h-color button").forEach(b => b.classList.toggle("active", b.dataset.v === hColor));
   document.getElementById("h-days-wrap").style.display = hFreq === "custom" ? "block" : "none";
+  const hGoal = document.getElementById("h-goal");
+  if (hGoal) {
+    const goals = (state.goals || []).filter(g => g.status !== "done" && g.status !== "archived");
+    hGoal.innerHTML = '<option value="">—</option>' + goals.map(g =>
+      '<option value="' + g.id + '"' + (h && h.goalId === g.id ? " selected" : "") + '>' + escapeHtml(g.title || "") + "</option>").join("");
+  }
   document.getElementById("h-save").textContent = h ? t("common.save") : t("habits.add");
   openOverlay("overlay-habit");
   setTimeout(() => document.getElementById("h-name").focus(), 100);
@@ -9715,6 +10694,7 @@ document.getElementById("h-save").onclick = () => {
       h.freq = hFreq; h.days = hDays; h.target = parseInt(document.getElementById("h-target").value) || 1;
       h.min = parseInt(document.getElementById("h-min").value) || 1;
       h.unit = document.getElementById("h-unit").value.trim(); h.color = hColor;
+      h.goalId = (document.getElementById("h-goal") || {}).value || null;
     }
     toast(t("toast.saved"));
   } else {
@@ -9722,7 +10702,8 @@ document.getElementById("h-save").onclick = () => {
       id: uid(), name, emoji: document.getElementById("h-emoji").value || "✅",
       freq: hFreq, days: hDays, target: parseInt(document.getElementById("h-target").value) || 1,
       min: parseInt(document.getElementById("h-min").value) || 1,
-      unit: document.getElementById("h-unit").value.trim(), color: hColor
+      unit: document.getElementById("h-unit").value.trim(), color: hColor,
+      goalId: (document.getElementById("h-goal") || {}).value || null
     });
     toast(t("toast.added"));
   }
@@ -9737,6 +10718,8 @@ window.openTaskForm = function(editId) {
   const x = editId ? state.tasks.find(t => t.id === editId) : null;
   document.getElementById("t-title").value = x ? x.title : "";
   document.getElementById("t-notes").value = x ? (x.notes || "") : "";
+  const stepsEl = document.getElementById("t-steps");
+  if (stepsEl) stepsEl.value = x && Array.isArray(x.steps) ? x.steps.map(s => s.title).join("\n") : "";
   document.getElementById("t-date").value = x && x.date ? x.date : todayStr();
   tPrio = x ? x.prio : 3;
   document.querySelectorAll("#t-prio button").forEach(b => b.classList.toggle("active", parseInt(b.dataset.v) === tPrio));
@@ -9756,19 +10739,27 @@ document.querySelectorAll("#t-prio button").forEach(b => b.onclick = () => {
 document.getElementById("t-save").onclick = () => {
   const title = document.getElementById("t-title").value.trim();
   if (!title) { toast(t("toast.fillTitle")); return; }
+  const stepsText = document.getElementById("t-steps") ? document.getElementById("t-steps").value : "";
   if (editingId) {
     const x = state.tasks.find(t => t.id === editingId);
     if (x) {
       x.title = title; x.notes = document.getElementById("t-notes").value.trim();
       x.prio = tPrio; x.date = document.getElementById("t-date").value || null;
       x.goalId = document.getElementById("t-goal").value || null;
+      const prev = Array.isArray(x.steps) ? x.steps : [];
+      const titles = String(stepsText || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
+      x.steps = titles.map((tt, i) => {
+        const old = prev.find(s => s.title === tt) || prev[i];
+        return { id: (old && old.id) || uid(), title: tt, done: !!(old && old.done && old.title === tt) };
+      });
     }
     toast(t("toast.saved"));
   } else {
     state.tasks.push({
       id: uid(), title, notes: document.getElementById("t-notes").value.trim(),
       prio: tPrio, date: document.getElementById("t-date").value || null,
-      goalId: document.getElementById("t-goal").value || null, status: "todo", createdAt: Date.now()
+      goalId: document.getElementById("t-goal").value || null, status: "todo",
+      steps: parseStepsText(stepsText), createdAt: Date.now()
     });
     toast(t("toast.added"));
   }
@@ -9786,24 +10777,199 @@ function openLearningForm(editId) {
   document.getElementById("l-subject").value = l ? l.subject : "";
   document.getElementById("l-minutes").value = l ? l.minutes : 30;
   document.getElementById("l-notes").value = l ? (l.notes || "") : "";
+  const mastery = l && l.mastery != null ? +l.mastery : 3;
+  document.querySelectorAll("#l-mastery button").forEach(b => b.classList.toggle("active", +b.dataset.v === mastery));
+  const gSel = document.getElementById("l-goal");
+  const pSel = document.getElementById("l-project");
+  if (gSel) {
+    const goals = (state.goals || []).filter(g => g.status !== "done" && g.status !== "archived");
+    gSel.innerHTML = '<option value="">—</option>' + goals.map(g =>
+      '<option value="' + g.id + '"' + (l && l.goalId === g.id ? " selected" : "") + '>' + escapeHtml(g.title || "") + "</option>").join("");
+  }
+  if (pSel) {
+    const projects = (state.projects || []).filter(p => p.status !== "done");
+    pSel.innerHTML = '<option value="">—</option>' + projects.map(p =>
+      '<option value="' + p.id + '"' + (l && l.projectId === p.id ? " selected" : "") + '>' + escapeHtml(p.name || "") + "</option>").join("");
+  }
   document.getElementById("l-save").textContent = l ? t("common.save") : t("learning.add");
   openOverlay("overlay-learning");
   setTimeout(() => document.getElementById("l-subject").focus(), 100);
 }
+document.querySelectorAll("#l-mastery button").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll("#l-mastery button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+  };
+});
 document.getElementById("btn-add-learning").onclick = () => openLearningForm();
+document.getElementById("btn-add-card").onclick = () => {
+  document.getElementById("c-subject").value = "";
+  document.getElementById("c-front").value = "";
+  document.getElementById("c-back").value = "";
+  openOverlay("overlay-card");
+};
+document.getElementById("c-save").onclick = () => {
+  const subject = document.getElementById("c-subject").value.trim();
+  const front = document.getElementById("c-front").value.trim();
+  const back = document.getElementById("c-back").value.trim();
+  if (!front || !back) { toast(t("toast.fillTitle")); return; }
+  if (!Array.isArray(state.flashcards)) state.flashcards = [];
+  state.flashcards.push({
+    id: uid(), subject: subject || "General", front, back,
+    due: todayStr(), interval: 0, ease: 2.3, reps: 0
+  });
+  saveState(); closeOverlay("overlay-card"); renderLearning(); toast(t("toast.added"));
+};
+let reviewQueue = [];
+let reviewIndex = 0;
+function showReviewCard() {
+  const card = reviewQueue[reviewIndex];
+  if (!card) { closeOverlay("overlay-card-review"); renderLearning(); toast(t("learning.noDue")); return; }
+  document.getElementById("cr-subject").textContent = card.subject || "";
+  document.getElementById("cr-front").textContent = card.front || "";
+  const back = document.getElementById("cr-back");
+  back.style.display = "none"; back.textContent = card.back || "";
+  document.getElementById("cr-actions").innerHTML =
+    '<button class="btn full" id="cr-reveal">' + t("learning.reveal") + "</button>";
+  document.getElementById("cr-reveal").onclick = () => {
+    back.style.display = "block";
+    document.getElementById("cr-actions").innerHTML =
+      '<button class="btn ghost" id="cr-again">' + t("learning.again") + "</button>" +
+      '<button class="btn full" id="cr-good">' + t("learning.good") + "</button>";
+    document.getElementById("cr-again").onclick = () => {
+      gradeFlashcard(card, false); reviewIndex++; showReviewCard();
+    };
+    document.getElementById("cr-good").onclick = () => {
+      gradeFlashcard(card, true); reviewIndex++; showReviewCard();
+    };
+  };
+}
+document.getElementById("btn-review-cards").onclick = () => {
+  reviewQueue = dueFlashcards().slice();
+  reviewIndex = 0;
+  if (!reviewQueue.length) { toast(t("learning.noDue")); return; }
+  openOverlay("overlay-card-review");
+  showReviewCard();
+};
+document.getElementById("btn-quiz-cards").onclick = () => {
+  const cards = (state.flashcards || []).filter(c => (c.front || "").trim() && (c.back || "").trim());
+  if (cards.length < 2) { toast(t("learning.quizNeed")); return; }
+  const due = dueFlashcards().filter(c => (c.front || "").trim() && (c.back || "").trim());
+  quizQueue = (due.length >= 2 ? due : cards).slice();
+  shuffleInPlace(quizQueue);
+  quizQueue = quizQueue.slice(0, Math.min(10, quizQueue.length));
+  quizIndex = 0;
+  openOverlay("overlay-card-quiz");
+  showQuizCard();
+};
+document.getElementById("qz-next").onclick = () => {
+  quizIndex++;
+  showQuizCard();
+};
+document.getElementById("qz-close").onclick = () => {
+  closeOverlay("overlay-card-quiz");
+  renderLearning();
+};
+let acType = "bank";
+document.querySelectorAll("#ac-type button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#ac-type button").forEach(x => x.classList.remove("active"));
+  b.classList.add("active"); acType = b.dataset.v;
+});
+if (document.getElementById("btn-account-add")) {
+  document.getElementById("btn-account-add").onclick = () => {
+    document.getElementById("ac-name").value = "";
+    document.getElementById("ac-bal").value = "0";
+    acType = "bank";
+    document.querySelectorAll("#ac-type button").forEach(b => b.classList.toggle("active", b.dataset.v === "bank"));
+    openOverlay("overlay-account");
+  };
+}
+
+
+if (document.getElementById("btn-saving-add")) {
+  document.getElementById("btn-saving-add").onclick = () => {
+    document.getElementById("sv-name").value = "";
+    document.getElementById("sv-target").value = "500";
+    document.getElementById("sv-saved").value = "0";
+    document.getElementById("sv-date").value = "";
+    openOverlay("overlay-saving");
+  };
+}
+if (document.getElementById("sv-save")) {
+  document.getElementById("sv-save").onclick = () => {
+    const name = document.getElementById("sv-name").value.trim();
+    const target = parseFloat(document.getElementById("sv-target").value) || 0;
+    const saved = parseFloat(document.getElementById("sv-saved").value) || 0;
+    const deadline = document.getElementById("sv-date").value || null;
+    if (!name) { toast(t("toast.fillTitle")); return; }
+    if (!Array.isArray(state.savings_goals)) state.savings_goals = [];
+    state.savings_goals.push({ id: uid(), name, target, saved, deadline });
+    saveState(); closeOverlay("overlay-saving"); renderFinance(); toast(t("toast.added"));
+  };
+}
+if (document.getElementById("sv-add-save")) {
+  document.getElementById("sv-add-save").onclick = () => {
+    const id = window._savingEditId;
+    const amt = parseFloat(document.getElementById("sv-add-amt").value) || 0;
+    const g = (state.savings_goals || []).find(x => x.id === id);
+    if (!g) { closeOverlay("overlay-saving-add"); return; }
+    g.saved = (+g.saved || 0) + Math.max(0, amt);
+    saveState(); closeOverlay("overlay-saving-add"); renderFinance(); toast(t("toast.saved"));
+  };
+}
+if (document.getElementById("btn-budget-add")) {
+  document.getElementById("btn-budget-add").onclick = () => {
+    document.getElementById("bg-cat").value = "";
+    document.getElementById("bg-limit").value = "100";
+    openOverlay("overlay-budget");
+  };
+}
+if (document.getElementById("bg-save")) {
+  document.getElementById("bg-save").onclick = () => {
+    const category = document.getElementById("bg-cat").value.trim();
+    const limit = parseFloat(document.getElementById("bg-limit").value) || 0;
+    if (!category) { toast(t("toast.fillTitle")); return; }
+    if (!Array.isArray(state.budgets)) state.budgets = [];
+    const month = new Date().toISOString().slice(0, 7);
+    const existing = state.budgets.find(b => b.month === month && (b.category || "").toLowerCase() === category.toLowerCase());
+    if (existing) existing.limit = limit;
+    else state.budgets.push({ id: uid(), category, limit, month });
+    saveState(); closeOverlay("overlay-budget"); renderFinance(); toast(t("toast.saved"));
+  };
+}
+if (document.getElementById("ac-save")) {
+  document.getElementById("ac-save").onclick = () => {
+    const name = document.getElementById("ac-name").value.trim();
+    if (!name) { toast(t("toast.fillTitle")); return; }
+    const balance = parseFloat(document.getElementById("ac-bal").value) || 0;
+    if (!Array.isArray(state.accounts)) state.accounts = [];
+    state.accounts.push({ id: uid(), name, balance, type: acType || "bank" });
+    saveState(); closeOverlay("overlay-account"); renderFinance(); toast(t("toast.added"));
+  };
+}
 document.getElementById("l-save").onclick = async () => {
   const subject = document.getElementById("l-subject").value.trim();
   if (!subject) { toast(t("toast.fillSubject")); return; }
   const minutes = parseInt(document.getElementById("l-minutes").value) || 1;
   const notes = document.getElementById("l-notes").value.trim();
+  const goalId = (document.getElementById("l-goal") || {}).value || null;
+  const projectId = (document.getElementById("l-project") || {}).value || null;
   if (editingId) {
     const l = state.learnings.find(x => x.id === editingId);
-    if (l) { l.subject = subject; l.minutes = minutes; l.notes = notes; }
+    if (l) {
+      l.subject = subject; l.minutes = minutes; l.notes = notes;
+      const mb = document.querySelector("#l-mastery button.active");
+      l.mastery = mb ? +mb.dataset.v : 3;
+      l.goalId = goalId || null;
+      l.projectId = projectId || null;
+    }
     editingId = null;
     saveState(); closeOverlay("overlay-learning"); toast(t("toast.saved")); renderLearning();
     return;
   }
-  const session = { id: uid(), subject, minutes, notes, date: todayStr(), ts: Date.now() };
+  const mb = document.querySelector("#l-mastery button.active");
+  const mastery = mb ? +mb.dataset.v : 3;
+  const session = { id: uid(), subject, minutes, notes, mastery, goalId: goalId || null, projectId: projectId || null, date: todayStr(), ts: Date.now() };
   state.learnings.push(session);
   saveState();
   closeOverlay("overlay-learning");
@@ -9821,6 +10987,12 @@ function openJournalForm(editId) {
   editingId = editId || null;
   const j = editId ? state.journal.find(x => x.id === editId) : null;
   document.getElementById("j-text").value = j ? j.text : "";
+  const helped = document.getElementById("j-helped");
+  const blocked = document.getElementById("j-blocked");
+  const lesson = document.getElementById("j-lesson");
+  if (helped) helped.value = j ? (j.helped || "") : "";
+  if (blocked) blocked.value = j ? (j.blocked || "") : "";
+  if (lesson) lesson.value = j ? (j.lesson || "") : "";
   jMood = j ? (j.mood || "🙂") : "🙂";
   document.querySelectorAll("#j-mood button").forEach(b => b.classList.toggle("active", b.dataset.v === jMood));
   document.getElementById("j-save").textContent = j ? t("common.save") : t("journal.add");
@@ -9835,14 +11007,17 @@ document.querySelectorAll("#j-mood button").forEach(b => b.onclick = () => {
 document.getElementById("j-save").onclick = () => {
   const text = document.getElementById("j-text").value.trim();
   if (!text) { toast(t("toast.fillJournal")); return; }
+  const helped = document.getElementById("j-helped") ? document.getElementById("j-helped").value.trim() : "";
+  const blocked = document.getElementById("j-blocked") ? document.getElementById("j-blocked").value.trim() : "";
+  const lesson = document.getElementById("j-lesson") ? document.getElementById("j-lesson").value.trim() : "";
   if (editingId) {
     const j = state.journal.find(x => x.id === editingId);
-    if (j) { j.text = text; j.mood = jMood; }
+    if (j) { j.text = text; j.mood = jMood; j.helped = helped; j.blocked = blocked; j.lesson = lesson; }
     editingId = null;
     saveState(); closeOverlay("overlay-journal"); toast(t("toast.saved")); renderJournal();
     return;
   }
-  state.journal.push({ id: uid(), mood: jMood, text, date: todayStr(), ts: Date.now() });
+  state.journal.push({ id: uid(), mood: jMood, text, helped, blocked, lesson, date: todayStr(), ts: Date.now() });
   saveState(); closeOverlay("overlay-journal"); toast(t("toast.added")); renderJournal();
 };
 
@@ -9853,6 +11028,8 @@ function openProjectForm(editId) {
   document.getElementById("p-name").value = p ? p.name : "";
   document.getElementById("p-desc").value = p ? (p.desc || "") : "";
   document.getElementById("p-date").value = p && p.date ? p.date : "";
+  document.getElementById("p-stages").value = p && Array.isArray(p.stages) ? p.stages.map(s => s.title).join("\n") : "";
+  document.getElementById("p-resources").value = p ? (p.resources || "") : "";
   document.getElementById("p-save").textContent = p ? t("common.save") : t("projects.add");
   openOverlay("overlay-project");
   setTimeout(() => document.getElementById("p-name").focus(), 100);
@@ -9861,18 +11038,34 @@ document.getElementById("btn-add-project").onclick = () => openProjectForm();
 document.getElementById("p-save").onclick = () => {
   const name = document.getElementById("p-name").value.trim();
   if (!name) { toast(t("toast.fillProject")); return; }
+  const resources = document.getElementById("p-resources").value.trim();
+  const stagesText = document.getElementById("p-stages").value;
   if (editingId) {
     const p = state.projects.find(x => x.id === editingId);
     if (p) {
       p.name = name; p.desc = document.getElementById("p-desc").value.trim();
       p.date = document.getElementById("p-date").value || null;
+      p.resources = resources;
+      const prev = Array.isArray(p.stages) ? p.stages : [];
+      const next = parseStagesText(stagesText);
+      next.forEach(ns => {
+        const old = prev.find(o => (o.title || "").toLowerCase() === ns.title.toLowerCase());
+        if (old && old.done) ns.done = true;
+      });
+      p.stages = next;
     }
     editingId = null;
     saveState(); closeOverlay("overlay-project"); toast(t("toast.saved")); renderProjects();
     return;
   }
-  state.projects.push({ id: uid(), name, desc: document.getElementById("p-desc").value.trim(),
-    date: document.getElementById("p-date").value || null, status: "active", createdAt: Date.now() });
+  state.projects.push({
+    id: uid(), name,
+    desc: document.getElementById("p-desc").value.trim(),
+    date: document.getElementById("p-date").value || null,
+    resources,
+    stages: parseStagesText(stagesText),
+    status: "active", createdAt: Date.now()
+  });
   saveState(); closeOverlay("overlay-project"); toast(t("toast.added")); renderProjects();
 };
 
@@ -10031,7 +11224,14 @@ function downloadBackup() {
     a.download = "lifeos-backup-" + ts + ".json";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    state.profile.lastBackupAt = Date.now();
+    saveState();
+    const nudge = document.getElementById("backup-nudge");
+    if (nudge) nudge.style.display = "none";
   } catch (e) { console.error("[backup] export:", e); }
+}
+if (document.getElementById("btn-backup-nudge")) {
+  document.getElementById("btn-backup-nudge").onclick = () => downloadBackup();
 }
 // Valida y aplica una copia (reemplaza el estado actual y persiste).
 // El sync posterior (si hay sesión) propagará la copia a la nube.
@@ -10062,7 +11262,18 @@ function handleBackupImport(file) {
 
 // Copia de seguridad (Fase 0)
 (function wireBackup() {
-  const btnExport = document.getElementById("btn-backup-export");
+  const btnExport = document.getElementById("btn-sw-status").onclick = async () => {
+  const el = document.getElementById("sw-status");
+  if (!("serviceWorker" in navigator)) { el.textContent = t("settings.swNo"); return; }
+  try {
+    const reg = await navigator.serviceWorker.getRegistration();
+    const ctrl = navigator.serviceWorker.controller;
+    el.textContent = reg
+      ? t("settings.swOk").replace("{s}", ctrl ? "active" : "waiting")
+      : t("settings.swMissing");
+  } catch (e) { el.textContent = t("settings.swNo"); }
+};
+document.getElementById("btn-backup-export");
   const btnImport = document.getElementById("btn-backup-import");
   const fileInput = document.getElementById("backup-file-input");
   if (!btnExport || !btnImport || !fileInput) return;
@@ -10091,7 +11302,8 @@ document.getElementById("btn-reset").onclick = () => {
   saveState(); toast(t("toast.reset")); navTo("today");
 };
 
-document.getElementById("setup-link").onclick = (e) => { e.preventDefault(); showAuth("login"); };
+const setupLink = document.getElementById("setup-link");
+if (setupLink) setupLink.onclick = (e) => { e.preventDefault(); showAuth("login"); };
 
 /* ============================================================
    DIARIO — búsqueda, filtros y lector (handlers)
@@ -10169,66 +11381,20 @@ if (typeof CharacterController !== "undefined") CharacterController.init();
    funciona offline (cache del index.html).
    ============================================================ */
 (function initPWA() {
-  // 1. Manifest inline via Blob (sin archivo separado)
+  // 1. Manifest (archivo real)
   try {
-    const manifest = {
-      name: "LifeOS",
-      short_name: "LifeOS",
-      description: "Sistema de vida gamificado",
-      start_url: "./",
-      display: "standalone",
-      background_color: "#0b0f1a",
-      theme_color: "#0b0f1a",
-      orientation: "portrait",
-      icons: [{
-        src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230b0f1a'/%3E%3Ctext x='256' y='350' font-size='280' text-anchor='middle' fill='%23ffd24a'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E",
-        sizes: "512x512",
-        type: "image/svg+xml",
-        purpose: "any maskable"
-      }]
-    };
-    const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
-    const link = document.createElement("link");
-    link.rel = "manifest";
-    link.href = URL.createObjectURL(blob);
-    document.head.appendChild(link);
+    let link = document.querySelector('link[rel="manifest"]');
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "manifest";
+      document.head.appendChild(link);
+    }
+    link.href = "./manifest.webmanifest";
   } catch (e) { /* manifest no crítico */ }
 
-  // 2. Service worker (cache-first del index.html para offline)
+  // 2. Service worker con archivo real (no blob)
   if ("serviceWorker" in navigator) {
-    const swCode = `
-      const CACHE = "lifeos-v1";
-      const ASSETS = ["./", "./index.html"];
-      self.addEventListener("install", e => {
-        self.skipWaiting();
-        e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {}));
-      });
-      self.addEventListener("activate", e => {
-        e.waitUntil(caches.keys().then(keys =>
-          Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-        ).then(() => self.clients.claim()));
-      });
-      self.addEventListener("fetch", e => {
-        if (e.request.method !== "GET") return;
-        e.respondWith(
-          caches.match(e.request).then(cached => {
-            const fetchPromise = fetch(e.request).then(resp => {
-              if (resp && resp.status === 200 && resp.type === "basic") {
-                const copy = resp.clone();
-                caches.open(CACHE).then(c => c.put(e.request, copy));
-              }
-              return resp;
-            }).catch(() => cached);
-            return cached || fetchPromise;
-          })
-        );
-      });
-    `;
-    try {
-      const swBlob = new Blob([swCode], { type: "application/javascript" });
-      const swUrl = URL.createObjectURL(swBlob);
-      navigator.serviceWorker.register(swUrl).catch(() => {});
-    } catch (e) { /* SW no crítico */ }
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
 })();
 
