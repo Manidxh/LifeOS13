@@ -2,7 +2,7 @@
 
 LifeOS is a single-user daily operating system. Ainhoa and Mani build it together, as equals. One person uses a given copy: their goals, habits, journal, and money stay theirs.
 
-This folder is the definition of the product. The running prototype stays in its own repository.
+This folder is the definition of the product and the runnable app.
 
 ## Where the app is
 

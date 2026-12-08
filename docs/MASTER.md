@@ -230,9 +230,9 @@ Record a new decision here when it changes the product. Date it. The roadmap cha
 - **2026-12-08 — Core loop before the later systems.** The Today screen and the goal forecast come before flashcards, budgets, and the AI coach. Those later systems stay in the product. They wait their phase.
 - **2026-12-08 — Opening the app is the ritual.** The promised result is what the person sees on open. Phone notifications are out of the current path.
 - **2026-12-08 — Local-only verdict for real life data.** The sync path in the current prototype is not authoritative for a real life. Real use stays in local `lifeos.v2` plus exported backup JSON from Settings. Sign-in and cloud sync are experimental until rebuilt. See the verdict details in [STATUS.md](STATUS.md).
-- **2026-12-08 — Local app checkout.** Runnable code lives in [`app/`](../app/) (clone of LifeOS13) on branch `core-loop-v1`. Preview via local static server.
+- **2026-12-08 — Local app checkout.** Runnable code and the definition live in this folder (clone of LifeOS13), now on branch `Tuesday`. Preview via local static server.
 - **2026-12-08 — Goal pace rule.** For a dated goal, expected progress is linear from `startDate` to deadline. Actual progress prefers completed stages; otherwise linked tasks. Status: ahead if actual − expected ≥ 10, behind if ≤ −10 or past deadline incomplete, else on schedule.
-- **2026-12-08 — Build without pause on `core-loop-v1`.** Feature work continues in [`app/`](../app/) until explicitly stopped. Real life data stays local-only.
+- **2026-12-08 — Build without pause on `core-loop-v1`.** Feature work continues in this folder until explicitly stopped. Real life data stays local-only.
 
 ## How this file grows
 

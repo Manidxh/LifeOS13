@@ -1,6 +1,6 @@
 # LifeOS13 status
 
-Snapshot of the local checkout on **2026-12-08**. Working copy: [`app/`](../app/) branch `core-loop-v1` (from [LifeOS13](https://github.com/Manidxh/LifeOS13)). Schema **13** (project stages + resources). The product intent is [MASTER.md](MASTER.md).
+Snapshot of the local checkout on **2026-12-08**. Working copy: this folder, branch `Tuesday` (from [LifeOS13](https://github.com/Manidxh/LifeOS13)). Schema **13** (project stages + resources). The product intent is [MASTER.md](MASTER.md).
 
 Read this before adding a feature, so an existing screen is extended instead of rebuilt, and so a half-built screen is not treated as done.
 
@@ -9,7 +9,7 @@ Read this before adding a feature, so an existing screen is extended instead of 
 - Main file: `index.html` (~748KB), plus `sw.js` and `manifest.webmanifest` for install/offline.
 - Title: “LifeOS — Prototipo Gamificado”.
 - About 298+ functions in a single inline script.
-- No README in that repository.
+- README, notes, and `docs/` live beside `index.html`.
 - Browser storage key: `lifeos.v2`.
 - `schemaVersion`: 13. Saved states migrate forward.
 - A first visit with an empty store seeds demo goals, habits, and tasks.

@@ -1,5 +1,5 @@
 /* LifeOS service worker — cache shell for offline */
-const CACHE = "lifeos-v2";
+const CACHE = "lifeos-v3";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {

@@ -29,7 +29,7 @@ Done when that verdict is written. Current verdict: local-only for real life dat
 
 On the existing app, Today answers “start here” from today’s priorities, available time, and energy.
 
-Implemented in [`app/index.html`](../app/index.html): `recommendNextAction()`, upgraded Start Here card, `FocusService.startNow()` uses the recommendation, energy logs refresh the card.
+Implemented in [`index.html`](../index.html): `recommendNextAction()`, upgraded Start Here card, `FocusService.startNow()` uses the recommendation, energy logs refresh the card.
 
 Done when opening the app names the next action, and starting it is one step.
 
@@ -71,25 +71,26 @@ Still open: verify Add to Home Screen + offline on a real phone, push of `core-l
 
 Done when that person can open LifeOS on the device they actually use, see the next action, and trust the copy of their data described in the phase 2 verdict.
 
-## Future tree
+## Where the files live
 
-[`app/`](../app/) is now the local clone of LifeOS13. It is the place we edit and preview from this folder. GitHub remains the remote source.
+Definition and the runnable app are this folder. GitHub ([LifeOS13](https://github.com/Manidxh/LifeOS13)) is the remote.
 
 ```
 Mani/
   README.md
   notes.md
+  V2 edits.md
+  index.html
+  sw.js
+  manifest.webmanifest
   docs/
     MASTER.md
     STATUS.md
     ROADMAP.md
-  app/          # local clone of LifeOS13
-    index.html
-    sw.js
-    manifest.webmanifest
+    themes/
 ```
 
-The shape inside `app/` is still mostly one `index.html`, with real PWA files beside it. Splitting HTML/CSS/JS further is decided when we need it, and recorded in [MASTER.md](MASTER.md).
+The app is still mostly one `index.html`, with the PWA files beside it. Splitting HTML/CSS/JS further is decided when we need it, and recorded in [MASTER.md](MASTER.md).
 
 ## Left out on purpose
 
