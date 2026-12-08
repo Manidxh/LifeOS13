@@ -4,7 +4,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0f1a">
+<meta name="theme-color" content="#07060C">
 <meta name="description" content="LifeOS — Sistema de vida gamificado estilo anime: metas, hábitos, misiones, desafíos y crecimiento personal.">
 <title>LifeOS — Prototipo Gamificado</title>
 <!-- PWA: meta tags iOS para instalación en pantalla de inicio -->
@@ -25,18 +25,18 @@
      + Capa de gamificación (anime de superación personal)
      ============================================================ */
   :root {
-    --bg: #0b0f1a;
-    --bg-elev: #141a2a;
-    --bg-elev-2: #1c2335;
-    --border: #25304a;
-    --text: #e8ecf4;
-    --text-dim: #9aa3b8;
-    --text-mute: #878fa2;
-    --accent: #6366f1;
-    --accent-2: #818cf8;
-    --success: #22c55e;
-    --warn: #f59e0b;
-    --danger: #ef4444;
+    --bg: #07060C;
+    --bg-elev: #16101F;
+    --bg-elev-2: #221832;
+    --border: #4A2874;
+    --text: #F4EEF8;
+    --text-dim: #A898B8;
+    --text-mute: #7E7094;
+    --accent: #8B4DFF;
+    --accent-2: #5AD7F2;
+    --success: #3DDC97;
+    --warn: #C9A36A;
+    --danger: #D64545;
     --radius: 14px;
     --radius-sm: 9px;
     --shadow: 0 4px 16px rgba(0,0,0,.35);
@@ -45,23 +45,23 @@
     --safe-top: env(safe-area-inset-top, 0px);
     --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     /* Colores de energía (identidad original) */
-    --energy: #a855f7;       /* aura base */
-    --energy-2: #06b6d4;     /* aura avanzada */
-    --energy-3: #f59e0b;     /* transformación */
-    --energy-4: #ef4444;     /* forma legendaria */
-    --energy-glow: 0 0 20px rgba(168,85,247,.5);
-    /* ===== Paleta anime cinematográfica (Fase 1) ===== */
-    --anime-blue: #3b82f6;       /* azul eléctrico */
-    --anime-blue-bright: #60a5fa;
-    --anime-violet: #a855f7;     /* violeta (alias energy) */
-    --anime-violet-bright: #c084fc;
-    --anime-gold: #fbbf24;       /* dorado */
-    --anime-gold-bright: #fcd34d;
-    --anime-cyan: #22d3ee;       /* cian energía */
-    --anime-deep: #060814;       /* azul casi negro para fondos */
-    --anime-glow-blue: 0 0 24px rgba(59,130,246,.45);
-    --anime-glow-violet: 0 0 28px rgba(168,85,247,.5);
-    --anime-glow-gold: 0 0 22px rgba(251,191,36,.5);
+    --energy: #8B4DFF;       /* señal */
+    --energy-2: #5AD7F2;     /* aura */
+    --energy-3: #C9A36A;     /* marca */
+    --energy-4: #D64545;     /* alarma */
+    --energy-glow: 0 0 20px rgba(139,77,255,.5);
+    /* Shadow aura — tema por defecto */
+    --anime-blue: #8B4DFF;
+    --anime-blue-bright: #B794FF;
+    --anime-violet: #8B4DFF;
+    --anime-violet-bright: #C9B0FF;
+    --anime-gold: #C9A36A;
+    --anime-gold-bright: #E0C48A;
+    --anime-cyan: #5AD7F2;
+    --anime-deep: #07060C;
+    --anime-glow-blue: 0 0 24px rgba(139,77,255,.45);
+    --anime-glow-violet: 0 0 28px rgba(139,77,255,.5);
+    --anime-glow-gold: 0 0 22px rgba(201,163,106,.45);
     --intensity: 1;              /* 0=mínima, 1=normal, 2=cinemática */
 
     /* ============================================================
@@ -75,19 +75,19 @@
     --c-accent: var(--anime-gold);
     --c-xp: var(--anime-blue);
     --c-energy: var(--anime-cyan);
-    --c-streak: #fb923c;
+    --c-streak: #C9A36A;
     --c-achievement: var(--anime-gold-bright);
-    --c-locked: #4b5468;
+    --c-locked: #4A2874;
     --c-surface: var(--bg-elev);
     --c-surface-elevated: var(--bg-elev-2);
     --c-text-primary: var(--text);
     --c-text-secondary: var(--text-dim);
     /* Rarity (logros) */
-    --rarity-common: #9ca3af;
-    --rarity-rare: #60a5fa;
-    --rarity-epic: #c084fc;
-    --rarity-legendary: #fcd34d;
-    --rarity-secret: #34d399;
+    --rarity-common: #A898B8;
+    --rarity-rare: #5AD7F2;
+    --rarity-epic: #8B4DFF;
+    --rarity-legendary: #C9A36A;
+    --rarity-secret: #3DDC97;
     /* Tipografía */
     --font-display: "Cinzel", var(--font);
     --font-ui: "Inter", var(--font);
@@ -122,46 +122,62 @@
     --shadow-sm: 0 1px 2px rgba(0,0,0,.2);
     --shadow-md: 0 4px 16px rgba(0,0,0,.35);
     --shadow-lg: 0 12px 32px rgba(0,0,0,.45);
-    --shadow-glow-blue: 0 0 24px rgba(59,130,246,.35);
-    --shadow-glow-violet: 0 0 28px rgba(168,85,247,.4);
-    --shadow-glow-gold: 0 0 22px rgba(251,191,36,.4);
+    --shadow-glow-blue: 0 0 24px rgba(139,77,255,.35);
+    --shadow-glow-violet: 0 0 28px rgba(139,77,255,.4);
+    --shadow-glow-gold: 0 0 22px rgba(201,163,106,.4);
   }
   [data-theme="light"] {
-    --bg: #f6f7fb;
-    --bg-elev: #ffffff;
-    --bg-elev-2: #f1f3f9;
-    --border: #e2e6f0;
-    --text: #1a1f2e;
-    --text-dim: #5a6378;
-    --text-mute: #636a85;
-    --shadow: 0 2px 10px rgba(20,30,60,.06);
-    --energy-glow: 0 0 16px rgba(168,85,247,.3);
-    --anime-deep: #e8ecf6;
-    --anime-glow-blue: 0 0 16px rgba(59,130,246,.25);
-    --anime-glow-violet: 0 0 18px rgba(168,85,247,.3);
-    --anime-glow-gold: 0 0 14px rgba(251,191,36,.3);
-    /* Light overrides del rediseño */
-    --c-locked: #c4cad8;
-    --shadow-sm: 0 1px 2px rgba(20,30,60,.08);
-    --shadow-md: 0 4px 14px rgba(20,30,60,.10);
-    --shadow-lg: 0 12px 28px rgba(20,30,60,.14);
-    /* Contraste AA: accent-2 (#818cf8) no llega a 4.5:1 sobre blanco → oscurecer en claro */
-    --accent-2: #5f67b7;
-    /* Contraste AA: rarity colors (dorado/verde/azul) sobre blanco fallan → oscurecer manteniendo matiz */
-    --rarity-common:    #1c5cc8;
-    --rarity-rare:      #1c69c8;
-    --rarity-epic:      #721cc8;
-    --rarity-legendary: #887433;
-    --rarity-secret:    #2c8565;
+    --bg: #E8EEF5;
+    --bg-elev: #FFFFFF;
+    --bg-elev-2: #F4F7FB;
+    --border: #123A8C;
+    --text: #12151C;
+    --text-dim: #5C6775;
+    --text-mute: #3E4858;
+    --accent: #0C4DFF;
+    --accent-2: #0E7C86;
+    --success: #0F7A4A;
+    --warn: #7A5608;
+    --danger: #C4232B;
+    --shadow: 0 2px 10px rgba(18,24,40,.06);
+    --energy: #0C4DFF;
+    --energy-2: #0E7C86;
+    --energy-3: #7A5608;
+    --energy-4: #C4232B;
+    --energy-glow: 0 0 16px rgba(12,77,255,.28);
+    --anime-blue: #0C4DFF;
+    --anime-blue-bright: #3D74FF;
+    --anime-violet: #0E7C86;
+    --anime-violet-bright: #1496A2;
+    --anime-gold: #7A5608;
+    --anime-gold-bright: #7A5608;
+    --anime-cyan: #0E7C86;
+    --anime-deep: #E8EEF5;
+    --anime-glow-blue: 0 0 16px rgba(12,77,255,.25);
+    --anime-glow-violet: 0 0 18px rgba(14,124,134,.28);
+    --anime-glow-gold: 0 0 14px rgba(122,86,8,.25);
+    --c-locked: #C5CEDA;
+    --c-streak: #7A5608;
+    --rarity-common: #5C6775;
+    --rarity-rare: #0C4DFF;
+    --rarity-epic: #0E7C86;
+    --rarity-legendary: #7A5608;
+    --rarity-secret: #0F7A4A;
+    --shadow-sm: 0 1px 2px rgba(18,24,40,.08);
+    --shadow-md: 0 4px 14px rgba(18,24,40,.10);
+    --shadow-lg: 0 12px 28px rgba(18,24,40,.14);
+    --shadow-glow-blue: 0 0 16px rgba(12,77,255,.22);
+    --shadow-glow-violet: 0 0 18px rgba(14,124,134,.22);
+    --shadow-glow-gold: 0 0 14px rgba(122,86,8,.2);
   }
   /* ===== Fondo anime con energía (Fase 1) =====
      Gradientes suaves + orbes de luz que no consumen apenas batería
      (son estáticos; las partículas se animan solo en el personaje). */
   body {
     background:
-      radial-gradient(ellipse 80% 50% at 20% 0%, rgba(59,130,246,.10), transparent 60%),
-      radial-gradient(ellipse 60% 40% at 90% 10%, rgba(168,85,247,.10), transparent 60%),
-      radial-gradient(ellipse 70% 50% at 50% 100%, rgba(34,211,238,.06), transparent 60%),
+      radial-gradient(ellipse 80% 50% at 20% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 90% 10%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 50% 100%, color-mix(in srgb, var(--anime-cyan) 8%, transparent), transparent 60%),
       var(--bg);
     background-attachment: fixed;
   }
@@ -287,11 +303,6 @@
   .quote-card::before {
     content: ""; position: absolute; inset: 0;
     background: radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--energy) 22%, transparent), transparent 55%);
-    pointer-events: none;
-  }
-  .quote-card .quote-mark {
-    position: absolute; top: -8px; left: 10px;
-    font: 700 3.4rem/1 "Georgia", serif; color: color-mix(in srgb, var(--accent) 35%, transparent);
     pointer-events: none;
   }
   .quote-card .quote-body { position: relative; z-index: 1; }
@@ -1845,31 +1856,31 @@
      columna centrada (430px) + bottom nav con FAB elevado.
      ============================================================ */
   :root {
-    --bg: #050714; --bg-1: #0a0e1f; --bg-2: #11172b;
-    --bg-elev: #161d33; --bg-elev-2: #1c2540;
-    --surface: #161d33; --surface-2: #1c2540;
-    --border: rgba(99,150,255,.12); --border-glow: rgba(96,165,250,.35);
-    --text: #f0f4ff; --text-dim: #a4b0d4; --text-mute: #6b7794;
-    --accent: #60a5fa; --accent-2: #c084fc; --accent-3: #67e8f9; --accent-4: #fcd34d;
-    --success: #34d399; --warn: #fbbf24; --danger: #f87171; --streak: #fb923c;
+    --bg: #07060C; --bg-1: #100A18; --bg-2: #1C1428;
+    --bg-elev: #16101F; --bg-elev-2: #221832;
+    --surface: #16101F; --surface-2: #221832;
+    --border: rgba(74,40,116,.72); --border-glow: rgba(139,77,255,.45);
+    --text: #F4EEF8; --text-dim: #A898B8; --text-mute: #7E7094;
+    --accent: #8B4DFF; --accent-2: #5AD7F2; --accent-3: #5AD7F2; --accent-4: #C9A36A;
+    --success: #3DDC97; --warn: #C9A36A; --danger: #D64545; --streak: #C9A36A;
     --nav-h: 78px;
   }
   [data-theme="light"] {
-    --bg: #f2f4fb; --bg-1: #eef1f9; --bg-2: #e6eaf5;
-    --bg-elev: #ffffff; --bg-elev-2: #f1f3f9;
-    --surface: #ffffff; --surface-2: #f1f3f9;
-    --border: rgba(30,64,120,.14); --border-glow: rgba(37,99,235,.35);
-    --text: #10142a; --text-dim: #4d5878; --text-mute: #6b7794;
-    --accent: #2563eb; --accent-2: #7c3aed; --accent-3: #0891b2; --accent-4: #b45309;
-    --success: #059669; --warn: #b45309; --danger: #dc2626; --streak: #c2410c;
+    --bg: #E8EEF5; --bg-1: #F4F7FB; --bg-2: #E4EAF2;
+    --bg-elev: #FFFFFF; --bg-elev-2: #F4F7FB;
+    --surface: #FFFFFF; --surface-2: #F4F7FB;
+    --border: rgba(18,58,140,.4); --border-glow: rgba(12,77,255,.35);
+    --text: #12151C; --text-dim: #5C6775; --text-mute: #3E4858;
+    --accent: #0C4DFF; --accent-2: #0E7C86; --accent-3: #0E7C86; --accent-4: #7A5608;
+    --success: #0F7A4A; --warn: #7A5608; --danger: #C4232B; --streak: #7A5608;
   }
 
   /* --- Lienzo: fondo ambiental del mockup + columna centrada --- */
   body {
     padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 16px) !important;
     background-image:
-      radial-gradient(ellipse 70% 50% at 20% 5%, rgba(96,165,250,.18), transparent 60%),
-      radial-gradient(ellipse 60% 40% at 90% 90%, rgba(192,132,252,.14), transparent 60%);
+      radial-gradient(ellipse 70% 50% at 20% 5%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 90% 90%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 60%);
     background-attachment: fixed;
   }
   #main-pages {
@@ -1896,7 +1907,7 @@
     width: 24px; height: 24px; border-radius: 7px; flex: 0 0 24px;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     display: flex; align-items: center; justify-content: center;
-    font-size: 13px; box-shadow: 0 0 18px rgba(96,165,250,.5);
+    font-size: 13px; box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 50%, transparent);
   }
   .topbar .actions { display: flex; align-items: center; gap: 6px; }
   .icon-btn { width: 28px; height: 28px; border-radius: 7px; font-size: 11px; font-weight: 700; background: var(--surface); border: 1px solid var(--border); }
@@ -1912,12 +1923,12 @@
   /* --- Bottom nav (mockup exacto) --- */
   .bottomnav {
     height: calc(var(--nav-h) + var(--safe-bottom));
-    background: rgba(10,14,31,.92);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
     border-top: 1px solid var(--border);
     max-width: 430px;
   }
-  [data-theme="light"] .bottomnav { background: rgba(242,244,251,.94); }
+  [data-theme="light"] .bottomnav { background: color-mix(in srgb, var(--bg) 94%, transparent); }
   .nav-item { color: var(--text-mute); font-size: 9px; font-weight: 600; padding: 4px 8px; }
   .nav-item.active { color: var(--accent); }
   .nav-item svg { width: 18px; height: 18px; }
@@ -1926,7 +1937,7 @@
   .nav-fab {
     width: 48px; height: 48px; border-radius: 50%;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #fff; box-shadow: 0 6px 18px rgba(96,165,250,.5);
+    color: #fff; box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 50%, transparent);
     transform: translateY(-12px);
   }
   .nav-fab:active { transform: translateY(-12px) scale(.92); }
@@ -1961,14 +1972,14 @@
   /* --- Hero de Hoy (mockup hero-mini) --- */
   .progress-hero {
     background:
-      radial-gradient(circle at 25% 30%, rgba(96,165,250,.25), transparent 55%),
-      radial-gradient(circle at 75% 70%, rgba(192,132,252,.22), transparent 55%),
+      radial-gradient(circle at 25% 30%, color-mix(in srgb, var(--accent) 25%, transparent), transparent 55%),
+      radial-gradient(circle at 75% 70%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 55%),
       linear-gradient(135deg, var(--surface) 0%, var(--bg-1) 100%);
-    border: 1px solid rgba(96,165,250,.2);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
     border-radius: 14px; padding: 16px; margin-bottom: 14px;
     box-shadow: 0 4px 20px -8px rgba(0,0,0,.5);
   }
-  [data-theme="light"] .progress-hero { border-color: rgba(37,99,235,.25); }
+  [data-theme="light"] .progress-hero { border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
   .progress-hero::before, .progress-hero::after { content: none; }
   .progress-hero .ph-row { flex-direction: row; align-items: center; gap: 12px; }
   .progress-hero .ph-info { flex: 1; min-width: 0; text-align: left; }
@@ -2051,12 +2062,12 @@
 
   /* --- Misión de hoy (mockup q-mini) --- */
   .q-mini {
-    background: linear-gradient(135deg, rgba(192,132,252,.12) 0%, rgba(96,165,250,.08) 100%);
-    border: 1px solid rgba(192,132,252,.3); border-radius: 12px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, transparent) 0%, color-mix(in srgb, var(--accent-2) 8%, transparent) 100%);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 12px;
     padding: 10px 12px; margin-bottom: 12px; cursor: pointer;
     transition: border-color .15s;
   }
-  .q-mini:hover { border-color: rgba(192,132,252,.55); }
+  .q-mini:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
   .q-mini .lbl {
     font-family: var(--font-display); font-size: 8px; font-weight: 700; color: var(--accent-4);
     letter-spacing: .16em; text-transform: uppercase; margin-bottom: 2px;
@@ -2066,13 +2077,13 @@
   .q-mini input {
     width: 100%; font-size: 13px; font-weight: 600; color: var(--text);
     background: color-mix(in srgb, var(--bg-2) 80%, transparent);
-    border: 1px solid rgba(192,132,252,.5); border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 8px;
     padding: 6px 8px; outline: none;
   }
 
   /* --- Objetivo en foco (mockup focus-mini) --- */
   .focus-card {
-    background: linear-gradient(135deg, rgba(96,165,250,.08), transparent);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 8%, transparent), transparent);
     border: none; border-left: 3px solid var(--accent); border-radius: 7px;
     padding: 10px; box-shadow: none;
   }
@@ -2121,9 +2132,9 @@
   /* --- Personaje: hero grande (mockup char-mobile) --- */
   .char-mobile-hero {
     background:
-      radial-gradient(circle at 50% 20%, rgba(192,132,252,.3), transparent 55%),
+      radial-gradient(circle at 50% 20%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 55%),
       linear-gradient(180deg, var(--surface) 0%, var(--bg-1) 100%);
-    border: 1px solid rgba(192,132,252,.25); border-radius: 14px;
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); border-radius: 14px;
     padding: 18px 14px; text-align: center; margin-bottom: 12px;
     position: relative; overflow: hidden;
   }
@@ -2133,13 +2144,13 @@
   }
   .char-mobile-aura {
     position: absolute; inset: -4px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(192,132,252,.6), transparent 66%);
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 60%, transparent), transparent 66%);
     filter: blur(10px); animation: waAuraPulse 2.5s ease-in-out infinite;
     pointer-events: none;
   }
   .char-mobile-ring {
     position: absolute; width: 168px; height: 168px; border-radius: 50%; z-index: 2;
-    background: conic-gradient(from 0deg, transparent, rgba(96,165,250,.85), transparent 30%, rgba(192,132,252,.9), transparent 60%, rgba(103,232,249,.75), transparent);
+    background: conic-gradient(from 0deg, transparent, color-mix(in srgb, var(--accent) 85%, transparent), transparent 30%, color-mix(in srgb, var(--accent-2) 90%, transparent), transparent 60%, color-mix(in srgb, var(--anime-cyan) 75%, transparent), transparent);
     -webkit-mask: radial-gradient(circle closest-side, transparent 86%, black 92%);
     mask: radial-gradient(circle closest-side, transparent 86%, black 92%);
     animation: waRingSpin 6s linear infinite;
@@ -2219,8 +2230,8 @@
 
   /* --- Frase del día y desafío (lenguaje del mockup) --- */
   .quote-card {
-    border-radius: 12px; border: 1px solid rgba(192,132,252,.3);
-    background: linear-gradient(135deg, rgba(192,132,252,.12) 0%, rgba(96,165,250,.08) 100%);
+    border-radius: 12px; border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, var(--bg-elev)) 0%, color-mix(in srgb, var(--accent-2) 8%, var(--bg-elev)) 100%);
     box-shadow: none;
   }
   .quote-card .quote-text { font-size: 13px; }
@@ -2687,7 +2698,6 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
 
     <!-- Frase del día -->
     <div class="quote-card" id="quote-card">
-      <span class="quote-mark">&ldquo;</span>
       <div class="quote-body">
         <p class="quote-text" id="quote-text"></p>
         <div class="quote-foot">
@@ -3146,9 +3156,10 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
         </div>
       </div>
       <div class="field"><label data-i18n="settings.themeLabel">Tema</label>
+        <small data-i18n="settings.themeHint" style="display:block;margin-bottom:8px">Shadow es el tema por defecto. Ice es el modo claro.</small>
         <div class="seg" id="set-theme">
-          <button data-v="light">☀️ <span data-i18n="theme.light">Claro</span></button>
-          <button data-v="dark">🌙 <span data-i18n="theme.dark">Oscuro</span></button>
+          <button data-v="dark">🌙 <span data-i18n="theme.dark">Shadow</span></button>
+          <button data-v="light">☀️ <span data-i18n="theme.light">Ice</span></button>
           <button data-v="system">💻 <span data-i18n="theme.system">Sistema</span></button>
         </div>
       </div>
@@ -3423,7 +3434,7 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
     </div>
     <div class="field"><label data-i18n="habitform.color">Color</label>
       <div class="chips" id="h-color">
-        <button data-v="#6366f1" style="background:#6366f1" class="active"></button>
+        <button data-v="#8B4DFF" style="background:#8B4DFF" class="active"></button>
         <button data-v="#22c55e" style="background:#22c55e"></button>
         <button data-v="#f59e0b" style="background:#f59e0b"></button>
         <button data-v="#ef4444" style="background:#ef4444"></button>
@@ -3809,7 +3820,7 @@ function stateToCloud(s, uid) {
   return {
     profile: { user_id: U, name: s.profile.name, timezone: s.profile.timezone, locale: s.profile.locale, theme: s.profile.theme, game_settings: s.gameSettings },
     goals:    s.goals.map(g => ({ id: g.id, user_id: U, title: g.title, desc: g.desc||"", type: g.type||"outcome", status: g.status||"active", priority: g.priority||3, date: g.date||null, created_at: g.createdAt||Date.now() })),
-    habits:   s.habits.map(h => ({ id: h.id, user_id: U, name: h.name, emoji: h.emoji||"✅", freq: h.freq||"daily", days: h.days||[], target: h.target||1, min: h.min||1, unit: h.unit||"", color: h.color||"#6366f1", reminder: h.reminder||"" })),
+    habits:   s.habits.map(h => ({ id: h.id, user_id: U, name: h.name, emoji: h.emoji||"✅", freq: h.freq||"daily", days: h.days||[], target: h.target||1, min: h.min||1, unit: h.unit||"", color: h.color||"#8B4DFF", reminder: h.reminder||"" })),
     tasks:    s.tasks.map(x => ({ id: x.id, user_id: U, title: x.title, notes: x.notes||"", prio: x.prio||3, date: x.date||null, goal_id: x.goalId||null, status: x.status||"todo", created_at: x.createdAt||Date.now() })),
     checkins: s.checkins.map(c => ({ id: c.id, user_id: U, habit_id: c.habitId, date: c.date, value: c.value||0 })),
     learnings: s.learnings.map(l => ({ id: l.id, user_id: U, subject: l.subject, minutes: l.minutes||0, notes: l.notes||"", date: l.date, ts: l.ts||Date.now() })),
@@ -4197,7 +4208,7 @@ const I18N = {
     "review.reminder":"Recordatorio diario a las",
     "common.cancel":"Cancelar","common.save":"Guardar",
     "settings.title":"Ajustes","settings.sub":"Configura tu experiencia","settings.profile":"Perfil","settings.name":"Nombre",
-    "settings.timezone":"Zona horaria","settings.prefs":"Preferencias","settings.language":"Idioma","settings.themeLabel":"Tema",
+    "settings.timezone":"Zona horaria","settings.prefs":"Preferencias","settings.language":"Idioma","settings.themeLabel":"Tema","settings.themeHint":"Shadow es el tema por defecto. Ice es el modo claro.",
     "settings.game":"Gamificación","settings.gameEnabled":"Gamificación","settings.gameEnabledHint":"Activa XP, niveles, logros y animaciones",
     "settings.animations":"Animaciones","settings.animationsHint":"Efectos visuales al completar acciones",
     "settings.reducedMotion":"Animaciones reducidas","settings.reducedMotionHint":"Animaciones más cortas y menos vistosas",
@@ -4230,7 +4241,7 @@ const I18N = {
     "analysis.focus":"Energía × foco","analysis.focusInsight":"En días de energía alta concentras {a} min de media ({d} min más que en días bajos).","analysis.focusInsightNeg":"Tu foco se sostiene igual con energía baja: {a} min de media frente a {b}.","analysis.focusEmpty":"Necesitas foco en 2 días de energía alta y 2 de baja.",
     "analysis.energyHigh":"Energía alta","analysis.energyLow":"Energía baja","analysis.finance":"Evolución económica","analysis.financeEmpty":"Añade ingresos y gastos para ver la evolución.","analysis.spend":"gasto","analysis.income":"ingreso","analysis.financeInsightUp":"Gastaste {d}€ más que el mes pasado.","analysis.financeInsightDown":"Gastaste {d}€ menos que el mes pasado.",
     "kn.linkTo":"Vincular nota","kn.noResults":"Sin resultados para esa búsqueda","kn.noCandidates":"Todavía no hay nada que vincular",
-    "theme.light":"Claro","theme.dark":"Oscuro","theme.system":"Sistema",
+    "theme.light":"Ice","theme.dark":"Shadow","theme.system":"Sistema",
     "setup.title":"Modo local (sin sincronizar)","setup.body":"Los datos se guardan solo en este navegador. Inicia sesión para sincronizar entre dispositivos.",
     "setup.link":"Iniciar sesión →",
     "auth.subLogin":"Inicia sesión para sincronizar tu progreso","auth.subRegister":"Crea tu cuenta para sincronizar tu progreso",
@@ -4344,7 +4355,7 @@ const I18N = {
     "review.reminder":"Daily reminder at",
     "common.cancel":"Cancel","common.save":"Save",
     "settings.title":"Settings","settings.sub":"Configure your experience","settings.profile":"Profile","settings.name":"Name",
-    "settings.timezone":"Timezone","settings.prefs":"Preferences","settings.language":"Language","settings.themeLabel":"Theme",
+    "settings.timezone":"Timezone","settings.prefs":"Preferences","settings.language":"Language","settings.themeLabel":"Theme","settings.themeHint":"Shadow is the default. Ice is light mode.",
     "settings.game":"Gamification","settings.gameEnabled":"Gamification","settings.gameEnabledHint":"Enable XP, levels, achievements and animations",
     "settings.animations":"Animations","settings.animationsHint":"Visual effects on completing actions",
     "settings.reducedMotion":"Reduced motion","settings.reducedMotionHint":"Shorter, less flashy animations",
@@ -4377,7 +4388,7 @@ const I18N = {
     "analysis.focus":"Energy × focus","analysis.focusInsight":"On high-energy days you average {a} focus minutes ({d} more than on low-energy days).","analysis.focusInsightNeg":"Your focus holds up on low-energy days too: {a} average minutes versus {b}.","analysis.focusEmpty":"You need focus on 2 high-energy days and 2 low-energy days.",
     "analysis.energyHigh":"High energy","analysis.energyLow":"Low energy","analysis.finance":"Money trend","analysis.financeEmpty":"Add income and expenses to see the trend.","analysis.spend":"spend","analysis.income":"income","analysis.financeInsightUp":"You spent {d} more than last month.","analysis.financeInsightDown":"You spent {d} less than last month.",
     "kn.linkTo":"Link note","kn.noResults":"No results for that search","kn.noCandidates":"Nothing to link yet",
-    "theme.light":"Light","theme.dark":"Dark","theme.system":"System",
+    "theme.light":"Ice","theme.dark":"Shadow","theme.system":"System",
     "setup.title":"Local mode (not synced)","setup.body":"Data is stored only in this browser. Log in to sync across devices.",
     "setup.link":"Log in →",
     "auth.subLogin":"Log in to sync your progress","auth.subRegister":"Create your account to sync your progress",
@@ -4950,7 +4961,7 @@ function migrateState(s) {
 
 const defaultState = {
   schemaVersion: 13,    // Project stages + resources note
-  profile: { name: "", timezone: "Europe/Madrid", locale: "es", theme: "system" },
+  profile: { name: "", timezone: "Europe/Madrid", locale: "es", theme: "dark" },
   goals: [],
   tasks: [],
   habits: [],
@@ -5026,7 +5037,7 @@ function seedDemo(s) {
       createdAt: Date.now() },
   ];
   s.habits = [
-    { id: uid(), name: "Meditar", emoji: "🧘", freq: "daily", days: [], target: 1, min: 1, unit: "veces", color: "#6366f1" },
+    { id: uid(), name: "Meditar", emoji: "🧘", freq: "daily", days: [], target: 1, min: 1, unit: "veces", color: "#8B4DFF" },
     { id: uid(), name: "Leer", emoji: "📚", freq: "daily", days: [], target: 20, min: 10, unit: "min", color: "#22c55e" },
     { id: uid(), name: "Correr", emoji: "🏃", freq: "custom", days: [1,3,5], target: 1, min: 1, unit: "veces", color: "#f59e0b" },
     { id: uid(), name: "Agua", emoji: "💧", freq: "daily", days: [], target: 8, min: 5, unit: "vasos", color: "#06b6d4" },
@@ -5088,6 +5099,9 @@ function applyTheme() {
   let effective = theme;
   if (theme === "system") effective = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
   document.documentElement.dataset.theme = effective;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = effective === "light" ? "#E8EEF5" : "#07060C";
+  if (particleRAF) stopParticles();
   applyIntensity();
   const icon = document.getElementById("icon-theme");
   icon.innerHTML = effective === "dark"
@@ -5136,7 +5150,10 @@ function startParticles() {
       twinkle: Math.random() * Math.PI * 2
     });
   }
-  const COLORS = { blue: "120,180,255", violet: "180,130,255" };
+  const light = document.documentElement.dataset.theme === "light";
+  const COLORS = light
+    ? { blue: "12,77,255", violet: "14,124,134" }
+    : { blue: "139,77,255", violet: "90,215,242" };
   const loop = () => {
     const ctx = particleCtx;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -8661,7 +8678,7 @@ function renderGoals() {
           </div>`).join("")}</div>`
       : "";
     card.innerHTML = `
-      <div class="accent-bar" style="background:${g.priority <= 2 ? "#ef4444" : g.priority <= 3 ? "#f59e0b" : "#6366f1"}"></div>
+      <div class="accent-bar" style="background:${g.priority <= 2 ? "var(--danger)" : g.priority <= 3 ? "var(--warn)" : "var(--accent)"}"></div>
       <div class="info">
         <div class="t">${escapeHtml(g.title)}</div>
         <div class="s">${escapeHtml(g.desc || "")}</div>
@@ -10314,8 +10331,8 @@ function computeAttributes() {
     .reduce((a, s) => a + (s.minutes || 0), 0);
   const concentracion = Math.min(100, Math.round(100 * focus30 / 300));
   return [
-    { key: "disciplina",    icon: "⚡",  color: "var(--accent)",   bg: "rgba(96,165,250,.18)",  value: disciplina,    grad: "linear-gradient(90deg, var(--accent), var(--accent-3))" },
-    { key: "constancia",    icon: "◎",  color: "var(--accent-2)", bg: "rgba(192,132,252,.18)", value: constancia,    grad: "linear-gradient(90deg, var(--accent-2), #e879f9)" },
+    { key: "disciplina",    icon: "⚡",  color: "var(--accent)",   bg: "color-mix(in srgb, var(--accent) 18%, transparent)",  value: disciplina,    grad: "linear-gradient(90deg, var(--accent), var(--accent-3))" },
+    { key: "constancia",    icon: "◎",  color: "var(--accent-2)", bg: "color-mix(in srgb, var(--accent-2) 18%, transparent)", value: constancia,    grad: "linear-gradient(90deg, var(--accent-2), var(--accent-3))" },
     { key: "concentracion", icon: "🎯", color: "var(--accent-3)", bg: "rgba(6,182,212,.16)",   value: concentracion, grad: "linear-gradient(90deg, var(--accent-3), #67e8f9)" },
     { key: "sabiduria",     icon: "📖", color: "var(--accent-4)", bg: "rgba(252,211,77,.18)",  value: sabiduria,     grad: "linear-gradient(90deg, var(--accent-4), var(--streak))" },
     { key: "ejecucion",     icon: "⚔",  color: "var(--success)",  bg: "rgba(52,211,153,.18)",  value: ejecucion,     grad: "linear-gradient(90deg, var(--success), #6ee7b7)" },
@@ -10555,7 +10572,7 @@ document.getElementById("qa-save").onclick = () => {
     const today = document.getElementById("qa-today").checked ? todayStr() : null;
     state.tasks.push({ id: uid(), title: v, notes: "", prio: qaPrio, date: today, goalId: null, status: "todo", createdAt: Date.now() });
   } else if (qaType === "habit") {
-    state.habits.push({ id: uid(), name: v, emoji: "✅", freq: "daily", days: [], target: 1, min: 1, unit: "veces", color: "#6366f1" });
+    state.habits.push({ id: uid(), name: v, emoji: "✅", freq: "daily", days: [], target: 1, min: 1, unit: "veces", color: "#8B4DFF" });
   } else if (qaType === "goal") {
     state.goals.push({ id: uid(), title: v, desc: "", type: "outcome", status: "active", priority: qaPrio, date: null, createdAt: Date.now() });
   } else if (qaType === "note") {
@@ -10641,7 +10658,7 @@ document.getElementById("g-save").onclick = () => {
 };
 
 /* Habit form */
-let hFreq = "daily", hDays = [], hColor = "#6366f1";
+let hFreq = "daily", hDays = [], hColor = "#8B4DFF";
 window.openHabitForm = function(editId) {
   editingId = editId || null;
   const h = editId ? state.habits.find(x => x.id === editId) : null;
@@ -10652,7 +10669,7 @@ window.openHabitForm = function(editId) {
   document.getElementById("h-unit").value = h ? (h.unit || "") : "";
   hFreq = h ? h.freq : "daily";
   hDays = h ? (h.days || []).slice() : [];
-  hColor = h ? h.color : "#6366f1";
+  hColor = h ? h.color : "#8B4DFF";
   document.querySelectorAll("#h-freq button").forEach(b => b.classList.toggle("active", b.dataset.v === hFreq));
   document.querySelectorAll("#h-days button").forEach(b => b.classList.toggle("active", hDays.includes(parseInt(b.dataset.v))));
   document.querySelectorAll("#h-color button").forEach(b => b.classList.toggle("active", b.dataset.v === hColor));
@@ -11098,7 +11115,7 @@ document.querySelectorAll("#set-locale button").forEach(b => b.onclick = () => {
 });
 document.querySelectorAll("#set-theme button").forEach(b => b.onclick = () => {
   document.querySelectorAll("#set-theme button").forEach(x => x.classList.remove("active"));
-  b.classList.add("active"); state.profile.theme = b.dataset.v; applyTheme();
+  b.classList.add("active"); state.profile.theme = b.dataset.v; saveState(); applyTheme();
 });
 // Toggles de gamificación
 function bindToggle(id, key, onChange) {
