@@ -787,6 +787,104 @@
   .badge.paused { background: color-mix(in srgb, var(--warn) 22%, transparent); color: var(--warn); }
   .badge.done    { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent-2); }
 
+  /* ---------- Project workspace ---------- */
+  .pw-sheet { max-height: 88vh; }
+  .pw-steps { display: flex; gap: 6px; margin-bottom: 12px; }
+  .pw-steps button {
+    flex: 1; border: 1px solid var(--border); background: var(--bg-elev-2);
+    color: var(--text-dim); border-radius: 999px; padding: 6px 8px; font-size: .75rem; font-weight: 600;
+  }
+  .pw-steps button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .pw-purpose {
+    background: color-mix(in srgb, var(--accent) 8%, var(--bg-elev));
+    border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+    border-radius: 10px; padding: 8px 10px; margin: 0 0 8px;
+  }
+  .pw-purpose .v { font-size: .85rem; line-height: 1.35; margin-top: 2px; }
+  .pw-k { font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+  .pw-hint { font-size: .75rem; color: var(--text-dim); margin: 4px 0 8px; }
+  .pw-purpose textarea { min-height: 56px; }
+  .pw-icons { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pw-icons button {
+    width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--bg-elev-2); font-size: 1.05rem;
+  }
+  .pw-icons button.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--bg-elev-2)); }
+  .pw-card { border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elev); margin-bottom: 8px; }
+  .pw-card-h { display: flex; gap: 6px; align-items: flex-start; padding: 8px 10px; }
+  .pw-card-b { padding: 0 10px 10px; }
+  .pw-grow { flex: 1; min-width: 0; text-align: left; background: none; border: 0; color: inherit; padding: 0; cursor: pointer; }
+  .pw-title { font-weight: 650; font-size: .95rem; }
+  .pw-desc { font-size: .76rem; color: var(--text-mute); margin-top: 2px; }
+  .pw-handle { cursor: grab; color: var(--text-mute); user-select: none; padding: 2px 0; letter-spacing: -1px; font-size: .8rem; }
+  .pw-nudge { display: flex; flex-direction: column; gap: 1px; }
+  .pw-nudge button, .pw-mini {
+    border: 1px solid var(--border); background: var(--bg-elev-2); color: var(--text-dim);
+    border-radius: 7px; padding: 1px 5px; font-size: .68rem; line-height: 1.25;
+  }
+  .pw-dragging { opacity: .45; }
+  .pw-bar { height: 4px; border-radius: 99px; background: var(--bg-elev-2); overflow: hidden; margin-top: 6px; }
+  .pw-bar > span { display: block; height: 100%; background: var(--accent); }
+  .pw-bar-meta, .pw-empty-progress { font-size: .7rem; color: var(--text-mute); margin-top: 3px; }
+  .pw-stats {
+    display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline;
+    margin: 0 0 8px; padding: 8px 10px;
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px;
+  }
+  .pw-stat { display: inline-flex; align-items: baseline; gap: 4px; padding: 0; background: none; border: 0; border-radius: 0; }
+  .pw-stat .n { font-family: Rajdhani, sans-serif; font-size: 1.05rem; font-weight: 700; line-height: 1; }
+  .pw-stat .l { font-size: .68rem; color: var(--text-mute); }
+  .pw-stat-sep { color: var(--border); font-size: .8rem; }
+  .pw-head { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 6px; }
+  .pw-toolbar { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .pw-toolbar .btn { padding: 6px 10px; font-size: .78rem; }
+  .pw-icon {
+    width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center;
+    font-size: 1.15rem; background: var(--bg-elev-2); border: 1px solid var(--border); border-radius: 10px;
+  }
+  .pw-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+  .pw-actions .btn { padding: 6px 10px; font-size: .78rem; }
+  .pw-task { display: flex; gap: 6px; align-items: flex-start; padding: 6px 0; border-top: 1px solid var(--border); }
+  .pw-task .body { flex: 1; min-width: 0; }
+  .pw-check {
+    flex: 0 0 20px; width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--border);
+    background: transparent; color: #fff; margin-top: 1px;
+  }
+  .pw-check.on { background: var(--success); border-color: var(--success); }
+  .pw-section-k { font-size: .72rem; font-weight: 700; color: var(--text-dim); margin: 12px 0 6px; }
+  .pw-standalone { border-left: 3px solid var(--accent-2); padding-left: 8px; }
+  .pw-list-icon { font-size: 1.1rem; width: 28px; text-align: center; flex: 0 0 28px; }
+  .pw-inline { display: flex; gap: 6px; margin-top: 6px; }
+  .pw-inline input { flex: 1; }
+  .pw-inline .btn { padding: 6px 10px; font-size: .78rem; }
+  .pw-dates { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pw-dates label { font-size: .72rem; color: var(--text-dim); display: flex; flex-direction: column; gap: 3px; }
+  .pw-meta { font-size: .68rem; color: var(--text-mute); margin-top: 4px; }
+  .pw-detail .tags { margin-top: 4px; }
+  .pw-detail .tag { font-size: .68rem; padding: 2px 6px; }
+
+  /* ---------- Goal resource links ---------- */
+  .gl-box {
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+    background: color-mix(in srgb, var(--accent) 6%, var(--bg-elev));
+    border-radius: var(--radius); padding: 12px; margin-bottom: 12px;
+  }
+  .gl-box .pw-k { margin-bottom: 4px; }
+  .gl-row { margin-top: 10px; }
+  .gl-row label { display: block; font-size: .78rem; color: var(--text-dim); margin-bottom: 4px; }
+  .gl-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; min-height: 4px; }
+  .gl-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--border); background: var(--bg-elev-2);
+    border-radius: 999px; padding: 4px 8px 4px 10px; font-size: .75rem;
+  }
+  .gl-chip button {
+    border: 0; background: transparent; color: var(--text-mute);
+    padding: 0; font-size: .85rem; line-height: 1; cursor: pointer;
+  }
+  .gl-empty { font-size: .72rem; color: var(--text-mute); margin-top: 4px; }
+  .gl-meta { font-size: .72rem; color: var(--text-mute); margin-top: 6px; }
+
   /* ---------- Streak ---------- */
   .streak { display: inline-flex; align-items: center; gap: 3px; color: #f97316; font-weight: 700; font-size: .78rem; }
 
@@ -2251,8 +2349,11 @@
     position: relative; overflow: hidden;
   }
   .char-mobile-frame {
-    width: 176px; height: 176px; margin: 0 auto 8px; position: relative;
-    display: flex; align-items: center; justify-content: center;
+    width: 132px; height: 132px; margin: 0 auto 10px; position: relative;
+    border-radius: 50%; overflow: hidden;
+    border: 3px solid color-mix(in srgb, var(--accent) 50%, var(--border));
+    box-shadow: 0 10px 28px rgba(0,0,0,.28);
+    background: var(--bg-2);
   }
   .char-mobile-aura {
     position: absolute; inset: -4px; border-radius: 50%;
@@ -2269,6 +2370,47 @@
     pointer-events: none;
   }
   .char-mobile-frame .char-big { width: 100%; height: 100%; margin: 0; max-height: none; }
+  .char-mobile-name:empty, .char-mobile-form:empty { display: none; }
+  .avatar-pick-label {
+    font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--text-mute); font-weight: 700; margin: 2px 0 8px;
+  }
+  .avatar-pick { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
+  .avatar-opt {
+    width: 44px; height: 44px; padding: 0; border-radius: 50%; overflow: hidden;
+    border: 2px solid var(--border); background: var(--bg-2); flex: 0 0 44px;
+  }
+  .avatar-opt img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .avatar-opt.is-on {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  .char-mobile-hero .avatar-controls { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+  .avatar-spec { margin: 0; max-width: 16rem; font-size: 10px; line-height: 1.35; font-weight: 600; letter-spacing: .02em; color: var(--text-mute); text-align: left; }
+  .avatar-circle { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: var(--bg-2); position: relative; }
+  .avatar-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .avatar-circle img.is-zoom { position: absolute; max-width: none; max-height: none; object-fit: fill; }
+  .avatar-zoom { flex: 1 0 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 2px; }
+  .avatar-zoom[hidden] { display: none; }
+  .avatar-zoom-stage {
+    width: 168px; height: 168px; border-radius: 50%; overflow: hidden; position: relative;
+    background: var(--bg-2);
+    border: 3px solid color-mix(in srgb, var(--accent) 50%, var(--border));
+    box-shadow: 0 10px 28px rgba(0,0,0,.28);
+  }
+  .avatar-zoom-stage img { position: absolute; max-width: none; max-height: none; object-fit: fill; display: block; }
+  .avatar-zoom-label {
+    display: flex; align-items: center; gap: 10px; width: min(240px, 100%);
+    font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-mute);
+  }
+  .avatar-zoom-label input[type="range"] { flex: 1; accent-color: var(--accent); }
+  .avatar-zoom-actions { display: flex; gap: 8px; }
+  .ph-char, .topbar-warrior { border-radius: 50%; overflow: hidden; }
+  .ph-char { filter: none; border: 2px solid color-mix(in srgb, var(--accent) 35%, var(--border)); }
+  .char-mobile-frame .sb-char,
+  .char-mobile-frame .sb-char svg,
+  .char-mobile-frame .sb-3d { width: 100%; height: 100%; display: block; }
+  .sb-3d canvas { width: 100% !important; height: 100% !important; display: block; touch-action: none; cursor: grab; }
   .char-mobile-name { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 0; }
   .char-mobile-form {
     font-family: var(--font-display); font-size: 11px; font-weight: 600;
@@ -2300,7 +2442,26 @@
   .cm-cell.accent .v { color: var(--accent-4); }
   .cm-cell.violet .v { color: var(--accent-2); }
   .char-mobile-hero .forms-dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
-  .char-mobile-hero .avatar-controls { margin-top: 12px; }
+  .char-mobile-hero .avatar-controls { margin-top: 0; }
+  /* 6 pestañas visibles en rejilla 3×2 homogénea (Creador oculto) */
+  #progress-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  #progress-tabs button {
+    flex: none;
+    min-width: 0;
+    width: 100%;
+    padding: 9px 6px;
+    font-size: .78rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #progress-tabs button[data-pv="forge"] { display: none; }
 
   /* --- Atributos (mockup attr-mini) --- */
   .attr-list { display: flex; flex-direction: column; gap: 6px; }
@@ -2407,7 +2568,8 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
 
   /* --- Responsive fino del hero --- */
   @media (max-width: 380px) {
-    .char-mobile-frame { width: 160px; height: 160px; }
+    .char-mobile-frame { width: 112px; height: 112px; }
+    .char-mobile-frame .char-big { width: 100%; height: 100%; }
     .char-mobile-ring { width: 152px; height: 152px; }
     .habit-row { grid-template-columns: repeat(3, 1fr); }
   }
@@ -3250,10 +3412,14 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
       <div id="all-task-list"></div>
     </div>
     <div class="goals-view hidden" id="goals-view-projects">
-      <div class="btn-row" style="margin-bottom:14px">
-        <button class="btn" id="btn-add-project" data-i18n="projects.add">+ Nuevo proyecto</button>
+      <div id="project-browser">
+        <div class="btn-row" style="margin-bottom:8px; flex-wrap:wrap; gap:6px">
+          <button class="btn" id="btn-add-project" data-i18n="projects.add">+ Nuevo proyecto</button>
+          <button class="btn ghost" type="button" data-pw="toggle-archived">Archivados</button>
+        </div>
+        <div id="project-list"></div>
       </div>
-      <div id="project-list"></div>
+      <div id="project-detail" class="hidden"></div>
     </div>
   </section>
 
@@ -3336,10 +3502,14 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
   <section class="page hidden" id="page-projects">
     <div class="page-title" data-i18n="projects.title">Proyectos</div>
     <div class="page-sub" data-i18n="projects.sub">Emprendimientos más grandes que un objetivo</div>
-    <div class="btn-row" style="margin-bottom:14px">
-      <button class="btn" id="btn-add-project-legacy" data-i18n="projects.add">+ Nuevo proyecto</button>
+    <div id="project-browser-legacy">
+      <div class="btn-row" style="margin-bottom:14px; flex-wrap:wrap">
+        <button class="btn" id="btn-add-project-legacy" data-i18n="projects.add">+ Nuevo proyecto</button>
+        <button class="btn ghost" type="button" data-pw="toggle-archived">Archivados</button>
+      </div>
+      <div id="project-list-legacy"></div>
     </div>
-    <div id="project-list-legacy"></div>
+    <div id="project-detail-legacy" class="hidden"></div>
   </section>
 
   <!-- ---------- PROGRESS (gamificación) ---------- -->
@@ -3351,9 +3521,10 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
          Estabilización A: la barra sube al principio de la página y TODO el
          contenido del personaje pasa a vivir dentro de progress-view-char,
          de modo que cada pestaña muestra únicamente su propio panel. -->
-    <div class="seg goals-tabs" id="progress-tabs" role="tablist" aria-label="Personaje" style="margin-bottom:14px; flex-wrap:wrap">
+    <div class="seg goals-tabs" id="progress-tabs" role="tablist" aria-label="Personaje">
       <button data-pv="char" class="active" data-i18n="progress.tabChar">Personaje</button>
-      <button data-pv="forge" data-i18n="forge.tab">Creador</button>
+      <!-- Archivado: el creador 3D no se muestra. El código sigue en el archivo. -->
+      <button data-pv="forge" data-i18n="forge.tab" hidden>Creador</button>
       <button data-pv="inventory" data-i18n="forge.invTab">Inventario</button>
       <button data-pv="evolution" data-i18n="forge.evoTab">Evolución</button>
       <button data-pv="patterns" data-i18n="analysis.title">Análisis</button>
@@ -3364,15 +3535,33 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
 
     <div class="char-mobile-hero" data-gamified>
       <div class="char-mobile-frame">
-        <div class="char-mobile-aura" aria-hidden="true"></div>
-        <div class="char-mobile-ring" aria-hidden="true"></div>
         <div class="char-big" id="char-big"></div>
       </div>
-      <div class="char-mobile-name" id="char-form-name">Guerrero Dorado</div>
-      <div class="char-mobile-form" id="char-form-line">Forma Inicial · I</div>
+      <div class="char-mobile-name" id="char-form-name"></div>
+      <div class="char-mobile-form" id="char-form-line"></div>
+      <p class="avatar-pick-label" data-i18n="progress.pickAvatar">Elige un personaje</p>
+      <div class="avatar-pick" id="avatar-pick" role="listbox" aria-label="Personajes"></div>
+      <div class="avatar-controls">
+        <button class="btn ghost btn-sm" id="btn-avatar-upload" type="button" data-i18n="progress.changeAvatar">Subir foto</button>
+        <p class="avatar-spec" data-i18n="progress.avatarSpec">JPG, PNG, WEBP o GIF · máx. 2 MB. Los GIF y los WEBP animados se reproducen.</p>
+        <button class="btn ghost btn-sm" id="btn-avatar-remove" type="button" data-i18n="progress.removeAvatar" style="display:none">Quitar foto</button>
+        <input type="file" id="avatar-file-input" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif" hidden>
+        <div id="avatar-zoom" class="avatar-zoom" hidden>
+          <div class="avatar-zoom-stage" id="avatar-zoom-stage">
+            <img id="avatar-zoom-img" alt="" draggable="false">
+          </div>
+          <label class="avatar-zoom-label">
+            <span data-i18n="progress.avatarZoom">Zoom</span>
+            <input type="range" id="avatar-zoom-range" min="0.45" max="3" step="0.01" value="1">
+          </label>
+          <div class="avatar-zoom-actions">
+            <button type="button" class="btn btn-sm" id="avatar-zoom-save" data-i18n="progress.avatarZoomSave">Guardar</button>
+            <button type="button" class="btn ghost btn-sm" id="avatar-zoom-cancel" data-i18n="progress.avatarZoomCancel">Cancelar</button>
+          </div>
+        </div>
+      </div>
       <div class="char-chips">
         <span class="char-mobile-title" id="char-title-chip" style="display:none"></span>
-        <span class="form-badge" id="char-form-badge">ETAPA 1/5</span>
       </div>
       <div class="char-mobile-meta">
         <div class="cm-cell accent"><div class="l" data-i18n="progress.level">Nivel</div><div class="v" id="st-lvl">1</div></div>
@@ -3380,13 +3569,6 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
         <div class="cm-cell"><div class="l" data-i18n="progress.currentStreak">Racha</div><div class="v"><span id="st-streak2">0</span> 🔥</div></div>
         <div class="cm-cell"><div class="l" data-i18n="progress.achievements">Logros</div><div class="v"><span id="st-ach">0</span> 🏆</div></div>
       </div>
-      <div class="form-desc" id="char-form-desc">El inicio de tu camino</div>
-      <div class="forms-dots" id="char-forms-dots"></div>
-      <div class="avatar-controls">
-        <button class="btn btn-sm" id="btn-avatar-upload" data-i18n="progress.changeAvatar">Cambiar avatar</button>
-        <button class="btn btn-sm btn-ghost" id="btn-avatar-remove" data-i18n="progress.removeAvatar" style="display:none">Quitar</button>
-      </div>
-      <input type="file" id="avatar-file-input" accept="image/*" style="display:none">
     </div>
 
     <div class="section" data-gamified>
@@ -4008,6 +4190,25 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
       </div>
     </div>
     <div class="field field-inline"><label for="g-date" data-i18n="goalform.date">Fecha objetivo (opcional)</label><input id="g-date" class="input-fit" type="date"></div>
+    <div class="gl-box" id="g-links">
+      <div class="pw-k">Relacionados</div>
+      <p class="pw-hint" id="g-links-hint">Una meta necesita al menos una tarea, un hábito y una sesión. Elige de lo que ya existe.</p>
+      <div class="gl-row">
+        <label for="g-pick-task">Tareas</label>
+        <select id="g-pick-task"></select>
+        <div class="gl-chips" id="g-chips-task"></div>
+      </div>
+      <div class="gl-row">
+        <label for="g-pick-habit">Hábitos</label>
+        <select id="g-pick-habit"></select>
+        <div class="gl-chips" id="g-chips-habit"></div>
+      </div>
+      <div class="gl-row">
+        <label for="g-pick-session">Sesiones</label>
+        <select id="g-pick-session"></select>
+        <div class="gl-chips" id="g-chips-session"></div>
+      </div>
+    </div>
     <div class="btn-row">
       <button class="btn ghost" data-close data-i18n="goalform.cancel">Cancelar</button>
       <button class="btn full" id="g-save" data-i18n="goalform.save">Guardar</button>
@@ -4060,6 +4261,10 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
       </div>
       <small class="field-hint" data-i18n="habitform.reminderHint">Solo si activaste las notificaciones en Ajustes.</small>
     </div>
+    <div class="field">
+      <label for="h-goal">Vincular a meta</label>
+      <select id="h-goal"><option value="">Sin meta</option></select>
+    </div>
     <div class="btn-row">
       <button class="btn ghost" data-close data-i18n="habitform.cancel">Cancelar</button>
       <button class="btn full" id="h-save" data-i18n="habitform.save">Guardar</button>
@@ -4081,7 +4286,7 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
     </div>
     <div class="field field-inline"><label for="t-date" data-i18n="taskform.schedule">Programar para</label><input id="t-date" class="input-fit" type="date"></div>
     <div class="field">
-      <select id="t-goal"><option value="">Vincular a objetivo (opcional)</option></select>
+      <select id="t-goal"><option value="">Vincular a meta</option></select>
     </div>
     <div class="btn-row">
       <button class="btn ghost" data-close data-i18n="taskform.cancel">Cancelar</button>
@@ -4097,6 +4302,10 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
     <div class="field"><input id="l-subject" type="text" data-i18n-ph="learning.subject" placeholder="Materia / tema" aria-label="Materia / tema"></div>
     <div class="field field-inline"><label for="l-minutes" data-i18n="learning.minutes">Minutos</label><input id="l-minutes" class="input-fit" type="number" min="1" value="30"></div>
     <div class="field"><textarea id="l-notes" data-i18n-ph="learning.notes" placeholder="Notas (opcional)" aria-label="Notas (opcional)"></textarea></div>
+    <div class="field">
+      <label for="l-goal">Vincular a meta</label>
+      <select id="l-goal"><option value="">Sin meta</option></select>
+    </div>
     <div class="btn-row">
       <button class="btn ghost" data-close data-i18n="learning.cancel">Cancelar</button>
       <button class="btn full" id="l-save" data-i18n="learning.save">Registrar</button>
@@ -4175,15 +4384,11 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
 
 <!-- ===================== Modal: Project form ===================== -->
 <div class="overlay" id="overlay-project">
-  <div class="sheet">
-    <h3 data-i18n="projects.formTitle">Nuevo proyecto</h3>
-    <div class="field"><input id="p-name" type="text" data-i18n-ph="projects.name" placeholder="Nombre" aria-label="Nombre"></div>
-    <div class="field"><textarea id="p-desc" data-i18n-ph="projects.desc" placeholder="Descripción" aria-label="Descripción"></textarea></div>
-    <div class="field field-inline"><label for="p-date" data-i18n="projects.target">Fecha objetivo</label><input id="p-date" class="input-fit" type="date"></div>
-    <div class="btn-row">
-      <button class="btn ghost" data-close data-i18n="projects.cancel">Cancelar</button>
-      <button class="btn full" id="p-save" data-i18n="projects.save">Crear</button>
-    </div>
+  <div class="sheet pw-sheet">
+    <h3 id="pw-form-title" data-i18n="projects.formTitle">Nuevo proyecto</h3>
+    <div class="pw-steps" id="pw-steps"></div>
+    <div id="pw-body"></div>
+    <div class="btn-row" id="pw-actions" style="flex-wrap:wrap"></div>
   </div>
 </div>
 
@@ -4289,6 +4494,7 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
 <script>
 /* ============================================================
    LifeOS — Fase 1: Cliente Supabase + Auth + Sync
@@ -4361,12 +4567,33 @@ function cloudToState(rows, s) {
     if (p.game_settings) s.gameSettings = Object.assign(s.gameSettings, p.game_settings);
   }
   if (rows.goals)    s.goals    = rows.goals.map(r => ({ id: r.id, title: r.title, desc: r.desc||"", type: r.type, status: r.status, priority: r.priority, date: r.date, createdAt: r.created_at }));
-  if (rows.habits)   s.habits   = rows.habits.map(r => ({ id: r.id, name: r.name, emoji: r.emoji, freq: r.freq, days: r.days||[], target: r.target, min: r.min, unit: r.unit, color: r.color, reminder: r.reminder || null }));
-  if (rows.tasks)    s.tasks    = rows.tasks.map(r => ({ id: r.id, title: r.title, notes: r.notes||"", prio: r.prio, date: r.date, goalId: r.goal_id, status: r.status, createdAt: r.created_at }));
+  if (rows.habits) {
+    const prevHabits = new Map((s.habits || []).map(h => [h.id, h]));
+    s.habits = rows.habits.map(r => {
+      const old = prevHabits.get(r.id) || {};
+      return { id: r.id, name: r.name, emoji: r.emoji, freq: r.freq, days: r.days||[], target: r.target, min: r.min, unit: r.unit, color: r.color, reminder: r.reminder || null, goalId: old.goalId || null };
+    });
+  }
+  if (rows.tasks) {
+    const prevTasks = new Map((s.tasks || []).map(t => [t.id, t]));
+    s.tasks = rows.tasks.map(r => {
+      const old = prevTasks.get(r.id) || {};
+      return { id: r.id, title: r.title, notes: r.notes||"", prio: r.prio, date: r.date, goalId: r.goal_id, status: r.status, createdAt: r.created_at, projectId: old.projectId || null, projectGoalId: old.projectGoalId || null, projectOrder: old.projectOrder || 0 };
+    });
+  }
   if (rows.checkins) s.checkins = rows.checkins.map(r => ({ id: r.id, habitId: r.habit_id, date: r.date, value: r.value }));
-  if (rows.learnings) s.learnings = rows.learnings.map(r => ({ id: r.id, subject: r.subject, minutes: r.minutes, notes: r.notes||"", date: r.date, ts: r.ts }));
+  if (rows.learnings) {
+    const prevLearn = new Map((s.learnings || []).map(l => [l.id, l]));
+    s.learnings = rows.learnings.map(r => {
+      const old = prevLearn.get(r.id) || {};
+      return { id: r.id, subject: r.subject, minutes: r.minutes, notes: r.notes||"", date: r.date, ts: r.ts, goalId: old.goalId || null };
+    });
+  }
   if (rows.journal)  s.journal  = rows.journal.map(r => ({ id: r.id, mood: r.mood||"", text: r.text||"", date: r.date, ts: r.ts }));
-  if (rows.projects) s.projects = rows.projects.map(r => ({ id: r.id, name: r.name, desc: r.desc||"", date: r.date, status: r.status, createdAt: r.created_at }));
+  if (rows.projects) {
+    const prevProjects = new Map((s.projects || []).map(p => [p.id, p]));
+    s.projects = rows.projects.map(r => ensureProject(Object.assign({}, prevProjects.get(r.id) || {}, { id: r.id, name: r.name, desc: r.desc||"", date: r.date, status: r.status || "active", createdAt: r.created_at })));
+  }
   // Fase 0: colecciones nuevas
   if (rows.challenges) s.challenges = rows.challenges.map(r => ({ id: r.id, templateId: r.template_id||"", date: r.date||null, status: r.status||"skipped", note: r.note||"", ts: r.ts||Date.now() }));
   if (rows.knowledge) s.knowledge = rows.knowledge.map(r => ({ id: r.id, title: r.title||"", content: r.content||"", tags: r.tags||[], url: r.url||"", createdAt: r.created_at||Date.now() }));
@@ -4404,6 +4631,8 @@ function cloudToState(rows, s) {
         const c = (typeof g.character === "string") ? JSON.parse(g.character) : g.character;
         if (c && typeof c === "object") {
           s.game.character = c;
+          if (c.portraitId) s.game.portraitId = c.portraitId;
+          if (typeof c.avatarZoom === "number") s.game.avatarZoom = c.avatarZoom;
           if (typeof migrateState === "function") s.game.character = s.game.character; // saneo en migrateState(10)
         }
       } catch (_) { /* sin Forge en la nube: se conserva el local */ }
@@ -4695,7 +4924,7 @@ const I18N = {
     "learning.cancel":"Cancelar","learning.save":"Registrar","learning.min":"min",
     "journal.title":"Diario","journal.sub":"Reflexiona sobre tu día","journal.add":"+ Nueva entrada","journal.empty":"Tu diario está vacío.",
     "journal.formTitle":"Nueva entrada","journal.mood":"Estado de ánimo","journal.text":"¿Cómo ha ido el día?","journal.cancel":"Cancelar","journal.save":"Guardar",
-    "projects.title":"Proyectos","projects.sub":"Emprendimientos más grandes que un objetivo","projects.add":"+ Nuevo proyecto",
+    "projects.title":"Proyectos","projects.sub":"Un propósito, objetivos independientes y tareas","projects.add":"+ Nuevo proyecto",
     "projects.empty":"Aún no tienes proyectos.","projects.complete":"Completar","projects.reopen":"Reabrir",
     "projects.formTitle":"Nuevo proyecto","projects.name":"Nombre","projects.desc":"Descripción","projects.target":"Fecha objetivo",
     "projects.cancel":"Cancelar","projects.save":"Crear","projects.active":"Activo","projects.done":"Completado",
@@ -4706,7 +4935,7 @@ const I18N = {
     "attr.ejecucion":"Ejecución","attr.determinacion":"Determinación",
     "progress.rank":"Rango","progress.goalsDone":"Objetivos","progress.tasksDone":"Tareas","progress.bestStreak":"Mejor racha",
     "progress.learnMin":"Min. estudio","progress.projectsDone":"Proyectos","progress.achievements":"Logros","progress.titles":"Títulos",
-    "progress.changeAvatar":"Cambiar avatar","progress.removeAvatar":"Quitar","progress.avatarTooBig":"La imagen es demasiado grande (máx 2 MB)","progress.avatarSaved":"Avatar actualizado","progress.avatarRemoved":"Avatar eliminado",
+    "progress.changeAvatar":"Subir foto","progress.removeAvatar":"Quitar foto","progress.pickAvatar":"Elige un personaje","progress.avatarSpec":"JPG, PNG, WEBP o GIF · máx. 2 MB. Ajusta el zoom antes de guardar. Los GIF y los WEBP animados se reproducen.","progress.avatarZoom":"Zoom","progress.avatarZoomSave":"Guardar","progress.avatarZoomCancel":"Cancelar","progress.avatarBadType":"Usa JPG, PNG, WEBP o GIF","progress.avatarTooBig":"La imagen es demasiado grande (máx 2 MB)","progress.avatarSaved":"Avatar actualizado","progress.avatarRemoved":"Avatar eliminado",
     "progress.missions":"Misiones","missions.daily":"Diaria","missions.weekly":"Semanal","missions.claim":"Reclamar","missions.claimed":"Reclamada","missions.resetInfo":"Se renuevan solas cada día/semana",
     // Misiones diarias v2 (v7)
     "dm.title":"Misiones de hoy","dm.empty":"Sin misiones todavía: se generan al abrir la aplicación.","dm.complete":"Completar","dm.abandon":"Abandonar","dm.completed":"Completada","dm.abandoned":"Abandonada",
@@ -4929,7 +5158,7 @@ const I18N = {
     "learning.cancel":"Cancel","learning.save":"Log","learning.min":"min",
     "journal.title":"Journal","journal.sub":"Reflect on your day","journal.add":"+ New entry","journal.empty":"Your journal is empty.",
     "journal.formTitle":"New entry","journal.mood":"Mood","journal.text":"How was your day?","journal.cancel":"Cancel","journal.save":"Save",
-    "projects.title":"Projects","projects.sub":"Bigger than a single goal","projects.add":"+ New project",
+    "projects.title":"Projects","projects.sub":"One purpose, independent goals, and tasks","projects.add":"+ New project",
     "projects.empty":"No projects yet.","projects.complete":"Complete","projects.reopen":"Reopen",
     "projects.formTitle":"New project","projects.name":"Name","projects.desc":"Description","projects.target":"Target date",
     "projects.cancel":"Cancel","projects.save":"Create","projects.active":"Active","projects.done":"Completed",
@@ -4940,7 +5169,7 @@ const I18N = {
     "attr.ejecucion":"Execution","attr.determinacion":"Determination",
     "progress.rank":"Rank","progress.goalsDone":"Goals","progress.tasksDone":"Tasks","progress.bestStreak":"Best streak",
     "progress.learnMin":"Study min","progress.projectsDone":"Projects","progress.achievements":"Achievements","progress.titles":"Titles",
-    "progress.changeAvatar":"Change avatar","progress.removeAvatar":"Remove","progress.avatarTooBig":"Image is too large (max 2 MB)","progress.avatarSaved":"Avatar updated","progress.avatarRemoved":"Avatar removed",
+    "progress.changeAvatar":"Upload photo","progress.removeAvatar":"Remove photo","progress.pickAvatar":"Choose a character","progress.avatarSpec":"JPG, PNG, WEBP or GIF · max 2 MB. Adjust the zoom before saving. Animated GIF and WEBP play.","progress.avatarZoom":"Zoom","progress.avatarZoomSave":"Save","progress.avatarZoomCancel":"Cancel","progress.avatarBadType":"Use JPG, PNG, WEBP, or GIF","progress.avatarTooBig":"Image is too large (max 2 MB)","progress.avatarSaved":"Avatar updated","progress.avatarRemoved":"Avatar removed",
     "progress.missions":"Missions","missions.daily":"Daily","missions.weekly":"Weekly","missions.claim":"Claim","missions.claimed":"Claimed","missions.resetInfo":"They renew themselves every day/week",
     // Daily missions v2 (v7)
     "dm.title":"Today's missions","dm.empty":"No missions yet: they generate when you open the app.","dm.complete":"Complete","dm.abandon":"Abandon","dm.completed":"Completed","dm.abandoned":"Abandoned",
@@ -5302,7 +5531,9 @@ const defaultGame = {
   perfectDays: 0,        // días con todos los hábitos completos
   selectedTitle: "none",
   seenForms: [1],        // formas ya vistas (para no re-animar)
-  avatarImg: null,       // data URL del avatar del usuario (null = usar SVG por defecto)
+  avatarImg: null,       // data URL de una foto propia (null = el retrato elegido)
+  avatarZoom: null,      // zoom de un GIF o WEBP animado (null = llena el círculo). Las fotos quietas ya llevan el zoom en la imagen.
+  portraitId: "f1",      // retrato por defecto: f1 f2 f3 m1 m2 m3. No cambia con el nivel.
   // v10 (Character Forge): apariencia + presets + historial de evolución.
   // Los desbloqueos NUNCA se guardan: se derivan del nivel (state.game.xp).
   character: {
@@ -6299,7 +6530,7 @@ function renderQuote() {
    las constantes (TDZ) deben estar inicializadas cuando loadState llame a
    migrateState, o el catch de loadState devolvería un estado vacío.
    ============================================================ */
-const SCHEMA_VERSION = 10; // v10 = Character Forge (apariencia, presets, historial de evolución)
+const SCHEMA_VERSION = 13; // v13 = meta ↔ tareas, hábitos y sesiones (progreso conjunto)
 const MIGRATIONS = {
   // Fase 1 — vida diaria: concentración, energía y revisiones.
   2: (s) => {
@@ -6430,7 +6661,74 @@ const MIGRATIONS = {
     if (!Array.isArray(c.evolutionHistory)) c.evolutionHistory = [];
     if (c.evolutionHistory.length > 40) c.evolutionHistory.length = 40;
   },
+  // v11 — el proyecto pasa a ser un contenedor. Aditivo: no borra proyectos,
+  // objetivos de vida ni tareas. Los objetivos de un proyecto viven en project.goals.
+  11: (s) => {
+    if (!Array.isArray(s.projects)) s.projects = [];
+    s.projects.forEach(p => ensureProject(p));
+    (s.tasks || []).forEach(t => {
+      if (t.projectId === undefined) t.projectId = null;
+      if (t.projectGoalId === undefined) t.projectGoalId = null;
+      if (typeof t.projectOrder !== "number") t.projectOrder = 0;
+    });
+  },
+  // v12/v13 — una meta de vida puede unir tareas, hábitos y sesiones.
+  // Aditivo: goalId en hábitos y sesiones; el progreso de la meta los mezcla.
+  12: (s) => {
+    (s.habits || []).forEach(h => {
+      if (h.goalId === undefined) h.goalId = null;
+    });
+    (s.learnings || []).forEach(l => {
+      if (l.goalId === undefined) l.goalId = null;
+    });
+  },
+  13: (s) => {
+    (s.habits || []).forEach(h => {
+      if (h.goalId === undefined) h.goalId = null;
+    });
+    (s.learnings || []).forEach(l => {
+      if (l.goalId === undefined) l.goalId = null;
+    });
+  },
 };
+
+const PW_STATUSES = ["active", "paused", "done", "archived"];
+const PW_CATS = [
+  ["personal", "Personal", "Personal"],
+  ["work", "Trabajo", "Work"],
+  ["learning", "Aprendizaje", "Learning"],
+  ["money", "Dinero", "Money"],
+  ["health", "Salud", "Health"],
+  ["home", "Casa", "Home"],
+  ["other", "Otro", "Other"],
+];
+const PW_ICONS = ["📁", "🚀", "🎯", "🏠", "💼", "📚", "💰", "💪", "🌱", "✨", "🧭", "🧪"];
+function ensureProject(p) {
+  if (!p || typeof p !== "object") return p;
+  if (typeof p.purpose !== "string") p.purpose = "";
+  if (typeof p.icon !== "string" || !p.icon) p.icon = "📁";
+  if (!PW_CATS.some(c => c[0] === p.category)) p.category = "other";
+  if (typeof p.priority !== "number" || p.priority < 1 || p.priority > 5) p.priority = 3;
+  if (p.startDate === undefined) p.startDate = null;
+  if (!Array.isArray(p.goals)) p.goals = [];
+  if (typeof p.updatedAt !== "number") p.updatedAt = p.createdAt || Date.now();
+  if (!PW_STATUSES.includes(p.status)) p.status = "active";
+  p.goals.forEach(g => {
+    if (!g || typeof g !== "object") return;
+    if (!g.id) g.id = uid();
+    if (typeof g.title !== "string") g.title = "";
+    if (typeof g.desc !== "string") g.desc = "";
+    if (typeof g.outcome !== "string") g.outcome = "";
+    if (typeof g.priority !== "number" || g.priority < 1 || g.priority > 5) g.priority = 3;
+    if (!PW_STATUSES.includes(g.status)) g.status = "active";
+    if (g.startDate === undefined) g.startDate = null;
+    if (g.date === undefined) g.date = null;
+    if (typeof g.createdAt !== "number") g.createdAt = Date.now();
+    if (typeof g.updatedAt !== "number") g.updatedAt = g.createdAt;
+  });
+  p.goals = p.goals.filter(g => g && g.id);
+  return p;
+}
 
 // Fase 3: expone las relaciones implícitas (task.goalId) como links[] equivalentes.
 // Comparte lógica entre la migración v4 (estados guardados) y seedDemo (instalaciones limpias:
@@ -6438,12 +6736,14 @@ const MIGRATIONS = {
 function backfillGoalLinks(s) {
   if (!Array.isArray(s.links)) s.links = [];
   const known = new Set(s.links.map(l => l.fromId + ">" + l.toId));
-  (s.tasks || []).forEach(x => {
-    if (x.goalId && !known.has(x.id + ">" + x.goalId)) {
-      s.links.push({ fromId: x.id, fromType: "task", toId: x.goalId, toType: "goal", kind: "goal" });
-      known.add(x.id + ">" + x.goalId);
-    }
-  });
+  const push = (fromId, fromType, toId) => {
+    if (!toId || known.has(fromId + ">" + toId)) return;
+    s.links.push({ fromId, fromType, toId, toType: "goal", kind: "goal" });
+    known.add(fromId + ">" + toId);
+  };
+  (s.tasks || []).forEach(x => push(x.id, "task", x.goalId));
+  (s.habits || []).forEach(h => push(h.id, "habit", h.goalId));
+  (s.learnings || []).forEach(l => push(l.id, "learning", l.goalId));
 }
 function migrateState(s) {
   const from = s.schemaVersion || 1;
@@ -6459,7 +6759,7 @@ function migrateState(s) {
 }
 
 const defaultState = {
-  schemaVersion: 10,    // v10: el estado nace en la versión actual (los estados guardados migran en cadena)
+  schemaVersion: 13,    // v13: el estado nace en la versión actual (los estados guardados migran en cadena)
   profile: { name: "", timezone: "Europe/Madrid", locale: "es", theme: "system", widgets: null },
   goals: [],
   tasks: [],
@@ -6467,7 +6767,7 @@ const defaultState = {
   checkins: [],
   learnings: [],         // {id, subject, minutes, notes, date, ts}
   journal: [],           // {id, mood, text, date, ts}
-  projects: [],          // {id, name, desc, date, status, createdAt}
+  projects: [],          // {id, name, desc, purpose, icon, category, priority, status, startDate, date, goals[], createdAt, updatedAt}
   challenges: [],        // Fase 3: {id, templateId, date, status: skipped|done, note, ts}
   challengeStreak: 0,    // racha de desafíos aceptados
   knowledge: [],         // Fase 3: {id, title, content, tags[], url, createdAt}
@@ -6532,18 +6832,18 @@ function seedDemo(s) {
       status: "active", priority: 3, date: "2026-10-15", createdAt: Date.now() - 86400000 },
   ];
   s.habits = [
-    { id: uid(), name: "Meditar", emoji: "🧘", freq: "daily", days: [], target: 1, min: 1, unit: "veces", color: "#6366f1" },
-    { id: uid(), name: "Leer", emoji: "📚", freq: "daily", days: [], target: 20, min: 10, unit: "min", color: "#22c55e" },
-    { id: uid(), name: "Correr", emoji: "🏃", freq: "custom", days: [1,3,5], target: 1, min: 1, unit: "veces", color: "#f59e0b" },
-    { id: uid(), name: "Agua", emoji: "💧", freq: "daily", days: [], target: 8, min: 5, unit: "vasos", color: "#06b6d4" },
+    { id: uid(), name: "Meditar", emoji: "🧘", freq: "daily", days: [], target: 1, min: 1, unit: "veces", color: "#6366f1", goalId: null },
+    { id: uid(), name: "Leer", emoji: "📚", freq: "daily", days: [], target: 20, min: 10, unit: "min", color: "#22c55e", goalId: s.goals[0].id },
+    { id: uid(), name: "Correr", emoji: "🏃", freq: "custom", days: [1,3,5], target: 1, min: 1, unit: "veces", color: "#f59e0b", goalId: s.goals[1].id },
+    { id: uid(), name: "Agua", emoji: "💧", freq: "daily", days: [], target: 8, min: 5, unit: "vasos", color: "#06b6d4", goalId: null },
   ];
   // Nota: las tareas seedeadas como "done" NO dan XP retroactiva
   // (el ledger empieza vacío; solo las acciones reales del usuario dan XP).
   s.tasks = [
-    { id: uid(), title: "Revisar emails", notes: "", prio: 3, date: todayStr(), goalId: null, status: "todo", createdAt: Date.now() },
-    { id: uid(), title: "Estudiar 30min de inglés", notes: "", prio: 2, date: todayStr(), goalId: s.goals[0].id, status: "todo", createdAt: Date.now() },
-    { id: uid(), title: "Preparar presentación", notes: "", prio: 1, date: todayStr(), goalId: null, status: "todo", createdAt: Date.now() },
-    { id: uid(), title: "Comprar zapatillas de correr", notes: "", prio: 4, date: null, goalId: s.goals[1].id, status: "todo", createdAt: Date.now() },
+    { id: uid(), title: "Revisar emails", notes: "", prio: 3, date: todayStr(), goalId: null, status: "todo", createdAt: Date.now(), projectId: null, projectGoalId: null, projectOrder: 0 },
+    { id: uid(), title: "Estudiar 30min de inglés", notes: "", prio: 2, date: todayStr(), goalId: s.goals[0].id, status: "todo", createdAt: Date.now(), projectId: null, projectGoalId: null, projectOrder: 0 },
+    { id: uid(), title: "Preparar presentación", notes: "", prio: 1, date: todayStr(), goalId: null, status: "todo", createdAt: Date.now(), projectId: null, projectGoalId: null, projectOrder: 0 },
+    { id: uid(), title: "Comprar zapatillas de correr", notes: "", prio: 4, date: null, goalId: s.goals[1].id, status: "todo", createdAt: Date.now(), projectId: null, projectGoalId: null, projectOrder: 0 },
   ];
   // Fase 1 — vida diaria: historial de concentración, energía y una revisión pasada
   const dAgo = (n) => {
@@ -6551,6 +6851,10 @@ function seedDemo(s) {
     d.setDate(d.getDate() - n);
     return d.toISOString().slice(0, 10);
   };
+  s.learnings = [
+    { id: uid(), subject: "Inglés — listening", minutes: 30, notes: "", date: dAgo(2), ts: Date.now() - 2 * 86400000, goalId: s.goals[0].id },
+    { id: uid(), subject: "Plan de carrera", minutes: 25, notes: "", date: dAgo(1), ts: Date.now() - 86400000, goalId: s.goals[1].id },
+  ];
   s.focus_sessions = [
     { id: uid(), mode: "focus", minutes: 25, taskId: null, subject: "Inglés B2", date: dAgo(2), ts: Date.now() - 2 * 86400000 },
     { id: uid(), mode: "focus", minutes: 45, taskId: null, subject: "Preparar presentación", date: dAgo(1), ts: Date.now() - 86400000 },
@@ -8438,11 +8742,166 @@ function renderCharacterAsset(form, size, animState, asset, evo) {
   </div>`;
 }
 
-// Resuelve qué renderizar para una forma: avatar subido > asset > SVG procedural
+/* Retratos circulares. El creador 3D sigue en el archivo y no pinta el avatar. */
+const PortraitAvatar = (function () {
+  // Replace the file and keep the same name. f4 and m4 are GIFs.
+  const LIST = [
+    { id: "f1", g: "f", name: { es: "Mira", en: "Mira" }, skin: "#e7b48e", shade: "#c48a62", hair: "#1b1a22", eye: "#c47a2a", lip: "#b86a6a", top: "#4a5568", bg: "#2c3344", hairStyle: "bob" },
+    { id: "f2", g: "f", name: { es: "Lena", en: "Lena" }, skin: "#d09a72", shade: "#a87450", hair: "#6a3040", eye: "#2f7a52", lip: "#a85a62", top: "#2f6b66", bg: "#243430", hairStyle: "long" },
+    { id: "f3", g: "f", name: { es: "Aya", en: "Aya" }, skin: "#8d552f", shade: "#6a3c22", hair: "#2a160f", eye: "#4a2e1c", lip: "#8a4038", top: "#7a3a48", bg: "#3a2824", hairStyle: "curls" },
+    { id: "f4", ext: "gif", g: "f", name: { es: "Vera", en: "Vera" }, skin: "#d7c6c8", shade: "#b098a0", hair: "#d9dde4", eye: "#7d8aa8", lip: "#c48a90", top: "#1c1e28", bg: "#1a2440", hairStyle: "long" },
+    { id: "m2", g: "m", name: { es: "Elías", en: "Elias" }, skin: "#c9845a", shade: "#a46840", hair: "#5c5348", eye: "#2f6494", lip: "#8d5848", top: "#2e4a3a", bg: "#243028", hairStyle: "side" },
+    { id: "m3", g: "m", name: { es: "Omar", en: "Omar" }, skin: "#6e432c", shade: "#4e2e1c", hair: "#120e0c", eye: "#3a2418", lip: "#7a4034", top: "#2a2e36", bg: "#22262c", hairStyle: "fade" },
+    { id: "m4", ext: "gif", g: "m", name: { es: "Hugo", en: "Hugo" }, skin: "#c49a78", shade: "#8d6848", hair: "#12141c", eye: "#5a3828", lip: "#8d5848", top: "#1a2744", bg: "#161c2c", hairStyle: "side" },
+  ];
+  function hairBack(p) {
+    const h = p.hair;
+    if (p.hairStyle === "long") {
+      return `<path d="M46 96 C28 140 24 190 40 230 L78 230 C64 180 72 130 82 108 Z" fill="${h}"/>
+        <path d="M154 96 C172 140 176 190 160 230 L122 230 C136 180 128 130 118 108 Z" fill="${h}"/>`;
+    }
+    if (p.hairStyle === "bob") {
+      return `<path d="M50 100 C44 150 52 176 70 184 L78 150 C66 140 62 120 64 104 Z" fill="${h}"/>
+        <path d="M150 100 C156 150 148 176 130 184 L122 150 C134 140 138 120 136 104 Z" fill="${h}"/>`;
+    }
+    return "";
+  }
+  function hairFront(p) {
+    const h = p.hair;
+    if (p.hairStyle === "bob") {
+      return `<path d="M52 102 Q48 48 100 42 Q152 48 148 102 Q146 78 100 72 Q54 78 52 102 Z" fill="${h}"/>
+        <path d="M60 96 Q80 78 100 90 Q120 78 140 96 Q124 104 100 98 Q76 104 60 96 Z" fill="${h}"/>`;
+    }
+    if (p.hairStyle === "long") {
+      return `<path d="M54 100 Q50 46 100 40 Q150 46 146 100 Q140 70 100 66 Q60 70 54 100 Z" fill="${h}"/>
+        <path d="M62 90 Q82 72 108 86 Q96 98 70 96 Z" fill="${h}"/>`;
+    }
+    if (p.hairStyle === "curls") {
+      return `<circle cx="62" cy="78" r="22" fill="${h}"/><circle cx="100" cy="58" r="26" fill="${h}"/><circle cx="138" cy="78" r="22" fill="${h}"/>
+        <circle cx="78" cy="66" r="16" fill="${h}"/><circle cx="122" cy="66" r="16" fill="${h}"/>
+        <path d="M58 96 Q78 82 100 92 Q122 82 142 96 Q128 104 100 98 Q72 104 58 96 Z" fill="${h}"/>`;
+    }
+    if (p.hairStyle === "side") {
+      return `<path d="M54 96 Q50 46 100 44 Q150 46 146 92 Q138 68 100 64 Q66 68 54 96 Z" fill="${h}"/>
+        <path d="M58 92 Q90 70 132 88 Q110 96 78 94 Q64 96 58 92 Z" fill="${h}"/>`;
+    }
+    if (p.hairStyle === "fade") {
+      return `<path d="M64 104 Q60 60 100 58 Q140 60 136 100 Q130 80 100 78 Q70 80 64 104 Z" fill="${h}"/>`;
+    }
+    return `<path d="M56 98 Q52 52 100 50 Q148 52 144 94 Q136 74 100 72 Q64 74 56 98 Z" fill="${h}"/>`;
+  }
+  function markup(p) {
+    const female = p.g === "f";
+    const eyeY = female ? 104 : 106;
+    const eyeRx = female ? 12 : 10;
+    const eyeRy = female ? 8 : 6.5;
+    const iris = female ? 5.2 : 4.4;
+    const brow = female
+      ? `<path d="M66 90 Q80 82 94 90" fill="none" stroke="${p.hair}" stroke-width="2.6" stroke-linecap="round"/>
+         <path d="M106 90 Q120 82 134 90" fill="none" stroke="${p.hair}" stroke-width="2.6" stroke-linecap="round"/>`
+      : `<path d="M66 92 Q80 86 94 92" fill="none" stroke="${p.hair}" stroke-width="3" stroke-linecap="round"/>
+         <path d="M106 92 Q120 86 134 92" fill="none" stroke="${p.hair}" stroke-width="3" stroke-linecap="round"/>`;
+    const lash = female
+      ? `<path d="M68 ${eyeY - 7} Q80 ${eyeY - 12} 92 ${eyeY - 7}" fill="none" stroke="${p.hair}" stroke-width="1.8" stroke-linecap="round"/>
+         <path d="M108 ${eyeY - 7} Q120 ${eyeY - 12} 132 ${eyeY - 7}" fill="none" stroke="${p.hair}" stroke-width="1.8" stroke-linecap="round"/>`
+      : "";
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+      <rect width="200" height="200" fill="${p.bg}"/>
+      <ellipse cx="100" cy="228" rx="108" ry="78" fill="${p.top}"/>
+      <path d="M78 168 Q100 188 122 168 L118 210 L82 210 Z" fill="${p.skin}"/>
+      ${hairBack(p)}
+      <ellipse cx="54" cy="112" rx="9" ry="13" fill="${p.skin}"/>
+      <ellipse cx="146" cy="112" rx="9" ry="13" fill="${p.skin}"/>
+      <ellipse cx="100" cy="112" rx="${female ? 46 : 48}" ry="${female ? 54 : 52}" fill="${p.skin}"/>
+      ${hairFront(p)}
+      <ellipse cx="78" cy="${eyeY}" rx="${eyeRx}" ry="${eyeRy}" fill="#f6f3ee"/>
+      <ellipse cx="122" cy="${eyeY}" rx="${eyeRx}" ry="${eyeRy}" fill="#f6f3ee"/>
+      <circle cx="80" cy="${eyeY + 0.5}" r="${iris}" fill="${p.eye}"/>
+      <circle cx="124" cy="${eyeY + 0.5}" r="${iris}" fill="${p.eye}"/>
+      <circle cx="82" cy="${eyeY - 1}" r="1.7" fill="#fff"/>
+      <circle cx="126" cy="${eyeY - 1}" r="1.7" fill="#fff"/>
+      ${lash}${brow}
+      <ellipse cx="100" cy="124" rx="5" ry="6" fill="${p.shade}" opacity="0.45"/>
+      <path d="M86 142 Q100 150 114 142" fill="none" stroke="${p.lip}" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="74" cy="132" rx="8" ry="4" fill="${p.lip}" opacity="0.18"/>
+      <ellipse cx="126" cy="132" rx="8" ry="4" fill="${p.lip}" opacity="0.18"/>
+    </svg>`;
+  }
+  function fileSrc(p) {
+    return "avatars/" + p.id + "." + (p.ext || "jpg");
+  }
+  function svgSrc(p) {
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(markup(p));
+  }
+  function portraitImg(p, alt) {
+    return `<img src="${fileSrc(p)}" alt="${alt || ""}" draggable="false" data-fb="${svgSrc(p)}" onerror="this.onerror=null;this.src=this.dataset.fb">`;
+  }
+  function lang() {
+    return (state.profile && state.profile.locale === "en") ? "en" : "es";
+  }
+  function byId(id) { return LIST.find(p => p.id === id) || null; }
+  function ensure() {
+    const fromChar = state.game && state.game.character && state.game.character.portraitId;
+    let id = state.game && state.game.portraitId;
+    if (!byId(id) && byId(fromChar)) id = fromChar;
+    if (!byId(id)) id = "f1";
+    state.game.portraitId = id;
+    if (state.game.character && typeof state.game.character === "object") state.game.character.portraitId = id;
+    return byId(id);
+  }
+  function imageSrc() {
+    ensure();
+    if (state.game.avatarImg) return state.game.avatarImg;
+    return fileSrc(ensure());
+  }
+  function renderCircle() {
+    const photo = !!(state.game && state.game.avatarImg);
+    const p = ensure();
+    const label = photo ? "" : p.name[lang()];
+    const src = photo ? state.game.avatarImg : "";
+    const motion = src.indexOf("data:image/gif") === 0 || src.indexOf("data:image/webp") === 0;
+    const zoom = (state.game && typeof state.game.avatarZoom === "number" && state.game.avatarZoom > 0) ? state.game.avatarZoom : 1;
+    const img = photo
+      ? (motion
+        ? `<img src="${src}" alt="" draggable="false" class="is-zoom" data-zoom="${zoom}" onload="window.__layoutAvatarZoom&&window.__layoutAvatarZoom(this)">`
+        : `<img src="${src}" alt="" draggable="false">`)
+      : portraitImg(p, label);
+    return `<div class="avatar-circle">${img}</div>`;
+  }
+  function paintPicker() {
+    const host = document.getElementById("avatar-pick");
+    if (!host) return;
+    const cur = ensure().id;
+    const photo = !!(state.game && state.game.avatarImg);
+    const L = lang();
+    host.innerHTML = LIST.map(p => {
+      const name = p.name[L];
+      const on = !photo && p.id === cur;
+      return `<button type="button" class="avatar-opt${on ? " is-on" : ""}" data-pid="${p.id}" role="option" aria-selected="${on ? "true" : "false"}" aria-label="${name}" title="${name}">${portraitImg(p, "")}</button>`;
+    }).join("");
+    host.querySelectorAll("[data-pid]").forEach(btn => {
+      btn.onclick = () => {
+        state.game.portraitId = btn.dataset.pid;
+        state.game.avatarImg = null;
+        state.game.avatarZoom = null;
+        if (state.game.character) delete state.game.character.avatarZoom;
+        if (typeof window.__closeAvatarEditor === "function") window.__closeAvatarEditor();
+        ensure();
+        saveState();
+        if (typeof renderProgress === "function") renderProgress();
+        if (typeof Character !== "undefined" && Character.paint) Character.paint();
+        if (typeof window.__syncAvatarRemoveBtn === "function") window.__syncAvatarRemoveBtn();
+      };
+    });
+  }
+  return { LIST, ensure, imageSrc, renderCircle, srcOf: fileSrc, lang, paintPicker };
+})();
+
+// Resuelve qué renderizar para una forma: retrato circular > foto > asset > SVG procedural
 function resolveCharacterRender(form, size, animState, evo) {
-  // 0) Creador: la etapa que llevas es el avatar del perfil.
-  if (typeof StageAvatar !== "undefined") {
-    return StageAvatar.renderWorn(size, animState);
+  // El creador 3D está archivado: el avatar es un círculo, el mismo en todos los niveles.
+  if (typeof PortraitAvatar !== "undefined") {
+    return PortraitAvatar.renderCircle();
   }
   // 1) Avatar subido por el usuario (precedencia máxima)
   if (typeof state !== "undefined" && state && state.game && state.game.avatarImg) {
@@ -9492,18 +9951,22 @@ const CharacterRenderer = (function() {
     if (!host) return false;
     const size = 80;
     host.innerHTML = render(size);
+    if (typeof window.__layoutAvatarZooms === "function") window.__layoutAvatarZooms(host);
     return true;
   }
   // Mini-guerrero de la topbar (desktop)
   function paintTopbar() {
     const el = document.getElementById("topbar-warrior");
-    if (el) el.innerHTML = render(36);
+    if (!el) return;
+    el.innerHTML = render(36);
+    if (typeof window.__layoutAvatarZooms === "function") window.__layoutAvatarZooms(el);
   }
   // Personaje grande de la página Progreso (cuerpo completo)
   function paintBig() {
     const host = document.getElementById("char-big");
     if (!host) return false;
     host.innerHTML = render(210);
+    if (typeof window.__layoutAvatarZooms === "function") window.__layoutAvatarZooms(host);
     return true;
   }
   // Chip de estado actual (tarjeta del dashboard)
@@ -11447,10 +11910,9 @@ function renderToday() {
     const pct = goalProgress(focus);
     document.getElementById("focus-bar").style.width = pct + "%";
     document.getElementById("focus-pct").textContent = pct + "%";
-    const linked = state.tasks.filter(x => x.goalId === focus.id);
-    const linkedDone = linked.filter(x => x.status === "done").length;
+    const parts = goalProgressParts(focus);
     document.getElementById("focus-next").textContent =
-      linked.length > 0 ? `${linkedDone}/${linked.length} ${t("today.milestones")}` : "—";
+      `${parts.taskDone}/${parts.tasks} ${glL("tareas", "tasks")} · ${parts.habits} ${glL("hábitos", "habits")} · ${parts.sessions} ${glL("sesiones", "sessions")}`;
   } else {
     focusCard.querySelector(".label").textContent = t("today.noFocus");
     document.getElementById("focus-title").textContent = "—";
@@ -11498,11 +11960,90 @@ function renderToday() {
   document.getElementById("tasks-count").textContent = `${done}/${todays.length}`;
 }
 
+/* Pesos iguales por ahora. Más adelante se pueden ajustar sin tocar la lógica. */
+const GOAL_PROGRESS_WEIGHTS = { task: 1, habit: 1, session: 1 };
+function glL(es, en) {
+  try { return (state.profile.locale === "en") ? en : es; }
+  catch (_) { return es; }
+}
+function goalLinkedTasks(g) {
+  return state.tasks.filter(x => x.goalId === g.id);
+}
+function goalLinkedHabits(g) {
+  return state.habits.filter(h => h.goalId === g.id);
+}
+function goalLinkedSessions(g) {
+  return state.learnings.filter(l => l.goalId === g.id);
+}
+function habitAdherence(habit, days = 14) {
+  let due = 0, met = 0;
+  const base = new Date(todayStr() + "T00:00:00");
+  for (let i = 0; i < days; i++) {
+    const d = new Date(base);
+    d.setDate(base.getDate() - i);
+    const ds = d.toISOString().slice(0, 10);
+    if (!isHabitDueToday(habit, ds)) continue;
+    due++;
+    if (habitValue(habit, ds) >= (habit.min || 1)) met++;
+  }
+  if (!due) return habitValue(habit, todayStr()) >= (habit.min || 1) ? 1 : 0;
+  return met / due;
+}
+function goalProgressParts(g) {
+  const tasks = goalLinkedTasks(g);
+  const habits = goalLinkedHabits(g);
+  const sessions = goalLinkedSessions(g);
+  const taskScore = tasks.length
+    ? tasks.filter(x => x.status === "done").length / tasks.length
+    : null;
+  const habitScore = habits.length
+    ? habits.reduce((sum, h) => sum + habitAdherence(h), 0) / habits.length
+    : null;
+  let sessionScore = null;
+  if (sessions.length) {
+    const minutes = sessions.reduce((sum, l) => sum + (+l.minutes || 0), 0);
+    const target = Math.max(sessions.length * 30, 1);
+    sessionScore = Math.min(1, minutes / target);
+  }
+  return {
+    tasks: tasks.length, habits: habits.length, sessions: sessions.length,
+    taskScore, habitScore, sessionScore,
+    taskDone: tasks.filter(x => x.status === "done").length,
+    sessionMinutes: sessions.reduce((sum, l) => sum + (+l.minutes || 0), 0),
+  };
+}
 function goalProgress(g) {
-  const linked = state.tasks.filter(x => x.goalId === g.id);
-  if (linked.length === 0) return 0;
-  const done = linked.filter(x => x.status === "done").length;
-  return Math.round((done / linked.length) * 100);
+  const parts = goalProgressParts(g);
+  const scored = [];
+  if (parts.taskScore != null) scored.push({ w: GOAL_PROGRESS_WEIGHTS.task, v: parts.taskScore });
+  if (parts.habitScore != null) scored.push({ w: GOAL_PROGRESS_WEIGHTS.habit, v: parts.habitScore });
+  if (parts.sessionScore != null) scored.push({ w: GOAL_PROGRESS_WEIGHTS.session, v: parts.sessionScore });
+  if (!scored.length) return 0;
+  const wSum = scored.reduce((s, x) => s + x.w, 0);
+  const vSum = scored.reduce((s, x) => s + x.v * x.w, 0);
+  return Math.round(100 * vSum / wSum);
+}
+function goalHasRequiredLinks(g) {
+  return goalLinkedTasks(g).length > 0
+    && goalLinkedHabits(g).length > 0
+    && goalLinkedSessions(g).length > 0;
+}
+function refreshGoalSurfaces() {
+  const page = document.querySelector(".page:not(.hidden)")?.id;
+  if (page === "page-today") renderToday();
+  if (page === "page-goals") {
+    if (goalsActiveView === "goals") renderGoals();
+    else if (goalsActiveView === "tasks") renderTasks();
+  }
+  if (page === "page-habits") renderHabits();
+  if (page === "page-knowledge" && typeof knowledgeActiveView === "string" && knowledgeActiveView === "sessions") renderLearning();
+  if (page === "page-learning") renderLearning();
+}
+function fillGoalSelect(sel, currentId) {
+  if (!sel) return;
+  sel.innerHTML = `<option value="">${glL("Sin meta", "No goal")}</option>` +
+    state.goals.map(g => `<option value="${g.id}">${escapeHtml(g.title)}</option>`).join("");
+  if (currentId) sel.value = currentId;
 }
 
 function habitValue(habit, date) {
@@ -11559,6 +12100,7 @@ async function incrementHabit(habit, date, originEl) {
 
   renderToday();
   if (!document.getElementById("page-habits").classList.contains("hidden")) renderHabits();
+  refreshGoalSurfaces();
 }
 
 function taskCard(task) {
@@ -11571,7 +12113,7 @@ function taskCard(task) {
     </button>
     <div class="body">
       <div class="title">${escapeHtml(task.title)}</div>
-      <div class="meta">PRI ${task.prio || 3}${goal ? " · 🎯 " + escapeHtml(goal.title) : ""}${task.notes ? " · " + escapeHtml(task.notes) : ""}</div>
+      <div class="meta">PRI ${task.prio || 3}${goal ? " · 🎯 " + escapeHtml(goal.title) : ""}${task.projectId ? " · " + escapeHtml((state.projects.find(p => p.id === task.projectId) || {}).name || "") : ""}${task.notes ? " · " + escapeHtml(task.notes) : ""}</div>
     </div>
     <div class="row-actions">
       <button class="act-edit" title="${t("common.edit")}">✎</button>
@@ -11584,7 +12126,7 @@ function taskCard(task) {
   el.querySelector(".danger").onclick = (e) => {
     e.stopPropagation();
     confirmDelete(t("tasks.confirmDelete"), () => {
-      deleteById("tasks", task.id); saveState();
+      deleteById("tasks", task.id); saveState(); refreshOpenProject();
       const cur = document.querySelector(".page:not(.hidden)")?.id;
       if (cur === "page-today") renderToday();
       if (cur === "page-tasks") renderTasks();
@@ -11611,6 +12153,8 @@ async function toggleTask(id, originEl) {
   if (cur === "page-today") renderToday();
   if (cur === "page-tasks") renderTasks();
   if (cur === "page-goals" && goalsActiveView === "tasks") renderTasks(); // F2
+  refreshOpenProject();
+  refreshGoalSurfaces();
 }
 
 /* ============================================================
@@ -11661,6 +12205,8 @@ function renderGoals() {
   }
   state.goals.forEach(g => {
     const pct = goalProgress(g);
+    const parts = goalProgressParts(g);
+    const complete = goalHasRequiredLinks(g);
     const card = document.createElement("div");
     card.className = "list-card";
     const isDone = g.status === "completed";
@@ -11674,7 +12220,12 @@ function renderGoals() {
           <span class="tag">${g.type}</span>
           ${g.date ? `<span class="tag">📅 ${g.date}</span>` : ""}
           <span class="tag">${pct}%</span>
+          <span class="tag">✓ ${parts.taskDone}/${parts.tasks}</span>
+          <span class="tag">🌱 ${parts.habits}</span>
+          <span class="tag">📚 ${parts.sessions}</span>
+          ${complete ? "" : `<span class="tag">${glL("Faltan vínculos", "Links missing")}</span>`}
         </div>
+        <div class="gl-meta">${glL("Tareas", "Tasks")} ${parts.taskScore == null ? "—" : Math.round(parts.taskScore * 100) + "%"} · ${glL("Hábitos", "Habits")} ${parts.habitScore == null ? "—" : Math.round(parts.habitScore * 100) + "%"} · ${glL("Sesiones", "Sessions")} ${parts.sessionScore == null ? "—" : Math.round(parts.sessionScore * 100) + "%"}</div>
       </div>
       <div class="row-actions">
         <button class="act-toggle" title="${t("common.toggle")}">${isDone ? "↺" : "✓"}</button>
@@ -11686,9 +12237,10 @@ function renderGoals() {
     card.querySelector(".act-edit").onclick = (e) => { e.stopPropagation(); openGoalForm(g.id); };
     card.querySelector(".danger").onclick = (e) => {
       e.stopPropagation();
-      confirmDelete(t("goals.confirmDelete"), () => {
-        // desvincular tareas de este objetivo
+      confirmDelete(glL("¿Eliminar esta meta? Tareas, hábitos y sesiones se quedan, sin meta.", "Delete this goal? Tasks, habits and sessions stay, unlinked."), () => {
         state.tasks.forEach(xk => { if (xk.goalId === g.id) xk.goalId = null; });
+        state.habits.forEach(h => { if (h.goalId === g.id) h.goalId = null; });
+        state.learnings.forEach(l => { if (l.goalId === g.id) l.goalId = null; });
         deleteById("goals", g.id); saveState(); renderGoals(); toast(t("toast.deleted"));
       });
     };
@@ -11746,7 +12298,7 @@ function renderHabits() {
       <div style="font-size:1.8rem">${h.emoji || "✅"}</div>
       <div class="info">
         <div class="t">${escapeHtml(h.name)}</div>
-        <div class="s">${daysLabel} · ${t("habitform.target")}: ${h.target} ${escapeHtml(h.unit||"")}${h.reminder ? ` · ⏰ ${escapeHtml(h.reminder)}` : ""}</div>
+        <div class="s">${daysLabel} · ${t("habitform.target")}: ${h.target} ${escapeHtml(h.unit||"")}${h.reminder ? ` · ⏰ ${escapeHtml(h.reminder)}` : ""}${h.goalId ? ` · 🎯 ${escapeHtml((state.goals.find(g => g.id === h.goalId) || {}).title || "")}` : ""}</div>
         <div class="tags">
           ${st.current > 0 ? `<span class="tag" style="color:#f97316">🔥 ${st.current} ${t("habits.streak")}</span>` : ""}
           <span class="tag">${t("habits.today")}: ${val}/${h.target}</span>
@@ -11853,7 +12405,7 @@ function renderLearning() {
       <div class="accent-bar" style="background:var(--accent)"></div>
       <div class="info">
         <div class="t">${escapeHtml(l.subject)}</div>
-        <div class="s">${l.date} · ${l.minutes} ${t("learning.min")}</div>
+        <div class="s">${l.date} · ${l.minutes} ${t("learning.min")}${l.goalId ? ` · 🎯 ${escapeHtml((state.goals.find(g => g.id === l.goalId) || {}).title || "")}` : ""}</div>
         ${l.notes ? `<div class="tags"><span class="tag">${escapeHtml(l.notes)}</span></div>` : ""}
       </div>
       <div class="row-actions">
@@ -11864,7 +12416,7 @@ function renderLearning() {
     card.querySelector(".danger").onclick = (e) => {
       e.stopPropagation();
       confirmDelete(t("learning.confirmDelete"), () => {
-        deleteById("learnings", l.id); saveState(); renderLearning(); toast(t("toast.deleted"));
+        deleteById("learnings", l.id); saveState(); renderLearning(); refreshGoalSurfaces(); toast(t("toast.deleted"));
       });
     };
     list.appendChild(card);
@@ -11959,46 +12511,974 @@ function closeJournalReader() {
   readerCurrentId = null;
 }
 
-/* ---------- PROJECTS ---------- */
+/* ---------- PROJECTS: contenedor, formulario y vista ---------- */
+let openProjectId = null;
+let pwShowArchived = false;
+let pwShowAllTasks = false;
+let pwDraft = null;
+let pwStep = 0;
+let pwOpen = new Set();
+let pwEditingGoal = null;
+let pwEditingTask = null;
+let pwFocus = null;
+
+function pwL(es, en) { return state.profile && state.profile.locale === "en" ? en : es; }
+function pwStatusLabel(s) {
+  const map = { active: ["Activo", "Active"], paused: ["En pausa", "Paused"], done: ["Hecho", "Done"], archived: ["Archivado", "Archived"] };
+  const pair = map[s] || map.active;
+  return pwL(pair[0], pair[1]);
+}
+function pwCatLabel(id) {
+  const row = PW_CATS.find(c => c[0] === id);
+  return row ? pwL(row[1], row[2]) : pwL("Otro", "Other");
+}
+function pwDateLabel(v) { return v ? v : ""; }
+function pwStamp(ts) {
+  if (!ts) return "";
+  try { return new Date(ts).toLocaleDateString(state.profile.locale === "en" ? "en" : "es"); }
+  catch (_) { return ""; }
+}
+
+function pwRatio(tasks) {
+  if (!tasks || !tasks.length) return null;
+  const done = tasks.filter(t => t.status === "done").length;
+  return { done, total: tasks.length, pending: tasks.length - done, pct: Math.round(100 * done / tasks.length) };
+}
+function pwBar(ratio) {
+  if (!ratio) return `<div class="pw-empty-progress">${pwL("Sin tareas", "No tasks")}</div>`;
+  return `<div class="pw-bar" role="progressbar" aria-valuenow="${ratio.pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${ratio.pct}%"></span></div><div class="pw-bar-meta">${ratio.done}/${ratio.total} · ${ratio.pct}%</div>`;
+}
+function pwGoalTasks(goalId) {
+  return state.tasks.filter(t => t.projectGoalId === goalId)
+    .sort((a, b) => (a.projectOrder || 0) - (b.projectOrder || 0) || (a.createdAt || 0) - (b.createdAt || 0));
+}
+function pwStandaloneTasks(projectId) {
+  return state.tasks.filter(t => t.projectId === projectId && !t.projectGoalId)
+    .sort((a, b) => (a.projectOrder || 0) - (b.projectOrder || 0) || (a.createdAt || 0) - (b.createdAt || 0));
+}
+function pwProjectTasks(p) {
+  const active = new Set((p.goals || []).filter(g => g.status !== "archived").map(g => g.id));
+  const seen = new Set();
+  const out = [];
+  state.tasks.forEach(t => {
+    if (!t || seen.has(t.id)) return;
+    const inGoal = t.projectGoalId && active.has(t.projectGoalId);
+    const alone = t.projectId === p.id && !t.projectGoalId;
+    if (inGoal || alone) { seen.add(t.id); out.push(t); }
+  });
+  return out;
+}
+function pwRepair(p) {
+  ensureProject(p);
+  const ids = new Set(p.goals.map(g => g.id));
+  state.tasks.forEach(t => {
+    if (t.projectGoalId && ids.has(t.projectGoalId)) t.projectId = p.id;
+    else if (t.projectId === p.id && t.projectGoalId && !ids.has(t.projectGoalId)) t.projectGoalId = null;
+  });
+}
+function pwSurfaces() {
+  return [
+    { browser: document.getElementById("project-browser"), list: document.getElementById("project-list"), detail: document.getElementById("project-detail") },
+    { browser: document.getElementById("project-browser-legacy"), list: document.getElementById("project-list-legacy"), detail: document.getElementById("project-detail-legacy") },
+  ].filter(s => s.list && s.detail && s.browser);
+}
+function pwVisibleRoot() {
+  const page = document.querySelector(".page:not(.hidden)");
+  if (page && page.id === "page-projects") return document.getElementById("project-detail-legacy");
+  return document.getElementById("project-detail");
+}
+function refreshOpenProject() {
+  const page = document.querySelector(".page:not(.hidden)");
+  const onProjects = page && (page.id === "page-projects" || (page.id === "page-goals" && goalsActiveView === "projects"));
+  if (onProjects || openProjectId) renderProjects();
+}
+
 function renderProjects() {
-  // F2: dentro de GOALS la lista vive en #project-list; la página legacy usa #project-list-legacy
-  const list = document.getElementById("project-list") || document.getElementById("project-list-legacy");
-  if (!list) return;
-  list.innerHTML = "";
-  if (state.projects.length === 0) {
-    list.innerHTML = `<div class="empty"><div class="emoji">🚀</div><p>${t("projects.empty")}</p></div>`;
-    return;
+  const surfaces = pwSurfaces();
+  if (!surfaces.length) return;
+  state.projects = (state.projects || []).filter(p => p && typeof p === "object");
+  state.projects.forEach(ensureProject);
+  const open = openProjectId && state.projects.find(p => p.id === openProjectId);
+  if (openProjectId && !open) openProjectId = null;
+  surfaces.forEach(s => {
+    const showDetail = !!open;
+    s.browser.classList.toggle("hidden", showDetail);
+    s.detail.classList.toggle("hidden", !showDetail);
+    if (showDetail) {
+      pwRepair(open);
+      s.detail.innerHTML = pwDetailHtml(open);
+      pwBindDrag(s.detail);
+    } else {
+      s.list.innerHTML = pwListHtml();
+    }
+  });
+  document.querySelectorAll("[data-pw='toggle-archived']").forEach(b => {
+    b.textContent = pwShowArchived ? pwL("Ver activos", "Show active") : pwL("Archivados", "Archived");
+  });
+  if (pwFocus) {
+    const root = pwVisibleRoot();
+    const el = root && root.querySelector(pwFocus);
+    pwFocus = null;
+    if (el) el.focus();
   }
-  state.projects.forEach(p => {
-    const card = document.createElement("div");
-    card.className = "list-card";
-    const isDone = p.status === "done";
-    card.innerHTML = `
-      <div class="accent-bar" style="background:${isDone ? 'var(--success)' : 'var(--accent)'}"></div>
-      <div class="info">
+}
+
+function pwListHtml() {
+  const rows = state.projects.filter(p => pwShowArchived ? p.status === "archived" : p.status !== "archived");
+  if (!rows.length) {
+    return `<div class="empty"><div class="emoji">🚀</div><p>${pwShowArchived ? pwL("No hay proyectos archivados.", "No archived projects.") : t("projects.empty")}</p>
+      ${pwShowArchived ? "" : `<button class="btn" type="button" data-pw="add">${t("projects.add")}</button>`}</div>`;
+  }
+  return rows.map(p => {
+    const ratio = pwRatio(pwProjectTasks(p));
+    const sub = p.purpose || p.desc || "";
+    return `<div class="list-card">
+      <div class="pw-list-icon" aria-hidden="true">${escapeHtml(p.icon || "📁")}</div>
+      <div class="info" data-pw="open" data-id="${p.id}" style="cursor:pointer">
         <div class="t">${escapeHtml(p.name)}</div>
-        <div class="s">${escapeHtml(p.desc || "")}</div>
+        ${sub ? `<div class="s">${escapeHtml(sub)}</div>` : ""}
         <div class="tags">
-          ${p.date ? `<span class="tag">📅 ${p.date}</span>` : ""}
-          <span class="tag">${isDone ? t("projects.done") : t("projects.active")}</span>
+          <span class="tag">${escapeHtml(pwCatLabel(p.category))}</span>
+          <span class="tag">P${p.priority}</span>
+          ${p.date ? `<span class="tag">${escapeHtml(p.date)}</span>` : ""}
+          <span class="tag">${escapeHtml(pwStatusLabel(p.status))}</span>
+          <span class="tag">${ratio ? ratio.pct + "%" : pwL("Sin tareas", "No tasks")}</span>
         </div>
       </div>
       <div class="row-actions">
-        <button class="act-toggle" title="${t("common.toggle")}">${isDone ? "↺" : "✓"}</button>
-        <button class="act-edit" title="${t("common.edit")}">✎</button>
-        <button class="danger" title="${t("common.delete")}">🗑️</button>
-      </div>`;
-    card.querySelector(".act-toggle").onclick = (e) => { e.stopPropagation(); toggleProjectStatus(p.id, card.querySelector(".act-toggle")); };
-    card.querySelector(".act-edit").onclick = (e) => { e.stopPropagation(); openProjectForm(p.id); };
-    card.querySelector(".danger").onclick = (e) => {
-      e.stopPropagation();
-      confirmDelete(t("projects.confirmDelete"), () => {
-        deleteById("projects", p.id); saveState(); renderProjects(); toast(t("toast.deleted"));
+        ${p.status === "archived" ? "" : `<button class="act-toggle" type="button" data-pw="status-toggle" data-id="${p.id}" title="${t("common.toggle")}">${p.status === "done" ? "↺" : "✓"}</button>`}
+        <button class="act-edit" type="button" data-pw="edit" data-id="${p.id}" title="${t("common.edit")}">✎</button>
+        <button class="danger" type="button" data-pw="delete" data-id="${p.id}" title="${t("common.delete")}">🗑️</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function pwDetailHtml(p) {
+  const tasks = pwProjectTasks(p);
+  const ratio = pwRatio(tasks);
+  const goals = p.goals.filter(g => g.status !== "archived");
+  const archived = p.goals.filter(g => g.status === "archived");
+  const done = ratio ? ratio.done : 0;
+  const pending = ratio ? ratio.pending : 0;
+  return `<div class="pw-detail">
+    <div class="pw-toolbar">
+      <button class="btn ghost" type="button" data-pw="back">${pwL("←", "←")}</button>
+      <div class="pw-icon" aria-hidden="true">${escapeHtml(p.icon || "📁")}</div>
+      <div style="flex:1;min-width:0">
+        <div class="t" style="font-size:1.05rem;font-weight:700;line-height:1.2">${escapeHtml(p.name)}</div>
+      </div>
+      <select data-pw="project-status" aria-label="${pwL("Estado", "Status")}" style="max-width:9.5rem;padding:6px 8px;font-size:.75rem">${PW_STATUSES.map(s => `<option value="${s}"${s === p.status ? " selected" : ""}>${escapeHtml(pwStatusLabel(s))}</option>`).join("")}</select>
+      <button class="btn ghost" type="button" data-pw="edit" data-id="${p.id}">${pwL("Editar", "Edit")}</button>
+    </div>
+    ${p.desc ? `<div class="pw-desc" style="margin:-2px 0 6px">${escapeHtml(p.desc)}</div>` : ""}
+    <div class="tags">
+      <span class="tag">P${p.priority}</span>
+      <span class="tag">${escapeHtml(pwCatLabel(p.category))}</span>
+      ${p.startDate ? `<span class="tag">${escapeHtml(p.startDate)}</span>` : ""}
+      ${p.date ? `<span class="tag">${escapeHtml(p.date)}</span>` : ""}
+    </div>
+    <div class="pw-purpose">
+      <div class="pw-k">${pwL("Propósito", "Purpose")}</div>
+      <div class="v">${p.purpose ? escapeHtml(p.purpose) : `<span style="color:var(--text-mute)">${pwL("Sin propósito todavía.", "No purpose yet.")}</span>`}</div>
+    </div>
+    <div class="pw-stats" aria-label="${pwL("Resumen", "Summary")}">
+      <div class="pw-stat"><span class="n">${goals.length}</span><span class="l">${pwL("obj.", "goals")}</span></div>
+      <span class="pw-stat-sep">·</span>
+      <div class="pw-stat"><span class="n">${tasks.length}</span><span class="l">${pwL("tareas", "tasks")}</span></div>
+      <span class="pw-stat-sep">·</span>
+      <div class="pw-stat"><span class="n">${done}/${tasks.length || 0}</span><span class="l">${pwL("hechas", "done")}</span></div>
+      <span class="pw-stat-sep">·</span>
+      <div class="pw-stat"><span class="n">${ratio ? ratio.pct + "%" : "—"}</span><span class="l">${pwL("avance", "progress")}</span></div>
+      ${ratio ? `<div style="flex:1;min-width:72px;align-self:center"><div class="pw-bar" role="progressbar" aria-valuenow="${ratio.pct}" aria-valuemin="0" aria-valuemax="100" style="margin:0"><span style="width:${ratio.pct}%"></span></div></div>` : ""}
+    </div>
+    ${ratio ? "" : `<div class="pw-empty-progress">${pwL("Sin tareas todavía.", "No tasks yet.")}</div>`}
+    <div class="pw-actions">
+      <button class="btn" type="button" data-pw="focus-goal">${pwL("+ Objetivo", "+ Goal")}</button>
+      <button class="btn ghost" type="button" data-pw="focus-task">${pwL("+ Tarea", "+ Task")}</button>
+      <button class="btn ghost" type="button" data-pw="all-tasks">${pwShowAllTasks ? pwL("Ocultar", "Hide") : pwL("Todas", "All")}</button>
+    </div>
+    <div class="pw-section-k pw-goals">${pwL("Objetivos", "Goals")}</div>
+    ${goals.length ? "" : `<div class="pw-empty-progress">${pwL("Sin objetivos. Puedes usar solo tareas sueltas.", "No goals. Standalone tasks are enough.")}</div>`}
+    <div class="pw-goal-list" data-drag-list="goals">${goals.map(g => pwGoalCard(p, g)).join("")}</div>
+    <div class="pw-inline">
+      <input class="pw-new-goal" type="text" placeholder="${pwL("Nuevo objetivo", "New goal")}" aria-label="${pwL("Nuevo objetivo", "New goal")}">
+      <button class="btn" type="button" data-pw="goal-add">${pwL("Añadir", "Add")}</button>
+    </div>
+    ${archived.length ? `<div class="pw-section-k">${pwL("Archivados", "Archived")}</div>${archived.map(g => pwGoalCard(p, g)).join("")}` : ""}
+    <div class="pw-section-k">${pwL("Tareas sueltas", "Standalone")}</div>
+    <div class="pw-standalone">
+      <div class="pw-task-list" data-drag-list="tasks" data-goal="">${pwStandaloneTasks(p.id).map(t => pwTaskRow(p, t)).join("") || `<div class="pw-empty-progress">${pwL("Ninguna.", "None.")}</div>`}</div>
+      <div class="pw-inline">
+        <input class="pw-new-task" data-goal="" type="text" placeholder="${pwL("Nueva tarea suelta", "New standalone task")}" aria-label="${pwL("Nueva tarea suelta", "New standalone task")}">
+        <button class="btn" type="button" data-pw="task-add" data-goal="">${pwL("Añadir", "Add")}</button>
+      </div>
+    </div>
+    ${pwShowAllTasks ? pwAllTasksHtml(p) : ""}
+  </div>`;
+}
+
+function pwAllTasksHtml(p) {
+  const items = state.tasks.filter(t => t.projectId === p.id);
+  if (!items.length) return "";
+  const rows = items.map(t => {
+    const g = p.goals.find(x => x.id === t.projectGoalId);
+    const where = g ? g.title : pwL("Suelta", "Standalone");
+    return `<div class="pw-task"><div class="body"><div class="pw-title">${escapeHtml(t.title)}</div><div class="pw-desc">${escapeHtml(where)}${t.status === "done" ? " · " + pwL("hecha", "done") : ""}</div></div></div>`;
+  }).join("");
+  return `<div class="pw-section-k">${pwL("Todas las tareas", "All tasks")}</div>${rows}`;
+}
+
+function pwGoalCard(p, g) {
+  const tasks = pwGoalTasks(g.id);
+  const ratio = pwRatio(tasks);
+  const open = pwOpen.has(g.id);
+  const editing = pwEditingGoal === g.id;
+  return `<div class="pw-card" data-drag="${g.id}">
+    <div class="pw-card-h">
+      <span class="pw-handle" title="${pwL("Arrastrar", "Drag")}">⋮⋮</span>
+      <span class="pw-nudge">
+        <button type="button" data-pw="goal-up" data-id="${g.id}" aria-label="${pwL("Subir", "Move up")}">↑</button>
+        <button type="button" data-pw="goal-down" data-id="${g.id}" aria-label="${pwL("Bajar", "Move down")}">↓</button>
+      </span>
+      <button class="pw-grow" type="button" data-pw="goal-toggle" data-id="${g.id}">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <div class="pw-title">${escapeHtml(g.title || pwL("Sin título", "Untitled"))}</div>
+          <span class="tag">${escapeHtml(pwStatusLabel(g.status))}</span>
+          <span class="tag">P${g.priority}</span>
+          ${g.date ? `<span class="tag">${escapeHtml(g.date)}</span>` : ""}
+          <span class="tag">${ratio ? ratio.done + "/" + ratio.total : pwL("Sin tareas", "No tasks")}</span>
+        </div>
+        ${open && g.desc ? `<div class="pw-desc">${escapeHtml(g.desc)}</div>` : ""}
+        ${ratio ? `<div class="pw-bar" role="progressbar" aria-valuenow="${ratio.pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${ratio.pct}%"></span></div>` : ""}
+      </button>
+      <button class="pw-mini" type="button" data-pw="goal-edit" data-id="${g.id}">✎</button>
+    </div>
+    ${open ? `<div class="pw-card-b">
+      ${editing ? pwGoalEditor(g) : ""}
+      ${g.outcome && !editing ? `<div class="pw-desc" style="margin-bottom:8px">${pwL("Resultado", "Outcome")}: ${escapeHtml(g.outcome)}</div>` : ""}
+      <div class="pw-task-list" data-drag-list="tasks" data-goal="${g.id}">${tasks.map(t => pwTaskRow(p, t)).join("") || `<div class="pw-empty-progress">${pwL("Este objetivo no tiene tareas.", "This goal has no tasks.")}</div>`}</div>
+      <div class="pw-inline">
+        <input class="pw-new-task" data-goal="${g.id}" type="text" placeholder="${pwL("Nueva tarea", "New task")}" aria-label="${pwL("Nueva tarea", "New task")}">
+        <button class="btn" type="button" data-pw="task-add" data-goal="${g.id}">${pwL("Añadir", "Add")}</button>
+      </div>
+      <div class="pw-actions">
+        <button class="pw-mini" type="button" data-pw="goal-dup" data-id="${g.id}">${pwL("Duplicar", "Duplicate")}</button>
+        ${g.status === "archived"
+          ? `<button class="pw-mini" type="button" data-pw="goal-status" data-id="${g.id}" data-status="active">${pwL("Restaurar", "Restore")}</button>`
+          : `<button class="pw-mini" type="button" data-pw="goal-status" data-id="${g.id}" data-status="archived">${pwL("Archivar", "Archive")}</button>`}
+        <button class="pw-mini" type="button" data-pw="goal-status" data-id="${g.id}" data-status="${g.status === "done" ? "active" : "done"}">${g.status === "done" ? pwL("Reabrir", "Reopen") : pwL("Marcar hecho", "Mark done")}</button>
+        <button class="pw-mini" type="button" data-pw="goal-delete" data-id="${g.id}">${pwL("Eliminar", "Delete")}</button>
+      </div>
+    </div>` : ""}
+  </div>`;
+}
+
+function pwGoalEditor(g) {
+  return `<div class="field"><input data-pw="goal-field" data-id="${g.id}" data-field="title" value="${escapeHtml(g.title)}" aria-label="${pwL("Título", "Title")}"></div>
+    <div class="field"><textarea data-pw="goal-field" data-id="${g.id}" data-field="desc" aria-label="${pwL("Descripción", "Description")}">${escapeHtml(g.desc || "")}</textarea></div>
+    <div class="field"><textarea data-pw="goal-field" data-id="${g.id}" data-field="outcome" aria-label="${pwL("Resultado esperado", "Expected outcome")}">${escapeHtml(g.outcome || "")}</textarea></div>
+    <div class="pw-dates">
+      <label>${pwL("Prioridad", "Priority")}
+        <select data-pw="goal-field" data-id="${g.id}" data-field="priority">${[1,2,3,4,5].map(n => `<option value="${n}"${g.priority === n ? " selected" : ""}>${n}</option>`).join("")}</select>
+      </label>
+      <label>${pwL("Estado", "Status")}
+        <select data-pw="goal-field" data-id="${g.id}" data-field="status">${PW_STATUSES.map(s => `<option value="${s}"${g.status === s ? " selected" : ""}>${escapeHtml(pwStatusLabel(s))}</option>`).join("")}</select>
+      </label>
+      <label>${pwL("Inicio", "Start")}<input data-pw="goal-field" data-id="${g.id}" data-field="startDate" type="date" value="${g.startDate || ""}"></label>
+      <label>${pwL("Límite", "Deadline")}<input data-pw="goal-field" data-id="${g.id}" data-field="date" type="date" value="${g.date || ""}"></label>
+    </div>
+    <div class="pw-meta">${pwL("Creado", "Created")} ${pwStamp(g.createdAt)} · ${pwL("Modificado", "Updated")} ${pwStamp(g.updatedAt)}</div>`;
+}
+
+function pwTaskRow(p, t) {
+  const editing = pwEditingTask === t.id;
+  const move = `<select data-pw="task-move" data-id="${t.id}" aria-label="${pwL("Mover tarea", "Move task")}">
+      <option value=""${!t.projectGoalId ? " selected" : ""}>${pwL("Suelta", "Standalone")}</option>
+      ${p.goals.filter(g => g.status !== "archived").map(g => `<option value="${g.id}"${t.projectGoalId === g.id ? " selected" : ""}>${escapeHtml(g.title || pwL("Objetivo", "Goal"))}</option>`).join("")}
+    </select>`;
+  return `<div class="pw-task" data-drag="${t.id}">
+    <button class="pw-check${t.status === "done" ? " on" : ""}" type="button" data-pw="task-toggle" data-id="${t.id}" aria-label="${pwL("Completar", "Complete")}">${t.status === "done" ? "✓" : ""}</button>
+    <span class="pw-handle" title="${pwL("Arrastrar", "Drag")}">⋮⋮</span>
+    <span class="pw-nudge">
+      <button type="button" data-pw="task-up" data-id="${t.id}" aria-label="${pwL("Subir", "Move up")}">↑</button>
+      <button type="button" data-pw="task-down" data-id="${t.id}" aria-label="${pwL("Bajar", "Move down")}">↓</button>
+    </span>
+    <div class="body">
+      ${editing ? `<input data-pw="task-field" data-id="${t.id}" data-field="title" value="${escapeHtml(t.title)}" aria-label="${pwL("Título", "Title")}">
+        <textarea data-pw="task-field" data-id="${t.id}" data-field="notes" aria-label="${pwL("Descripción", "Description")}">${escapeHtml(t.notes || "")}</textarea>
+        <div class="pw-dates">
+          <label>P<select data-pw="task-field" data-id="${t.id}" data-field="prio">${[1,2,3,4,5].map(n => `<option value="${n}"${(+t.prio || 3) === n ? " selected" : ""}>${n}</option>`).join("")}</select></label>
+          <label>${pwL("Fecha", "Date")}<input data-pw="task-field" data-id="${t.id}" data-field="date" type="date" value="${t.date || ""}"></label>
+        </div>` : `<div class="pw-title${t.status === "done" ? "" : ""}" style="${t.status === "done" ? "opacity:.6;text-decoration:line-through" : ""}">${escapeHtml(t.title)}</div>
+        <div class="pw-desc">P${t.prio || 3}${t.date ? " · " + escapeHtml(t.date) : ""}${t.notes ? " · " + escapeHtml(t.notes) : ""}</div>`}
+      <div style="margin-top:6px">${move}</div>
+    </div>
+    <button class="pw-mini" type="button" data-pw="task-edit" data-id="${t.id}">✎</button>
+    <button class="pw-mini" type="button" data-pw="task-delete" data-id="${t.id}">${pwL("Borrar", "Delete")}</button>
+  </div>`;
+}
+
+function pwBindDrag(root) {
+  root.querySelectorAll("[data-drag-list]").forEach(list => {
+    let src = null;
+    list.querySelectorAll("[data-drag]").forEach(card => {
+      const handle = card.querySelector(".pw-handle");
+      if (!handle) return;
+      handle.draggable = true;
+      handle.addEventListener("dragstart", (e) => {
+        src = card;
+        card.classList.add("pw-dragging");
+        e.dataTransfer.effectAllowed = "move";
+        e.dataTransfer.setData("text/plain", card.dataset.drag || "");
       });
-    };
-    list.appendChild(card);
+      handle.addEventListener("dragend", () => { card.classList.remove("pw-dragging"); src = null; });
+      card.addEventListener("dragover", (e) => {
+        if (!src || src === card || src.parentElement !== list) return;
+        e.preventDefault();
+        const rect = card.getBoundingClientRect();
+        const after = e.clientY > rect.top + rect.height / 2;
+        list.insertBefore(src, after ? card.nextSibling : card);
+      });
+    });
+    list.addEventListener("drop", (e) => {
+      if (!src || src.parentElement !== list) return;
+      e.preventDefault();
+      const ids = [...list.querySelectorAll(":scope > [data-drag]")].map(n => n.dataset.drag);
+      const inForm = !!(root.closest && root.closest("#overlay-project"));
+      if (inForm) pwDraftReorder(list.dataset.dragList, list.dataset.goal || null, ids);
+      else if (list.dataset.dragList === "goals") pwReorderGoals(ids);
+      else pwReorderTasks(list.dataset.goal || null, ids);
+    });
   });
 }
+
+function pwCurrent() { return state.projects.find(p => p.id === openProjectId) || null; }
+
+function pwDraftReorder(kind, goalId, ids) {
+  if (!pwDraft) return;
+  readFormDom();
+  if (kind === "goals") {
+    const map = new Map(pwDraft.goals.map(g => [g.id, g]));
+    const next = ids.map(id => map.get(id)).filter(Boolean);
+    pwDraft.goals.forEach(g => { if (!next.includes(g)) next.push(g); });
+    pwDraft.goals = next;
+  } else {
+    const key = goalId || null;
+    const map = new Map(pwDraft.tasks.map(t => [t.id, t]));
+    const group = ids.map(id => map.get(id)).filter(Boolean);
+    let gi = 0;
+    const rest = [];
+    pwDraft.tasks.forEach(t => {
+      if ((t.projectGoalId || null) === key && ids.includes(t.id)) {
+        if (gi < group.length) rest.push(group[gi++]);
+      } else rest.push(t);
+    });
+    pwDraft.tasks = rest;
+  }
+  renderPwForm();
+}
+function pwReorderGoals(ids) {
+  const p = pwCurrent();
+  if (!p) return;
+  const map = new Map(p.goals.map(g => [g.id, g]));
+  const next = ids.map(id => map.get(id)).filter(Boolean);
+  p.goals.forEach(g => { if (!next.includes(g)) next.push(g); });
+  p.goals = next;
+  p.updatedAt = Date.now();
+  saveState();
+  renderProjects();
+}
+function pwReorderTasks(goalId, ids) {
+  ids.forEach((id, i) => {
+    const t = state.tasks.find(x => x.id === id);
+    if (t) t.projectOrder = i;
+  });
+  saveState();
+  renderProjects();
+}
+function pwNudgeGoal(id, dir) {
+  const p = pwCurrent();
+  if (!p) return;
+  const i = p.goals.findIndex(g => g.id === id);
+  const j = i + dir;
+  if (i < 0 || j < 0 || j >= p.goals.length) return;
+  const [g] = p.goals.splice(i, 1);
+  p.goals.splice(j, 0, g);
+  p.updatedAt = Date.now();
+  saveState();
+  renderProjects();
+}
+function pwNudgeTask(id, dir) {
+  const t = state.tasks.find(x => x.id === id);
+  if (!t) return;
+  const key = t.projectGoalId || null;
+  const siblings = state.tasks.filter(x => x.projectId === t.projectId && (x.projectGoalId || null) === key)
+    .sort((a, b) => (a.projectOrder || 0) - (b.projectOrder || 0) || (a.createdAt || 0) - (b.createdAt || 0));
+  const i = siblings.findIndex(x => x.id === id);
+  const j = i + dir;
+  if (i < 0 || j < 0 || j >= siblings.length) return;
+  const swap = siblings[j];
+  const order = t.projectOrder || 0;
+  t.projectOrder = swap.projectOrder || 0;
+  swap.projectOrder = order;
+  if (t.projectOrder === swap.projectOrder) { t.projectOrder = j; swap.projectOrder = i; }
+  saveState();
+  renderProjects();
+}
+
+function pwAddGoal(title) {
+  const p = pwCurrent();
+  if (!p) return;
+  const now = Date.now();
+  const g = { id: uid(), title: (title || "").trim() || pwL("Nuevo objetivo", "New goal"), desc: "", outcome: "", priority: 3, status: "active", startDate: null, date: null, createdAt: now, updatedAt: now };
+  p.goals.push(g);
+  p.updatedAt = now;
+  pwOpen.add(g.id);
+  pwEditingGoal = g.id;
+  pwFocus = "[data-field='title']";
+  saveState();
+  renderProjects();
+}
+function pwAddTask(goalId, title) {
+  const text = (title || "").trim();
+  if (!text) { toast(t("toast.fillTitle")); return; }
+  const p = pwCurrent();
+  if (!p) return;
+  const siblings = goalId ? pwGoalTasks(goalId) : pwStandaloneTasks(p.id);
+  state.tasks.push({
+    id: uid(), title: text, notes: "", prio: 3, date: null, goalId: null, status: "todo", createdAt: Date.now(),
+    projectId: p.id, projectGoalId: goalId || null, projectOrder: siblings.length,
+  });
+  saveState();
+  renderProjects();
+}
+function pwDuplicateGoal(id) {
+  const p = pwCurrent();
+  if (!p) return;
+  const g = p.goals.find(x => x.id === id);
+  if (!g) return;
+  const now = Date.now();
+  const copy = Object.assign({}, g, { id: uid(), title: g.title + pwL(" (copia)", " (copy)"), status: "active", createdAt: now, updatedAt: now });
+  const i = p.goals.findIndex(x => x.id === id);
+  p.goals.splice(i + 1, 0, copy);
+  pwOpen.add(copy.id);
+  saveState();
+  renderProjects();
+}
+function pwDeleteGoal(id) {
+  const p = pwCurrent();
+  if (!p) return;
+  confirmDelete(pwL("¿Eliminar este objetivo? Sus tareas pasan a ser tareas sueltas del proyecto.", "Delete this goal? Its tasks become standalone project tasks."), () => {
+    p.goals = p.goals.filter(g => g.id !== id);
+    state.tasks.forEach(t => { if (t.projectGoalId === id) t.projectGoalId = null; });
+    pwOpen.delete(id);
+    if (pwEditingGoal === id) pwEditingGoal = null;
+    p.updatedAt = Date.now();
+    saveState();
+    renderProjects();
+  });
+}
+function pwSetGoalStatus(id, status) {
+  const p = pwCurrent();
+  if (!p) return;
+  const g = p.goals.find(x => x.id === id);
+  if (!g) return;
+  const apply = () => {
+    g.status = status;
+    g.updatedAt = Date.now();
+    saveState();
+    renderProjects();
+  };
+  if (status === "archived") {
+    confirmDelete(pwL("¿Archivar este objetivo? Deja de contar en el progreso. Sus tareas siguen unidas a él.", "Archive this goal? It leaves the progress count. Its tasks stay attached."), apply, { icon: "📦", okLabel: pwL("Archivar", "Archive") });
+  } else apply();
+}
+function pwDeleteProject(id) {
+  confirmDelete(pwL("¿Eliminar este proyecto? Sus objetivos se borran. Las tareas se quedan en Tareas, sin proyecto.", "Delete this project? Its goals are removed. Tasks stay in Tasks, unlinked from the project."), () => {
+    state.tasks.forEach(t => {
+      if (t.projectId === id) { t.projectId = null; t.projectGoalId = null; }
+    });
+    deleteById("projects", id);
+    if (openProjectId === id) openProjectId = null;
+    saveState();
+    renderProjects();
+    toast(t("toast.deleted"));
+  });
+}
+async function pwSetProjectStatus(id, status, origin) {
+  const p = state.projects.find(x => x.id === id);
+  if (!p || p.status === status) return;
+  const wasDone = p.status === "done";
+  p.status = status;
+  p.updatedAt = Date.now();
+  saveState();
+  if (!wasDone && status === "done" && state.gameSettings.gameEnabled) {
+    const r = emitGameEvent("PROJECT_COMPLETED", { entityId: p.id });
+    await presentRewards(r, origin);
+  }
+  renderProjects();
+}
+
+function openProject(id) {
+  openProjectId = id;
+  pwEditingGoal = null;
+  pwEditingTask = null;
+  const p = state.projects.find(x => x.id === id);
+  if (p) pwRepair(p);
+  renderProjects();
+  const root = pwVisibleRoot();
+  if (root) root.scrollIntoView({ block: "start" });
+}
+
+/* ----- Formulario en 3 pasos ----- */
+function blankDraft() {
+  return {
+    id: uid(), isNew: true, name: "", desc: "", purpose: "", icon: "📁", category: "other",
+    priority: 3, status: "active", startDate: "", date: "", goals: [], tasks: [],
+  };
+}
+function draftFromProject(p) {
+  ensureProject(p);
+  pwRepair(p);
+  return {
+    id: p.id, isNew: false, name: p.name || "", desc: p.desc || "", purpose: p.purpose || "",
+    icon: p.icon || "📁", category: p.category || "other", priority: p.priority || 3,
+    status: p.status || "active", startDate: p.startDate || "", date: p.date || "",
+    goals: p.goals.map(g => Object.assign({}, g)),
+    tasks: state.tasks.filter(t => t.projectId === p.id).map(t => ({
+      id: t.id, title: t.title, notes: t.notes || "", prio: t.prio || 3, date: t.date || "",
+      status: t.status || "todo", projectGoalId: t.projectGoalId || null, projectOrder: t.projectOrder || 0, createdAt: t.createdAt,
+    })),
+  };
+}
+function readFormDom() {
+  if (!pwDraft) return;
+  const val = (id) => { const el = document.getElementById(id); return el ? el.value : null; };
+  if (val("pw-name") !== null) pwDraft.name = val("pw-name");
+  if (val("pw-desc") !== null) pwDraft.desc = val("pw-desc");
+  if (val("pw-purpose") !== null) pwDraft.purpose = val("pw-purpose");
+  if (val("pw-start") !== null) pwDraft.startDate = val("pw-start");
+  if (val("pw-date") !== null) pwDraft.date = val("pw-date");
+  if (val("pw-status") !== null) pwDraft.status = val("pw-status");
+  pwDraft.goals.forEach(g => {
+    ["title", "desc", "outcome", "priority", "status", "startDate", "date"].forEach(field => {
+      const el = document.getElementById("pw-g-" + field + "-" + g.id);
+      if (!el) return;
+      g[field] = field === "priority" ? (+el.value || 3) : el.value;
+    });
+  });
+  pwDraft.tasks.forEach(t => {
+    ["title", "notes", "prio", "date"].forEach(field => {
+      const el = document.getElementById("pw-t-" + field + "-" + t.id);
+      if (!el) return;
+      t[field] = field === "prio" ? (+el.value || 3) : el.value;
+    });
+    const place = document.getElementById("pw-t-place-" + t.id);
+    if (place) t.projectGoalId = place.value || null;
+  });
+}
+function openProjectForm(editId) {
+  editingId = editId || null;
+  const p = editId ? state.projects.find(x => x.id === editId) : null;
+  pwDraft = p ? draftFromProject(p) : blankDraft();
+  pwStep = 0;
+  pwOpen = new Set(pwDraft.goals.map(g => g.id));
+  mountEntryTypeSwitcher("overlay-project", "project", !editId && consumeEntryTypeSwitcher());
+  renderPwForm();
+  openOverlay("overlay-project");
+  setTimeout(() => { const el = document.getElementById("pw-name"); if (el) el.focus(); }, 80);
+}
+function renderPwForm() {
+  if (!pwDraft) return;
+  const title = document.getElementById("pw-form-title");
+  if (title) title.textContent = pwDraft.isNew ? pwL("Nuevo proyecto", "New project") : pwL("Editar proyecto", "Edit project");
+  const steps = document.getElementById("pw-steps");
+  const labels = [pwL("Identidad", "Identity"), pwL("Objetivos", "Goals"), pwL("Tareas", "Tasks")];
+  if (steps) steps.innerHTML = labels.map((label, i) => `<button type="button" data-pw="step" data-step="${i}" class="${i === pwStep ? "active" : ""}">${i + 1} ${label}</button>`).join("");
+  const body = document.getElementById("pw-body");
+  if (body) body.innerHTML = pwStep === 0 ? pwStep1() : pwStep === 1 ? pwStep2() : pwStep3();
+  const actions = document.getElementById("pw-actions");
+  if (actions) {
+    const canSave = true;
+    actions.innerHTML = `
+      <button class="btn ghost" type="button" data-pw="form-cancel">${pwL("Cancelar", "Cancel")}</button>
+      ${pwStep > 0 ? `<button class="btn ghost" type="button" data-pw="form-back">${pwL("Atrás", "Back")}</button>` : ""}
+      ${pwStep < 2 ? `<button class="btn ghost" type="button" data-pw="form-next">${pwStep === 0 ? pwL("Continuar", "Continue") : pwL("Omitir / continuar", "Skip / continue")}</button>` : ""}
+      <button class="btn" type="button" data-pw="form-save">${pwDraft.isNew ? pwL("Crear proyecto", "Create project") : pwL("Guardar", "Save")}</button>`;
+    if (!canSave) actions.querySelector("[data-pw='form-save']").disabled = true;
+  }
+  const root = document.getElementById("overlay-project");
+  if (root) pwBindDrag(root);
+}
+function pwStep1() {
+  const d = pwDraft;
+  return `<div class="field"><label for="pw-name">${pwL("Nombre", "Name")}</label><input id="pw-name" type="text" value="${escapeHtml(d.name)}" placeholder="${pwL("Nombre del proyecto", "Project name")}"></div>
+    <div class="field"><label for="pw-desc">${pwL("Descripción", "Description")}</label><textarea id="pw-desc" placeholder="${pwL("Qué es, en breve", "What it is, briefly")}">${escapeHtml(d.desc)}</textarea></div>
+    <div class="pw-purpose">
+      <div class="pw-k">${pwL("Propósito", "Purpose")}</div>
+      <p class="pw-hint">${pwL("Por qué existe el proyecto. No es una tarea, un hito ni un objetivo.", "Why the project exists. Not a task, a milestone, or a goal.")}</p>
+      <textarea id="pw-purpose" placeholder="${pwL("La razón de fondo", "The underlying reason")}">${escapeHtml(d.purpose)}</textarea>
+    </div>
+    <div class="field"><div class="pw-k" style="margin-bottom:6px">${pwL("Icono", "Icon")}</div><div class="pw-icons">${PW_ICONS.map(ic => `<button type="button" data-pw="icon" data-icon="${ic}" class="${d.icon === ic ? "active" : ""}">${ic}</button>`).join("")}</div></div>
+    <div class="field"><div class="pw-k" style="margin-bottom:6px">${pwL("Categoría", "Category")}</div><div class="chips">${PW_CATS.map(c => `<button type="button" data-pw="cat" data-cat="${c[0]}" class="${d.category === c[0] ? "active" : ""}">${escapeHtml(pwL(c[1], c[2]))}</button>`).join("")}</div></div>
+    <div class="field"><div class="pw-k" style="margin-bottom:6px">${pwL("Prioridad", "Priority")}</div><div class="chips">${[1,2,3,4,5].map(n => `<button type="button" data-pw="prio" data-prio="${n}" class="${d.priority === n ? "active" : ""}">${n === 1 ? "1" : n}</button>`).join("")}</div></div>
+    <div class="pw-dates">
+      <label>${pwL("Inicio", "Start")}<input id="pw-start" type="date" value="${d.startDate || ""}"></label>
+      <label>${pwL("Límite", "Deadline")}<input id="pw-date" type="date" value="${d.date || ""}"></label>
+      ${d.isNew ? "" : `<label>${pwL("Estado", "Status")}<select id="pw-status">${PW_STATUSES.map(s => `<option value="${s}"${d.status === s ? " selected" : ""}>${escapeHtml(pwStatusLabel(s))}</option>`).join("")}</select></label>`}
+    </div>`;
+}
+function pwStep2() {
+  const cards = pwDraft.goals.map(g => {
+    const open = pwOpen.has(g.id);
+    return `<div class="pw-card" data-drag="${g.id}">
+      <div class="pw-card-h">
+        <span class="pw-handle">⋮⋮</span>
+        <span class="pw-nudge">
+          <button type="button" data-pw="draft-goal-up" data-id="${g.id}">↑</button>
+          <button type="button" data-pw="draft-goal-down" data-id="${g.id}">↓</button>
+        </span>
+        <button class="pw-grow" type="button" data-pw="draft-goal-toggle" data-id="${g.id}">
+          <div class="pw-title">${escapeHtml(g.title || pwL("Nuevo objetivo", "New goal"))}</div>
+          <div class="pw-desc">P${g.priority} · ${escapeHtml(pwStatusLabel(g.status))}${g.date ? " · " + escapeHtml(g.date) : ""}</div>
+        </button>
+        <button class="pw-mini" type="button" data-pw="draft-goal-dup" data-id="${g.id}">${pwL("Duplicar", "Duplicate")}</button>
+        <button class="pw-mini" type="button" data-pw="draft-goal-remove" data-id="${g.id}">${pwL("Quitar", "Remove")}</button>
+      </div>
+      ${open ? `<div class="pw-card-b">
+        <div class="field"><label>${pwL("Título", "Title")}</label><input id="pw-g-title-${g.id}" type="text" value="${escapeHtml(g.title)}"></div>
+        <div class="field"><label>${pwL("Descripción", "Description")}</label><textarea id="pw-g-desc-${g.id}">${escapeHtml(g.desc || "")}</textarea></div>
+        <div class="field"><label>${pwL("Resultado esperado", "Expected outcome")}</label><textarea id="pw-g-outcome-${g.id}">${escapeHtml(g.outcome || "")}</textarea></div>
+        <div class="pw-dates">
+          <label>${pwL("Prioridad", "Priority")}<select id="pw-g-priority-${g.id}">${[1,2,3,4,5].map(n => `<option value="${n}"${+g.priority === n ? " selected" : ""}>${n}</option>`).join("")}</select></label>
+          <label>${pwL("Estado", "Status")}<select id="pw-g-status-${g.id}">${PW_STATUSES.map(s => `<option value="${s}"${g.status === s ? " selected" : ""}>${escapeHtml(pwStatusLabel(s))}</option>`).join("")}</select></label>
+          <label>${pwL("Inicio", "Start")}<input id="pw-g-startDate-${g.id}" type="date" value="${g.startDate || ""}"></label>
+          <label>${pwL("Límite", "Deadline")}<input id="pw-g-date-${g.id}" type="date" value="${g.date || ""}"></label>
+        </div>
+      </div>` : ""}
+    </div>`;
+  }).join("");
+  return `<p class="pw-hint">${pwL("Los objetivos son opcionales. Cada uno se sigue por su cuenta.", "Goals are optional. Each one is tracked on its own.")}</p>
+    <div data-drag-list="goals">${cards || `<div class="pw-empty-progress">${pwL("Sin objetivos. Puedes crear el proyecto igual.", "No goals. You can still create the project.")}</div>`}</div>
+    <button class="btn" type="button" data-pw="draft-goal-add">${pwL("+ Objetivo", "+ Goal")}</button>`;
+}
+function pwPlaceOptions(selected) {
+  const goals = pwDraft.goals;
+  return `<option value=""${!selected ? " selected" : ""}>${pwL("Tarea suelta", "Standalone")}</option>` +
+    goals.map(g => `<option value="${g.id}"${selected === g.id ? " selected" : ""}>${escapeHtml(g.title || pwL("Objetivo", "Goal"))}</option>`).join("");
+}
+function pwTaskEditor(t) {
+  return `<div class="pw-task" data-drag="${t.id}">
+    <span class="pw-handle">⋮⋮</span>
+    <span class="pw-nudge">
+      <button type="button" data-pw="draft-task-up" data-id="${t.id}">↑</button>
+      <button type="button" data-pw="draft-task-down" data-id="${t.id}">↓</button>
+    </span>
+    <div class="body">
+      <input id="pw-t-title-${t.id}" type="text" value="${escapeHtml(t.title)}" placeholder="${pwL("Título de la tarea", "Task title")}" aria-label="${pwL("Título", "Title")}">
+      <textarea id="pw-t-notes-${t.id}" placeholder="${pwL("Descripción (opcional)", "Description (optional)")}">${escapeHtml(t.notes || "")}</textarea>
+      <div class="pw-dates">
+        <label>P<select id="pw-t-prio-${t.id}">${[1,2,3,4,5].map(n => `<option value="${n}"${(+t.prio || 3) === n ? " selected" : ""}>${n}</option>`).join("")}</select></label>
+        <label>${pwL("Fecha", "Date")}<input id="pw-t-date-${t.id}" type="date" value="${t.date || ""}"></label>
+        <label>${pwL("Lugar", "Place")}<select id="pw-t-place-${t.id}">${pwPlaceOptions(t.projectGoalId)}</select></label>
+      </div>
+    </div>
+    <button class="pw-mini" type="button" data-pw="draft-task-remove" data-id="${t.id}">${pwL("Quitar", "Remove")}</button>
+  </div>`;
+}
+function pwStep3() {
+  readFormDom();
+  const groups = pwDraft.goals.map(g => {
+    const tasks = pwDraft.tasks.filter(t => t.projectGoalId === g.id);
+    return `<div class="pw-section-k">${escapeHtml(g.title || pwL("Objetivo", "Goal"))}</div>
+      <div data-drag-list="tasks" data-goal="${g.id}">${tasks.map(pwTaskEditor).join("") || `<div class="pw-empty-progress">${pwL("Sin tareas en este objetivo.", "No tasks in this goal.")}</div>`}</div>
+      <button class="btn ghost" type="button" data-pw="draft-task-add" data-goal="${g.id}">${pwL("+ Tarea", "+ Task")}</button>`;
+  }).join("");
+  const loose = pwDraft.tasks.filter(t => !t.projectGoalId);
+  return `<p class="pw-hint">${pwL("Las tareas son opcionales. Puedes guardar el proyecto sin ninguna.", "Tasks are optional. You can save the project with none.")}</p>
+    ${groups}
+    <div class="pw-section-k">${pwL("Tareas sueltas", "Standalone tasks")}</div>
+    <div class="pw-standalone" data-drag-list="tasks" data-goal="">${loose.map(pwTaskEditor).join("") || `<div class="pw-empty-progress">${pwL("Ninguna tarea suelta.", "No standalone tasks.")}</div>`}</div>
+    <button class="btn ghost" type="button" data-pw="draft-task-add" data-goal="">${pwL("+ Tarea suelta", "+ Standalone task")}</button>`;
+}
+function commitProjectDraft() {
+  readFormDom();
+  const wasNew = pwDraft.isNew;
+  const name = (pwDraft.name || "").trim();
+  if (!name) { toast(t("toast.fillProject")); pwStep = 0; renderPwForm(); return; }
+  const now = Date.now();
+  let p = state.projects.find(x => x.id === pwDraft.id);
+  if (!p) {
+    p = { id: pwDraft.id, createdAt: now };
+    state.projects.push(p);
+  }
+  const goals = pwDraft.goals.filter(g => (g.title || "").trim()).map(g => ({
+    id: g.id, title: g.title.trim(), desc: (g.desc || "").trim(), outcome: (g.outcome || "").trim(),
+    priority: +g.priority || 3, status: PW_STATUSES.includes(g.status) ? g.status : "active",
+    startDate: g.startDate || null, date: g.date || null, createdAt: g.createdAt || now, updatedAt: now,
+  }));
+  const goalIds = new Set(goals.map(g => g.id));
+  p.name = name;
+  p.desc = (pwDraft.desc || "").trim();
+  p.purpose = (pwDraft.purpose || "").trim();
+  p.icon = pwDraft.icon || "📁";
+  p.category = PW_CATS.some(c => c[0] === pwDraft.category) ? pwDraft.category : "other";
+  p.priority = +pwDraft.priority || 3;
+  p.status = PW_STATUSES.includes(pwDraft.status) ? pwDraft.status : "active";
+  p.startDate = pwDraft.startDate || null;
+  p.date = pwDraft.date || null;
+  p.updatedAt = now;
+  p.goals = goals;
+  if (!p.createdAt) p.createdAt = now;
+  const draftIds = new Set(pwDraft.tasks.map(t => t.id));
+  state.tasks = state.tasks.filter(t => t.projectId !== p.id || draftIds.has(t.id));
+  const kept = [];
+  pwDraft.tasks.forEach((t, i) => {
+    const title = (t.title || "").trim();
+    if (!title) return;
+    let goalId = t.projectGoalId || null;
+    if (goalId && !goalIds.has(goalId)) goalId = null;
+    kept.push(Object.assign({}, t, { title, projectGoalId: goalId, projectOrder: i }));
+  });
+  kept.forEach(t => {
+    let x = state.tasks.find(a => a.id === t.id);
+    if (!x) {
+      x = { id: t.id, goalId: null, status: t.status || "todo", createdAt: t.createdAt || now };
+      state.tasks.push(x);
+    }
+    x.title = t.title;
+    x.notes = (t.notes || "").trim();
+    x.prio = +t.prio || 3;
+    x.date = t.date || null;
+    x.projectId = p.id;
+    x.projectGoalId = t.projectGoalId;
+    x.projectOrder = t.projectOrder;
+    if (t.status === "done" || t.status === "todo") x.status = t.status;
+  });
+  saveState();
+  closeOverlay("overlay-project");
+  editingId = null;
+  pwDraft = null;
+  openProjectId = p.id;
+  toast(wasNew ? t("toast.added") : t("toast.saved"));
+  renderProjects();
+}
+
+function pwDraftNudge(list, id, dir) {
+  const i = list.findIndex(x => x.id === id);
+  const j = i + dir;
+  if (i < 0 || j < 0 || j >= list.length) return;
+  const [item] = list.splice(i, 1);
+  list.splice(j, 0, item);
+}
+function onFormClick(el) {
+  const action = el.dataset.pw;
+  if (action === "step") {
+    readFormDom();
+    if (+el.dataset.step > 0 && !(pwDraft.name || "").trim()) { toast(t("toast.fillProject")); return; }
+    pwStep = +el.dataset.step;
+    renderPwForm();
+    return;
+  }
+  if (action === "form-cancel") {
+    pwDraft = null;
+    editingId = null;
+    closeOverlay("overlay-project");
+    return;
+  }
+  if (action === "form-back") { readFormDom(); pwStep = Math.max(0, pwStep - 1); renderPwForm(); return; }
+  if (action === "form-next") {
+    readFormDom();
+    if (pwStep === 0 && !(pwDraft.name || "").trim()) { toast(t("toast.fillProject")); return; }
+    pwStep = Math.min(2, pwStep + 1);
+    renderPwForm();
+    return;
+  }
+  if (action === "form-save") { commitProjectDraft(); return; }
+  if (action === "icon") { readFormDom(); pwDraft.icon = el.dataset.icon || "📁"; renderPwForm(); return; }
+  if (action === "cat") { readFormDom(); pwDraft.category = el.dataset.cat || "other"; renderPwForm(); return; }
+  if (action === "prio") { readFormDom(); pwDraft.priority = +el.dataset.prio || 3; renderPwForm(); return; }
+  if (action === "draft-goal-add") {
+    readFormDom();
+    const now = Date.now();
+    const g = { id: uid(), title: "", desc: "", outcome: "", priority: 3, status: "active", startDate: "", date: "", createdAt: now, updatedAt: now };
+    pwDraft.goals.push(g);
+    pwOpen.add(g.id);
+    renderPwForm();
+    return;
+  }
+  if (action === "draft-goal-toggle") { readFormDom(); const id = el.dataset.id; if (pwOpen.has(id)) pwOpen.delete(id); else pwOpen.add(id); renderPwForm(); return; }
+  if (action === "draft-goal-up" || action === "draft-goal-down") {
+    readFormDom();
+    pwDraftNudge(pwDraft.goals, el.dataset.id, action.endsWith("up") ? -1 : 1);
+    renderPwForm();
+    return;
+  }
+  if (action === "draft-goal-dup") {
+    readFormDom();
+    const g = pwDraft.goals.find(x => x.id === el.dataset.id);
+    if (!g) return;
+    const copy = Object.assign({}, g, { id: uid(), title: (g.title || pwL("Objetivo", "Goal")) + pwL(" (copia)", " (copy)"), createdAt: Date.now(), updatedAt: Date.now() });
+    const i = pwDraft.goals.findIndex(x => x.id === g.id);
+    pwDraft.goals.splice(i + 1, 0, copy);
+    pwOpen.add(copy.id);
+    renderPwForm();
+    return;
+  }
+  if (action === "draft-goal-remove") {
+    readFormDom();
+    const id = el.dataset.id;
+    const remove = () => {
+      pwDraft.goals = pwDraft.goals.filter(g => g.id !== id);
+      pwDraft.tasks.forEach(t => { if (t.projectGoalId === id) t.projectGoalId = null; });
+      renderPwForm();
+    };
+    const named = (pwDraft.goals.find(g => g.id === id) || {}).title;
+    if ((named || "").trim()) confirmDelete(pwL("¿Quitar este objetivo del formulario? Sus tareas pasan a sueltas.", "Remove this goal from the form? Its tasks become standalone."), remove);
+    else remove();
+    return;
+  }
+  if (action === "draft-task-add") {
+    readFormDom();
+    const goalId = el.dataset.goal || null;
+    pwDraft.tasks.push({ id: uid(), title: "", notes: "", prio: 3, date: "", status: "todo", projectGoalId: goalId, projectOrder: pwDraft.tasks.length, createdAt: Date.now() });
+    renderPwForm();
+    return;
+  }
+  if (action === "draft-task-remove") {
+    readFormDom();
+    const id = el.dataset.id;
+    const t = pwDraft.tasks.find(x => x.id === id);
+    const remove = () => { pwDraft.tasks = pwDraft.tasks.filter(x => x.id !== id); renderPwForm(); };
+    if (t && (t.title || "").trim()) confirmDelete(pwL("¿Quitar esta tarea?", "Remove this task?"), remove);
+    else remove();
+    return;
+  }
+  if (action === "draft-task-up" || action === "draft-task-down") {
+    readFormDom();
+    const id = el.dataset.id;
+    const task = pwDraft.tasks.find(x => x.id === id);
+    if (!task) return;
+    const key = task.projectGoalId || null;
+    const siblings = pwDraft.tasks.filter(x => (x.projectGoalId || null) === key);
+    const dir = action.endsWith("up") ? -1 : 1;
+    const i = siblings.findIndex(x => x.id === id);
+    const j = i + dir;
+    if (i < 0 || j < 0 || j >= siblings.length) return;
+    const a = pwDraft.tasks.indexOf(siblings[i]);
+    const b = pwDraft.tasks.indexOf(siblings[j]);
+    const tmp = pwDraft.tasks[a];
+    pwDraft.tasks[a] = pwDraft.tasks[b];
+    pwDraft.tasks[b] = tmp;
+    renderPwForm();
+  }
+}
+
+function onDetailClick(el) {
+  const action = el.dataset.pw;
+  const id = el.dataset.id || "";
+  if (action === "add") { openProjectForm(); return; }
+  if (action === "toggle-archived") { pwShowArchived = !pwShowArchived; renderProjects(); return; }
+  if (action === "open") { openProject(id); return; }
+  if (action === "back") { openProjectId = null; pwEditingGoal = null; pwEditingTask = null; renderProjects(); return; }
+  if (action === "edit") { openProjectForm(id); return; }
+  if (action === "delete") { pwDeleteProject(id); return; }
+  if (action === "status-toggle") { const p = state.projects.find(x => x.id === id); if (p) pwSetProjectStatus(id, p.status === "done" ? "active" : "done", el); return; }
+  if (action === "goal-toggle") { if (pwOpen.has(id)) pwOpen.delete(id); else pwOpen.add(id); renderProjects(); return; }
+  if (action === "goal-edit") { pwEditingGoal = pwEditingGoal === id ? null : id; pwOpen.add(id); pwFocus = "[data-field='title']"; renderProjects(); return; }
+  if (action === "goal-up") { pwNudgeGoal(id, -1); return; }
+  if (action === "goal-down") { pwNudgeGoal(id, 1); return; }
+  if (action === "goal-dup") { pwDuplicateGoal(id); return; }
+  if (action === "goal-delete") { pwDeleteGoal(id); return; }
+  if (action === "goal-status") { pwSetGoalStatus(id, el.dataset.status); return; }
+  if (action === "goal-add") {
+    const input = el.parentElement.querySelector(".pw-new-goal");
+    pwAddGoal(input ? input.value : "");
+    return;
+  }
+  if (action === "task-add") {
+    const input = el.parentElement.querySelector(".pw-new-task");
+    pwAddTask(el.dataset.goal || null, input ? input.value : "");
+    return;
+  }
+  if (action === "task-toggle") { toggleTask(id, el); return; }
+  if (action === "task-edit") { pwEditingTask = pwEditingTask === id ? null : id; renderProjects(); return; }
+  if (action === "task-delete") {
+    confirmDelete(t("tasks.confirmDelete"), () => {
+      deleteById("tasks", id); saveState(); renderProjects(); toast(t("toast.deleted"));
+    });
+    return;
+  }
+  if (action === "task-up") { pwNudgeTask(id, -1); return; }
+  if (action === "task-down") { pwNudgeTask(id, 1); return; }
+  if (action === "focus-goal") { pwFocus = ".pw-new-goal"; renderProjects(); return; }
+  if (action === "focus-task") { pwFocus = ".pw-standalone .pw-new-task"; renderProjects(); return; }
+  if (action === "scroll-goals") {
+    const root = pwVisibleRoot();
+    const node = root && root.querySelector(".pw-goals");
+    if (node) node.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  if (action === "all-tasks") { pwShowAllTasks = !pwShowAllTasks; renderProjects(); }
+}
+
+function onPwClick(e) {
+  const el = e.target.closest("[data-pw]");
+  if (!el) return;
+  if (el.closest("#overlay-project")) onFormClick(el);
+  else onDetailClick(el);
+}
+function onPwChange(e) {
+  const el = e.target.closest("[data-pw]");
+  if (!el || el.closest("#overlay-project")) return;
+  const id = el.dataset.id;
+  if (el.dataset.pw === "project-status") { pwSetProjectStatus(openProjectId, el.value, el); return; }
+  if (el.dataset.pw === "task-move") {
+    const t = state.tasks.find(x => x.id === id);
+    const p = pwCurrent();
+    if (!t || !p) return;
+    t.projectId = p.id;
+    t.projectGoalId = el.value || null;
+    saveState();
+    renderProjects();
+    return;
+  }
+  if (el.dataset.pw === "goal-field") {
+    const p = pwCurrent();
+    const g = p && p.goals.find(x => x.id === id);
+    if (!g) return;
+    const field = el.dataset.field;
+    if (field === "priority") g.priority = +el.value || 3;
+    else if (field === "startDate" || field === "date") g[field] = el.value || null;
+    else g[field] = el.value;
+    g.updatedAt = Date.now();
+    p.updatedAt = Date.now();
+    saveState();
+    if (field === "status" || field === "priority" || field === "date" || field === "startDate") renderProjects();
+    else document.querySelectorAll(`[data-drag="${id}"] .pw-title`).forEach(n => { if (field === "title") n.textContent = g.title || pwL("Sin título", "Untitled"); });
+    return;
+  }
+  if (el.dataset.pw === "task-field") {
+    const t = state.tasks.find(x => x.id === id);
+    if (!t) return;
+    const field = el.dataset.field;
+    if (field === "prio") t.prio = +el.value || 3;
+    else if (field === "date") t.date = el.value || null;
+    else if (field === "notes") t.notes = el.value;
+    else if (field === "title") t.title = el.value;
+    saveState();
+    if (field === "prio" || field === "date") renderProjects();
+  }
+}
+document.addEventListener("click", onPwClick);
+document.addEventListener("change", onPwChange);
+(function wireProjectButtons() {
+  const a = document.getElementById("btn-add-project");
+  const b = document.getElementById("btn-add-project-legacy");
+  if (a) a.onclick = () => openProjectForm();
+  if (b) b.onclick = () => openProjectForm();
+})();
 
 /* ---------- KNOWLEDGE (Fase 3) ---------- */
 let knSearchText = "";
@@ -12967,29 +14447,25 @@ function renderProgress() {
   if (progressActiveView === "stats") { if (typeof StatsCenter !== "undefined") StatsCenter.render(); return; }
   const lp = levelProgress(state.game.xp);
   const rank = rankFromLevel(lp.level);
-  const form = currentForm(lp.level);
   const stats = computeStats();
   renderMissionStats(); // v7: misiones por categoría
 
-  // Character display — Guerrero Dorado: etapa de evolución + cuerpo completo
-  const evoCtx = CharacterController.evolution();
-  const ROMAN = ["", "I", "II", "III", "IV", "V"];
-  document.getElementById("char-big").innerHTML = CharacterRenderer.render(210);
-  document.getElementById("char-form-badge").textContent = `${t("char.stageBadge")} ${evoCtx.stage.id}/5`;
-  document.getElementById("char-form-name").textContent = state.profile.name || t(evoCtx.stage.nameKey);
-  document.getElementById("char-form-line").textContent = `${t(form.key)} · ${ROMAN[evoCtx.stage.id]}`;
-  document.getElementById("char-form-desc").textContent = t(evoCtx.stage.descKey);
+  const charHost = document.getElementById("char-big");
+  if (charHost) {
+    charHost.innerHTML = CharacterRenderer.render(200);
+    if (typeof window.__layoutAvatarZooms === "function") window.__layoutAvatarZooms(charHost);
+  }
+  if (typeof PortraitAvatar !== "undefined") {
+    const photo = !!(state.game && state.game.avatarImg);
+    const p = PortraitAvatar.ensure();
+    const profileName = (state.profile && state.profile.name) || "";
+    const nameEl = document.getElementById("char-form-name");
+    const lineEl = document.getElementById("char-form-line");
+    if (nameEl) nameEl.textContent = profileName || (photo ? "" : p.name[PortraitAvatar.lang()]);
+    if (lineEl) lineEl.textContent = "";
+    PortraitAvatar.paintPicker();
+  }
   paintTitleChip();
-  const dots = document.getElementById("char-forms-dots");
-  dots.innerHTML = "";
-  CharacterEvolution.stages.forEach(s => {
-    const dot = document.createElement("div");
-    dot.className = "dot";
-    if (lp.level >= s.level) dot.classList.add("unlocked");
-    if (s.id === evoCtx.stage.id) dot.classList.add("current");
-    dot.title = t(s.nameKey) + " (Lv." + s.level + ")";
-    dots.appendChild(dot);
-  });
 
   // Stats: hero 2×2 + progreso acumulado
   document.getElementById("st-lvl").textContent = lp.level;
@@ -13390,11 +14866,11 @@ document.getElementById("qa-save").onclick = () => {
     const today = document.getElementById("qa-today").checked ? todayStr() : null;
     state.tasks.push({ id: uid(), title: v, notes: "", prio: qaPrio, date: today, goalId: null, status: "todo", createdAt: Date.now() });
   } else if (qaType === "habit") {
-    state.habits.push({ id: uid(), name: v, emoji: "✅", freq: "daily", days: [], target: 1, min: 1, unit: "veces", color: "#6366f1" });
+    state.habits.push({ id: uid(), name: v, emoji: "✅", freq: "daily", days: [], target: 1, min: 1, unit: "veces", color: "#6366f1", goalId: null });
   } else if (qaType === "goal") {
     state.goals.push({ id: uid(), title: v, desc: "", type: "outcome", status: "active", priority: qaPrio, date: null, createdAt: Date.now() });
   } else if (qaType === "project") {
-    state.projects.push({ id: uid(), name: v, desc: "", date: null, status: "active", createdAt: Date.now() });
+    state.projects.push(ensureProject({ id: uid(), name: v, desc: "", date: null, status: "active", createdAt: Date.now() }));
   } else if (qaType === "note") {
     state.knowledge.push({ id: uid(), title: v, content: "", tags: [], url: "", createdAt: Date.now() });
   } else if (qaType === "session") {
@@ -13427,6 +14903,61 @@ document.getElementById("qa-save").onclick = () => {
 
 /* Goal form */
 let gPrio = 3, gType = "outcome";
+let gLinkTasks = [];
+let gLinkHabits = [];
+let gLinkSessions = [];
+function goalLinkLabel(kind, id) {
+  if (kind === "task") {
+    const x = state.tasks.find(t => t.id === id);
+    return x ? x.title : id;
+  }
+  if (kind === "habit") {
+    const h = state.habits.find(x => x.id === id);
+    return h ? `${h.emoji || ""} ${h.name}`.trim() : id;
+  }
+  const l = state.learnings.find(x => x.id === id);
+  return l ? `${l.subject} (${l.minutes || 0}m)` : id;
+}
+function renderGoalLinkUI() {
+  const hint = document.getElementById("g-links-hint");
+  if (hint) hint.textContent = glL(
+    "Una meta necesita al menos una tarea, un hábito y una sesión. Elige de lo que ya existe.",
+    "A goal needs at least one task, one habit and one session. Pick from what already exists."
+  );
+  const specs = [
+    { kind: "task", pick: "g-pick-task", chips: "g-chips-task", ids: gLinkTasks,
+      options: state.tasks.filter(t => !t.goalId || t.goalId === editingId || gLinkTasks.includes(t.id)),
+      label: (x) => x.title, empty: glL("Añadir tarea…", "Add task…") },
+    { kind: "habit", pick: "g-pick-habit", chips: "g-chips-habit", ids: gLinkHabits,
+      options: state.habits.filter(h => !h.goalId || h.goalId === editingId || gLinkHabits.includes(h.id)),
+      label: (x) => `${x.emoji || ""} ${x.name}`.trim(), empty: glL("Añadir hábito…", "Add habit…") },
+    { kind: "session", pick: "g-pick-session", chips: "g-chips-session", ids: gLinkSessions,
+      options: state.learnings.filter(l => !l.goalId || l.goalId === editingId || gLinkSessions.includes(l.id)),
+      label: (x) => `${x.subject} (${x.minutes || 0}m)`, empty: glL("Añadir sesión…", "Add session…") },
+  ];
+  specs.forEach(spec => {
+    const pick = document.getElementById(spec.pick);
+    const chips = document.getElementById(spec.chips);
+    if (!pick || !chips) return;
+    const available = spec.options.filter(x => !spec.ids.includes(x.id));
+    pick.innerHTML = `<option value="">${spec.empty}</option>` +
+      available.map(x => `<option value="${x.id}">${escapeHtml(spec.label(x))}</option>`).join("");
+    chips.innerHTML = spec.ids.map(id => `<span class="gl-chip">${escapeHtml(goalLinkLabel(spec.kind, id))}<button type="button" data-gl-remove="${spec.kind}" data-id="${id}" aria-label="×">×</button></span>`).join("")
+      || `<div class="gl-empty">${glL("Ninguno todavía", "None yet")}</div>`;
+  });
+}
+function applyGoalResourceLinks(goalId) {
+  const sync = (collection, selected) => {
+    const set = new Set(selected);
+    state[collection].forEach(item => {
+      if (set.has(item.id)) item.goalId = goalId;
+      else if (item.goalId === goalId) item.goalId = null;
+    });
+  };
+  sync("tasks", gLinkTasks);
+  sync("habits", gLinkHabits);
+  sync("learnings", gLinkSessions);
+}
 window.openGoalForm = function(editId) {
   editingId = editId || null;
   const g = editId ? state.goals.find(x => x.id === editId) : null;
@@ -13438,6 +14969,10 @@ window.openGoalForm = function(editId) {
   document.querySelectorAll("#g-prio button").forEach(b => b.classList.toggle("active", parseInt(b.dataset.v) === gPrio));
   document.querySelectorAll("#g-type button").forEach(b => b.classList.toggle("active", b.dataset.v === gType));
   document.getElementById("g-save").textContent = g ? t("common.save") : t("goals.add");
+  gLinkTasks = g ? state.tasks.filter(x => x.goalId === g.id).map(x => x.id) : [];
+  gLinkHabits = g ? state.habits.filter(h => h.goalId === g.id).map(h => h.id) : [];
+  gLinkSessions = g ? state.learnings.filter(l => l.goalId === g.id).map(l => l.id) : [];
+  renderGoalLinkUI();
   mountEntryTypeSwitcher("overlay-goal", "goal", !editId && consumeEntryTypeSwitcher());
   openOverlay("overlay-goal");
   setTimeout(() => document.getElementById("g-title").focus(), 100);
@@ -13451,9 +14986,42 @@ document.querySelectorAll("#g-type button").forEach(b => b.onclick = () => {
   document.querySelectorAll("#g-type button").forEach(x => x.classList.remove("active"));
   b.classList.add("active"); gType = b.dataset.v;
 });
+["g-pick-task", "g-pick-habit", "g-pick-session"].forEach(id => {
+  const el = document.getElementById(id);
+  if (!el || el.dataset.glBound) return;
+  el.dataset.glBound = "1";
+  el.onchange = () => {
+    const val = el.value;
+    if (!val) return;
+    if (id === "g-pick-task" && !gLinkTasks.includes(val)) gLinkTasks.push(val);
+    if (id === "g-pick-habit" && !gLinkHabits.includes(val)) gLinkHabits.push(val);
+    if (id === "g-pick-session" && !gLinkSessions.includes(val)) gLinkSessions.push(val);
+    el.value = "";
+    renderGoalLinkUI();
+  };
+});
+const gLinksBox = document.getElementById("g-links");
+if (gLinksBox && !gLinksBox.dataset.glBound) {
+  gLinksBox.dataset.glBound = "1";
+  gLinksBox.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-gl-remove]");
+    if (!btn) return;
+    const kind = btn.dataset.glRemove;
+    const id = btn.dataset.id;
+    if (kind === "task") gLinkTasks = gLinkTasks.filter(x => x !== id);
+    if (kind === "habit") gLinkHabits = gLinkHabits.filter(x => x !== id);
+    if (kind === "session") gLinkSessions = gLinkSessions.filter(x => x !== id);
+    renderGoalLinkUI();
+  });
+}
 document.getElementById("g-save").onclick = () => {
   const title = document.getElementById("g-title").value.trim();
   if (!title) { toast(t("toast.fillTitle")); return; }
+  if (!gLinkTasks.length || !gLinkHabits.length || !gLinkSessions.length) {
+    toast(glL("Elige al menos una tarea, un hábito y una sesión.", "Pick at least one task, one habit and one session."));
+    return;
+  }
+  let goalId = editingId;
   if (editingId) {
     const g = state.goals.find(x => x.id === editingId);
     if (g) {
@@ -13462,11 +15030,14 @@ document.getElementById("g-save").onclick = () => {
     }
     toast(t("toast.saved"));
   } else {
-    state.goals.push({ id: uid(), title, desc: document.getElementById("g-desc").value.trim(),
+    goalId = uid();
+    state.goals.push({ id: goalId, title, desc: document.getElementById("g-desc").value.trim(),
       type: gType, status: "active", priority: gPrio, date: document.getElementById("g-date").value || null,
       createdAt: Date.now() });
     toast(t("toast.added"));
   }
+  applyGoalResourceLinks(goalId);
+  backfillGoalLinks(state);
   editingId = null;
   saveState(); closeOverlay("overlay-goal"); renderGoals();
 };
@@ -13489,6 +15060,7 @@ window.openHabitForm = function(editId) {
   document.querySelectorAll("#h-color button").forEach(b => b.classList.toggle("active", b.dataset.v === hColor));
   document.getElementById("h-days-wrap").style.display = hFreq === "custom" ? "flex" : "none";
   document.getElementById("h-reminder").value = h && h.reminder ? h.reminder : "";
+  fillGoalSelect(document.getElementById("h-goal"), h && h.goalId);
   document.getElementById("h-save").textContent = h ? t("common.save") : t("habits.add");
   mountEntryTypeSwitcher("overlay-habit", "habit", !editId && consumeEntryTypeSwitcher());
   openOverlay("overlay-habit");
@@ -13518,6 +15090,7 @@ document.getElementById("h-save").onclick = () => {
   const reminder = (document.getElementById("h-reminder").value || "").trim();
   const reminderOk = reminder === "" || /^\d{2}:\d{2}$/.test(reminder);
   if (!reminderOk) { toast(t("toast.nameRequired")); return; }
+  const goalId = document.getElementById("h-goal").value || null;
   if (editingId) {
     const h = state.habits.find(x => x.id === editingId);
     if (h) {
@@ -13526,6 +15099,7 @@ document.getElementById("h-save").onclick = () => {
       h.min = parseInt(document.getElementById("h-min").value) || 1;
       h.unit = document.getElementById("h-unit").value.trim(); h.color = hColor;
       h.reminder = reminder || "";
+      h.goalId = goalId;
     }
     toast(t("toast.saved"));
   } else {
@@ -13533,7 +15107,8 @@ document.getElementById("h-save").onclick = () => {
       id: uid(), name, emoji: document.getElementById("h-emoji").value || "✅",
       freq: hFreq, days: hDays, target: parseInt(document.getElementById("h-target").value) || 1,
       min: parseInt(document.getElementById("h-min").value) || 1,
-      unit: document.getElementById("h-unit").value.trim(), color: hColor, reminder: reminder || ""
+      unit: document.getElementById("h-unit").value.trim(), color: hColor, reminder: reminder || "",
+      goalId
     });
     toast(t("toast.added"));
   }
@@ -13542,7 +15117,7 @@ document.getElementById("h-save").onclick = () => {
   if (typeof NotifyService !== "undefined" && Notification.permission === "granted") {
     NotifyService.reschedule("habit-form");
   }
-  saveState(); closeOverlay("overlay-habit"); renderHabits();
+  saveState(); closeOverlay("overlay-habit"); renderHabits(); refreshGoalSurfaces();
 };
 
 /* Task form */
@@ -13555,10 +15130,7 @@ window.openTaskForm = function(editId) {
   document.getElementById("t-date").value = x && x.date ? x.date : todayStr();
   tPrio = x ? x.prio : 3;
   document.querySelectorAll("#t-prio button").forEach(b => b.classList.toggle("active", parseInt(b.dataset.v) === tPrio));
-  const sel = document.getElementById("t-goal");
-  sel.innerHTML = `<option value="">${t("taskform.goal")}</option>` +
-    state.goals.map(g => `<option value="${g.id}">${escapeHtml(g.title)}</option>`).join("");
-  if (x && x.goalId) sel.value = x.goalId;
+  fillGoalSelect(document.getElementById("t-goal"), x && x.goalId);
   document.getElementById("t-save").textContent = x ? t("common.save") : t("tasks.add");
   mountEntryTypeSwitcher("overlay-task", "task", !editId && consumeEntryTypeSwitcher());
   openOverlay("overlay-task");
@@ -13586,7 +15158,8 @@ document.getElementById("t-save").onclick = () => {
     state.tasks.push({
       id: uid(), title, notes: document.getElementById("t-notes").value.trim(),
       prio: tPrio, date: document.getElementById("t-date").value || null,
-      goalId: document.getElementById("t-goal").value || null, status: "todo", createdAt: Date.now()
+      goalId: document.getElementById("t-goal").value || null, status: "todo", createdAt: Date.now(),
+      projectId: null, projectGoalId: null, projectOrder: 0
     });
     toast(t("toast.added"));
   }
@@ -13596,6 +15169,8 @@ document.getElementById("t-save").onclick = () => {
   if (cur === "page-today") renderToday();
   if (cur === "page-tasks") renderTasks();
   if (cur === "page-goals" && goalsActiveView === "tasks") renderTasks(); // F2
+  refreshOpenProject();
+  refreshGoalSurfaces();
 };
 
 /* Learning form */
@@ -13605,6 +15180,7 @@ function openLearningForm(editId) {
   document.getElementById("l-subject").value = l ? l.subject : "";
   document.getElementById("l-minutes").value = l ? l.minutes : 30;
   document.getElementById("l-notes").value = l ? (l.notes || "") : "";
+  fillGoalSelect(document.getElementById("l-goal"), l && l.goalId);
   document.getElementById("l-save").textContent = l ? t("common.save") : t("learning.add");
   mountEntryTypeSwitcher("overlay-learning", "session", !editId && consumeEntryTypeSwitcher());
   openOverlay("overlay-learning");
@@ -13618,14 +15194,15 @@ document.getElementById("l-save").onclick = async () => {
   if (!subject) { toast(t("toast.fillSubject")); return; }
   const minutes = parseInt(document.getElementById("l-minutes").value) || 1;
   const notes = document.getElementById("l-notes").value.trim();
+  const goalId = document.getElementById("l-goal").value || null;
   if (editingId) {
     const l = state.learnings.find(x => x.id === editingId);
-    if (l) { l.subject = subject; l.minutes = minutes; l.notes = notes; }
+    if (l) { l.subject = subject; l.minutes = minutes; l.notes = notes; l.goalId = goalId; }
     editingId = null;
-    saveState(); closeOverlay("overlay-learning"); toast(t("toast.saved")); renderLearning();
+    saveState(); closeOverlay("overlay-learning"); toast(t("toast.saved")); renderLearning(); refreshGoalSurfaces();
     return;
   }
-  const session = { id: uid(), subject, minutes, notes, date: todayStr(), ts: Date.now() };
+  const session = { id: uid(), subject, minutes, notes, date: todayStr(), ts: Date.now(), goalId };
   state.learnings.push(session);
   saveState();
   closeOverlay("overlay-learning");
@@ -13635,6 +15212,7 @@ document.getElementById("l-save").onclick = async () => {
   }
   toast(t("toast.added"));
   renderLearning();
+  refreshGoalSurfaces();
 };
 
 /* Journal form */
@@ -13670,41 +15248,7 @@ document.getElementById("j-save").onclick = () => {
   saveState(); closeOverlay("overlay-journal"); toast(t("toast.added")); renderJournal();
 };
 
-/* Project form */
-function openProjectForm(editId) {
-  editingId = editId || null;
-  const p = editId ? state.projects.find(x => x.id === editId) : null;
-  document.getElementById("p-name").value = p ? p.name : "";
-  document.getElementById("p-desc").value = p ? (p.desc || "") : "";
-  document.getElementById("p-date").value = p && p.date ? p.date : "";
-  document.getElementById("p-save").textContent = p ? t("common.save") : t("projects.add");
-  mountEntryTypeSwitcher("overlay-project", "project", !editId && consumeEntryTypeSwitcher());
-  openOverlay("overlay-project");
-  setTimeout(() => document.getElementById("p-name").focus(), 100);
-}
-document.getElementById("btn-add-project").onclick = () => openProjectForm();
-// F2: página legacy de PROYECTOS mantiene su propio botón
-document.getElementById("btn-add-project-legacy").onclick = () => openProjectForm();
-document.getElementById("p-save").onclick = () => {
-  const name = document.getElementById("p-name").value.trim();
-  if (!name) { toast(t("toast.fillProject")); return; }
-  if (editingId) {
-    const p = state.projects.find(x => x.id === editingId);
-    if (p) {
-      p.name = name; p.desc = document.getElementById("p-desc").value.trim();
-      p.date = document.getElementById("p-date").value || null;
-    }
-    editingId = null;
-    saveState(); closeOverlay("overlay-project"); toast(t("toast.saved")); renderProjects();
-    // F2: refrescar también la vista Proyectos dentro de GOALS si es la visible
-    const curPg = document.querySelector(".page:not(.hidden)")?.id;
-    if (curPg === "page-goals" && goalsActiveView === "projects") renderProjects();
-    return;
-  }
-  state.projects.push({ id: uid(), name, desc: document.getElementById("p-desc").value.trim(),
-    date: document.getElementById("p-date").value || null, status: "active", createdAt: Date.now() });
-  saveState(); closeOverlay("overlay-project"); toast(t("toast.added")); renderProjects();
-};
+/* Project form is wired by the project workspace module */
 
 /* ============================================================
    HEADER actions
@@ -13768,57 +15312,214 @@ document.getElementById("btn-xp-reset").onclick = () => {
   const btnUpload = document.getElementById("btn-avatar-upload");
   const btnRemove = document.getElementById("btn-avatar-remove");
   const fileInput = document.getElementById("avatar-file-input");
-  if (!btnUpload || !fileInput) return;
+  const editor = document.getElementById("avatar-zoom");
+  const preview = document.getElementById("avatar-zoom-img");
+  const range = document.getElementById("avatar-zoom-range");
+  const btnSave = document.getElementById("avatar-zoom-save");
+  const btnCancel = document.getElementById("avatar-zoom-cancel");
+  if (!btnUpload || !fileInput || !editor || !preview || !range) return;
 
-  // Refresca la visibilidad del botón "Quitar" según haya avatar o no
+  let pending = null;
+  let previewUrl = "";
+
   function syncRemoveBtn() {
     if (btnRemove) btnRemove.style.display = (state.game.avatarImg ? "" : "none");
   }
-  // Se llama al renderizar Progreso para mantener el botón sincronizado
   window.__syncAvatarRemoveBtn = syncRemoveBtn;
+
+  function layoutAvatarZoom(img) {
+    const frame = img && img.parentElement;
+    if (!frame || !img.naturalWidth) return;
+    const F = frame.clientWidth;
+    if (!F) {
+      if (!img.__zoomWatch && typeof ResizeObserver !== "undefined") {
+        img.__zoomWatch = new ResizeObserver(() => {
+          if (frame.clientWidth) {
+            img.__zoomWatch.disconnect();
+            img.__zoomWatch = null;
+            layoutAvatarZoom(img);
+          }
+        });
+        img.__zoomWatch.observe(frame);
+      }
+      return;
+    }
+    const z = parseFloat(img.dataset.zoom);
+    const scale = (z > 0 ? z : 1);
+    const s = Math.max(F / img.naturalWidth, F / img.naturalHeight) * scale;
+    const dw = img.naturalWidth * s;
+    const dh = img.naturalHeight * s;
+    img.style.width = dw + "px";
+    img.style.height = dh + "px";
+    img.style.left = ((F - dw) / 2) + "px";
+    img.style.top = ((F - dh) / 2) + "px";
+  }
+  window.__layoutAvatarZoom = layoutAvatarZoom;
+  window.__layoutAvatarZooms = (root) => {
+    (root || document).querySelectorAll("img.is-zoom").forEach((img) => {
+      if (img.complete && img.naturalWidth) layoutAvatarZoom(img);
+    });
+  };
+
+  function writeZoom(z) {
+    const ch = state.game.character;
+    if (ch && typeof ch === "object") {
+      if (z) ch.avatarZoom = z;
+      else delete ch.avatarZoom;
+    }
+  }
+  function clearZoom() {
+    state.game.avatarZoom = null;
+    writeZoom(null);
+  }
+  function closeEditor() {
+    editor.hidden = true;
+    if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = ""; }
+    preview.removeAttribute("src");
+    pending = null;
+    fileInput.value = "";
+  }
+  window.__closeAvatarEditor = closeEditor;
+
+  function commitAvatar(dataUrl, zoom) {
+    const prevImg = state.game.avatarImg;
+    const prevZ = state.game.avatarZoom;
+    const z = (typeof zoom === "number" && isFinite(zoom) && Math.abs(zoom - 1) > 0.015)
+      ? Math.round(zoom * 100) / 100
+      : null;
+    state.game.avatarImg = dataUrl;
+    state.game.avatarZoom = z;
+    writeZoom(z);
+    if (saveState() === false) {
+      state.game.avatarImg = prevImg;
+      state.game.avatarZoom = prevZ;
+      writeZoom(prevZ);
+      return false;
+    }
+    renderProgress();
+    Character && Character.paint && Character.paint();
+    toast(t("progress.avatarSaved"));
+    return true;
+  }
+
+  function frameStill(img, zoom) {
+    const OUT = 512;
+    const canvas = document.createElement("canvas");
+    canvas.width = OUT;
+    canvas.height = OUT;
+    const s = Math.max(OUT / img.naturalWidth, OUT / img.naturalHeight) * zoom;
+    const dw = img.naturalWidth * s;
+    const dh = img.naturalHeight * s;
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, OUT, OUT);
+    ctx.drawImage(img, (OUT - dw) / 2, (OUT - dh) / 2, dw, dh);
+    const png = (pending && pending.mime === "image/png") || zoom < 0.999;
+    return canvas.toDataURL(png ? "image/png" : "image/jpeg", 0.92);
+  }
+
+  function applyPreviewZoom() {
+    const z = parseFloat(range.value);
+    if (pending) pending.zoom = z;
+    preview.dataset.zoom = String(z);
+    layoutAvatarZoom(preview);
+  }
+
+  function openEditor(src) {
+    editor.hidden = false;
+    preview.onload = () => {
+      const w = preview.naturalWidth;
+      const h = preview.naturalHeight;
+      if (!w || !h) return;
+      const fit = Math.min(w, h) / Math.max(w, h);
+      range.min = String(Math.min(0.45, Math.round(fit * 100) / 100));
+      range.max = "3";
+      range.step = "0.01";
+      range.value = "1";
+      if (pending) pending.zoom = 1;
+      preview.dataset.zoom = "1";
+      layoutAvatarZoom(preview);
+    };
+    preview.onerror = () => {
+      toast(t("progress.avatarBadType"));
+      closeEditor();
+    };
+    preview.src = src;
+    if (preview.complete && preview.naturalWidth) preview.onload();
+    editor.scrollIntoView({ block: "nearest" });
+  }
+
+  range.oninput = applyPreviewZoom;
+  if (btnCancel) btnCancel.onclick = () => closeEditor();
+  if (btnSave) btnSave.onclick = () => {
+    if (!pending || !preview.naturalWidth) return;
+    const zoom = parseFloat(range.value) || 1;
+    if (pending.kind === "motion") {
+      const stored = new FileReader();
+      stored.onload = () => {
+        if (commitAvatar(stored.result, zoom)) closeEditor();
+      };
+      stored.onerror = () => toast(t("progress.avatarTooBig"));
+      stored.readAsDataURL(new Blob([pending.bytes], { type: pending.mime }));
+      return;
+    }
+    if (commitAvatar(frameStill(preview, zoom), null)) closeEditor();
+  };
 
   btnUpload.onclick = () => fileInput.click();
 
   if (btnRemove) btnRemove.onclick = () => {
+    closeEditor();
     state.game.avatarImg = null;
+    clearZoom();
     saveState();
     renderProgress();
     Character && Character.paint && Character.paint();
     toast(t("progress.avatarRemoved"));
   };
 
+  // GIF and animated WebP stay as the original file. Zoom is applied in the circle, so the frames keep playing.
+  function motionMime(bytes) {
+    const u = new Uint8Array(bytes);
+    if (u.length >= 6 && u[0] === 0x47 && u[1] === 0x49 && u[2] === 0x46) return "image/gif";
+    const webp = u.length >= 12 && u[0] === 0x52 && u[1] === 0x49 && u[2] === 0x46 && u[3] === 0x46
+      && u[8] === 0x57 && u[9] === 0x45 && u[10] === 0x42 && u[11] === 0x50;
+    if (!webp) return "";
+    for (let i = 12; i < u.length - 3; i++) {
+      if (u[i] === 0x41 && u[i + 1] === 0x4e && u[i + 2] === 0x49 && u[i + 3] === 0x4d) return "image/webp";
+    }
+    return "";
+  }
   fileInput.onchange = () => {
     const file = fileInput.files && fileInput.files[0];
     if (!file) return;
+    const type = (file.type || "").toLowerCase();
+    const ext = ((file.name || "").split(".").pop() || "").toLowerCase();
+    const okType = ["image/jpeg", "image/jpg", "image/png", "image/webp", "image/gif"].includes(type)
+      || ["jpg", "jpeg", "png", "webp", "gif"].includes(ext);
+    if (!okType) { toast(t("progress.avatarBadType")); fileInput.value = ""; return; }
     if (file.size > 2 * 1024 * 1024) { toast(t("progress.avatarTooBig")); fileInput.value = ""; return; }
     const reader = new FileReader();
-    reader.onload = (e) => {
-      const img = new Image();
-      img.onload = () => {
-        // Redimensionar a thumbnail cuadrado (256px) con canvas
-        const MAX = 256;
-        let w = img.width, h = img.height;
-        // Recorte centrado a cuadrado
-        const side = Math.min(w, h);
-        const sx = (w - side) / 2, sy = (h - side) / 2;
-        const canvas = document.createElement("canvas");
-        canvas.width = MAX; canvas.height = MAX;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, sx, sy, side, side, 0, 0, MAX, MAX);
-        // PNG si la imagen tenía transparencia, JPEG en caso contrario (más ligero)
-        const isPng = file.type === "image/png";
-        const dataUrl = canvas.toDataURL(isPng ? "image/png" : "image/jpeg", 0.9);
-        state.game.avatarImg = dataUrl;
-        saveState();
-        renderProgress();
-        Character && Character.paint && Character.paint();
-        toast(t("progress.avatarSaved"));
+    reader.onload = () => {
+      const bytes = reader.result;
+      const mime = motionMime(bytes);
+      if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = ""; }
+      if (mime) {
+        pending = { kind: "motion", mime, bytes, zoom: 1 };
+        previewUrl = URL.createObjectURL(new Blob([bytes], { type: mime }));
+        openEditor(previewUrl);
+        return;
+      }
+      const still = new FileReader();
+      still.onload = () => {
+        pending = { kind: "still", mime: type === "image/png" ? "image/png" : "image/jpeg", zoom: 1 };
+        openEditor(still.result);
       };
-      img.onerror = () => { toast(t("progress.avatarTooBig")); };
-      img.src = e.target.result;
+      still.onerror = () => toast(t("progress.avatarTooBig"));
+      still.readAsDataURL(file);
     };
-    reader.readAsDataURL(file);
-    fileInput.value = ""; // permitir re-subir el mismo archivo
+    reader.onerror = () => toast(t("progress.avatarTooBig"));
+    reader.readAsArrayBuffer(file);
+    fileInput.value = "";
   };
 })();
 bindToggle("set-sound-enabled", "sounds");
@@ -15053,7 +16754,7 @@ const StageAvatar = (function () {
     return {
       skin: "warm", hair: "messy", hairColor: "raven",
       eyes: "sharp", eyeColor: "amber", face: "none",
-      eyeScale: 1, head: 1, shoulders: 1, chest: 1, waist: 1, arms: 1, legs: 1,
+      eyeScale: 1, head: 1, body: "average", shoulders: 1, chest: 1, waist: 1, arms: 1, legs: 1,
       aura: AURA_DEFAULT[stage] || "blue", bg: 0,
     };
   }
@@ -15070,6 +16771,7 @@ const StageAvatar = (function () {
     const saved = ensure().edits[stage] || ensure().edits[String(stage)] || {};
     const out = Object.assign(d, saved);
     out.bg = Math.max(0, Math.min(2, Number(out.bg) || 0));
+    if (out.body !== "slim" && out.body !== "average" && out.body !== "broad") out.body = "average";
     return out;
   }
   function geom(stage, edit) {
@@ -15240,111 +16942,523 @@ const StageAvatar = (function () {
       <rect width="200" height="280" fill="url(#${id})"/>
       <ellipse cx="100" cy="250" rx="62" ry="10" fill="#000" opacity=".35"/>`;
   }
-  function renderFigure(stage, edit, size, bust) {
-    const skin = pick(SKINS, edit.skin).c;
-    const hairC = pick(HAIR_COLORS, edit.hairColor).c;
-    const auraC = pick(AURAS, edit.aura).c;
-    const clamp = (v, a, z) => Math.max(a, Math.min(z, Number(v) || 1));
-    const stageSc = [0.9, 0.98, 1.05, 1.12, 1.18, 1.26, 1.34][stage - 1] || 1;
-    const sc = stageSc * clamp(edit.shoulders, 0.94, 1.06);
-    const g = {
-      cx: 100, headCy: 58, head: 20 * clamp(edit.head, 0.94, 1.06),
-      eye: clamp(edit.eyeScale, 0.85, 1.2) * 1.25,
-      shoulderY: 88, hipY: 162, footY: 236,
-      sh: 34 * clamp(edit.chest, 0.92, 1.08),
-      arm: 11 * clamp(edit.arms, 0.92, 1.08),
-      leg: 12 * clamp(edit.legs, 0.92, 1.08),
-      hip: 26 * clamp(edit.waist, 0.92, 1.08),
-      waist: 22 * clamp(edit.waist, 0.92, 1.08),
-      skinId: edit.skin,
+  const BODIES = [
+    { id: "slim", es: "Delgado", en: "Slim" },
+    { id: "average", es: "Medio", en: "Average" },
+    { id: "broad", es: "Ancho", en: "Broad" },
+  ];
+  const STAGE_BULK = { 1: 0.94, 2: 0.98, 3: 1.03, 4: 1.08, 5: 1.13, 6: 1.18, 7: 1.24 };
+  const TYPE_MUL = {
+    slim: { sh: 0.78, chest: 0.74, waist: 0.7, arm: 0.68, leg: 0.82 },
+    average: { sh: 1, chest: 0.96, waist: 0.82, arm: 1, leg: 1 },
+    broad: { sh: 1.32, chest: 1.24, waist: 0.96, arm: 1.42, leg: 1.16 },
+  };
+  const stageViews = new Map();
+  let stageSeq = 0;
+  const stageQueue = [];
+  let stageScheduled = false;
+  let stageLoop = 0;
+
+  let toonMap = null;
+  function gradientMap() {
+    if (toonMap) return toonMap;
+    const c = document.createElement("canvas");
+    c.width = 4;
+    c.height = 1;
+    const g = c.getContext("2d");
+    ["#4a4a4a", "#7a7a7a", "#bdbdbd", "#ffffff"].forEach((col, i) => {
+      g.fillStyle = col;
+      g.fillRect(i, 0, 1, 1);
+    });
+    toonMap = new THREE.CanvasTexture(c);
+    toonMap.magFilter = THREE.NearestFilter;
+    toonMap.minFilter = THREE.NearestFilter;
+    toonMap.generateMipmaps = false;
+    if (THREE.LinearSRGBColorSpace) toonMap.colorSpace = THREE.LinearSRGBColorSpace;
+    return toonMap;
+  }
+  function stdMat(color, rough, metal, em, emI) {
+    return new THREE.MeshToonMaterial({
+      color: new THREE.Color(color),
+      gradientMap: gradientMap(),
+      emissive: new THREE.Color(em || "#000000"),
+      emissiveIntensity: emI || 0,
+    });
+  }
+  function disposeTree(obj) {
+    const seenG = new Set();
+    const seenM = new Set();
+    obj.traverse((o) => {
+      if (o.geometry && !seenG.has(o.geometry)) { seenG.add(o.geometry); o.geometry.dispose(); }
+      if (!o.material) return;
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      mats.forEach((m) => {
+        if (seenM.has(m)) return;
+        seenM.add(m);
+        if (m.map) m.map.dispose();
+        m.dispose();
+      });
+    });
+  }
+  function segFor(w) { return w < 120 ? 10 : 18; }
+  function capsule(r, len, material, seg) {
+    return new THREE.Mesh(new THREE.CapsuleGeometry(r, Math.max(0.02, len), 5, seg), material);
+  }
+  function backdrop(hex, glow) {
+    const c = document.createElement("canvas");
+    c.width = 256;
+    c.height = 320;
+    const g = c.getContext("2d");
+    const grd = g.createRadialGradient(128, 100, 12, 128, 170, 220);
+    grd.addColorStop(0, glow);
+    grd.addColorStop(0.38, hex);
+    grd.addColorStop(1, "#07080d");
+    g.fillStyle = grd;
+    g.fillRect(0, 0, 256, 320);
+    const tex = new THREE.CanvasTexture(c);
+    if (THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 5.4), new THREE.MeshBasicMaterial({ map: tex }));
+    mesh.position.set(0, 1.05, -1.2);
+    return mesh;
+  }
+  function buildPerson(stage, edit, width) {
+    const seg = segFor(width);
+    const bulk = STAGE_BULK[stage] || 1;
+    const mul = TYPE_MUL[edit.body] || TYPE_MUL.average;
+    const sh = bulk * mul.sh;
+    const chestK = bulk * mul.chest;
+    const waistK = bulk * mul.waist;
+    const armK = bulk * mul.arm;
+    const legK = bulk * mul.leg;
+    const tall = 1 + (stage - 1) * 0.02;
+    const skinHex = pick(SKINS, edit.skin).c;
+    const hairHex = pick(HAIR_COLORS, edit.hairColor).c;
+    const eyeHex = pick(EYE_COLORS, edit.eyeColor).c;
+    const auraHex = pick(AURAS, edit.aura).c;
+    const auraI = AURA_I[stage] || 0;
+    const skin = stdMat(skinHex);
+    const skinShade = stdMat(shade(skinHex, 0.8));
+    const root = new THREE.Group();
+    const rig = new THREE.Group();
+    root.add(rig);
+    const outfits = {
+      1: { cloth: "#8e97a8", dark: "#687284", pant: "#3a4660", shoe: "#f5f7fb", em: "#000000", emI: 0 },
+      2: { cloth: "#1c2230", dark: "#12151c", pant: "#161a24", shoe: "#3a2c22", em: "#000000", emI: 0 },
+      3: { cloth: "#161b26", dark: "#10141c", pant: "#12161e", shoe: "#12161e", em: "#38bdf8", emI: 0.18 },
+      4: { cloth: "#2a3142", dark: "#1a1e28", pant: "#1c212c", shoe: "#2a241c", em: "#c5d0e0", emI: 0.06 },
+      5: { cloth: "#172233", dark: "#101828", pant: "#121820", shoe: "#101828", em: "#38bdf8", emI: 0.22 },
+      6: { cloth: "#2c384e", dark: "#1a2436", pant: "#1a2434", shoe: "#161c28", em: "#7dd3fc", emI: 0.28 },
+      7: { cloth: "#321848", dark: "#1a0e28", pant: "#1c1028", shoe: "#140c1c", em: "#d8b4fe", emI: 0.34 },
     };
-    const ink = "#141820", line = "#2c3448";
-    const jeans = "#3d4a63", boot = "#2a241c";
-    const legL = `M86 ${g.hipY} L78 ${g.footY - 8} L98 ${g.footY - 8} L96 ${g.hipY} Z`;
-    const legR = `M104 ${g.hipY} L102 ${g.footY - 8} L122 ${g.footY - 8} L114 ${g.hipY} Z`;
-    const torso = `M68 92 C64 110 74 140 80 ${g.hipY} L120 ${g.hipY} C126 140 136 110 132 92 C120 84 80 84 68 92 Z`;
-    const armL = `M66 96 C52 108 46 132 50 150 L62 152 C64 132 70 112 78 100 Z`;
-    const armR = `M134 96 C148 108 154 132 150 150 L138 152 C136 132 130 112 122 100 Z`;
-    const shoe = (x, fill, stroke) => `<path d="M${x} ${g.footY - 10} L${x - 8} ${g.footY} L${x + 16} ${g.footY} L${x + 10} ${g.footY - 12} Z" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
-    let back = "", legs = "", body = "", arms = "", over = "";
-    if (stage === 1) {
-      back = `<path d="M78 62 C70 36 100 28 122 40 C130 52 128 70 120 78 L100 84 L80 76 Z" fill="#7d8799" stroke="#5c6678" stroke-width="1.3"/>`;
-      legs = `<path d="${legL}" fill="${jeans}" stroke="#2c384c" stroke-width="1.2"/><path d="${legR}" fill="#364256" stroke="#2c384c" stroke-width="1.2"/>`;
-      body = `<path d="${torso}" fill="#8b93a3" stroke="#5c6578" stroke-width="1.3"/>`;
-      arms = `<path d="${armL}" fill="#8b93a3" stroke="#5c6578" stroke-width="1.2"/><path d="${armR}" fill="#7e8798" stroke="#5c6578" stroke-width="1.2"/>`;
-      over = `<path d="M88 118 h24 v16 h-24 Z" fill="#7a8496" stroke="#5c6578" stroke-width="1"/>`
-        + `<path d="M48 146 q8 4 14 0 l1 8 q-10 4 -16 0 Z" fill="#efe6d6" stroke="#d5ccbc" stroke-width="1"/>`
-        + shoe(78, "#f4f6fb", "#c5ccd8") + shoe(108, "#e7ebf3", "#c5ccd8");
-    } else if (stage === 2) {
-      legs = `<path d="${legL}" fill="${ink}" stroke="${line}" stroke-width="1.2"/><path d="${legR}" fill="#10141c" stroke="${line}" stroke-width="1.2"/>`;
-      body = `<path d="${torso}" fill="#1c2230" stroke="#3a4258" stroke-width="1.3"/>`;
-      arms = `<path d="${armL}" fill="${skin}" stroke="${shade(skin, 0.75)}" stroke-width="1.2"/><path d="${armR}" fill="${skin}" stroke="${shade(skin, 0.75)}" stroke-width="1.2"/>`;
-      over = shoe(78, boot, "#1a140e") + shoe(108, "#241c16", "#1a140e");
-    } else if (stage === 3) {
-      legs = `<path d="${legL}" fill="${ink}" stroke="#16324a" stroke-width="1.2"/><path d="${legR}" fill="#10141c" stroke="#16324a" stroke-width="1.2"/>`
-        + `<path d="M84 ${g.hipY + 6} L80 ${g.footY - 16}" stroke="#38bdf8" stroke-width="2.4" fill="none"/>`
-        + `<path d="M116 ${g.hipY + 6} L120 ${g.footY - 16}" stroke="#38bdf8" stroke-width="2.4" fill="none"/>`;
-      body = `<path d="${torso}" fill="#10141c" stroke="#38bdf8" stroke-width="1.5"/>`;
-      arms = `<path d="${armL}" fill="#10141c" stroke="#38bdf8" stroke-width="1.3"/><path d="${armR}" fill="#10141c" stroke="#38bdf8" stroke-width="1.3"/>`;
-      over = shoe(78, "#10141c", "#38bdf8") + shoe(108, "#10141c", "#38bdf8");
-    } else if (stage === 4) {
-      legs = `<path d="${legL}" fill="#1a1e28" stroke="#3d465c" stroke-width="1.3"/><path d="${legR}" fill="#161a22" stroke="#3d465c" stroke-width="1.3"/>`;
-      body = `<path d="${torso}" fill="${ink}" stroke="#3d465c" stroke-width="1.2"/>`
-        + `<path d="M72 96 h56 l-6 46 h-44 Z" fill="#2c3548" stroke="#8b95ad" stroke-width="1.3"/>`;
-      arms = `<path d="${armL}" fill="#1a1e28" stroke="#3d465c" stroke-width="1.3"/><path d="${armR}" fill="#1a1e28" stroke="#3d465c" stroke-width="1.3"/>`;
-      over = `<path d="M74 188 h22 v12 h-22 Z" fill="#3d465c" stroke="#8b95ad" stroke-width="1"/>`
-        + `<path d="M104 188 h22 v12 h-22 Z" fill="#3d465c" stroke="#8b95ad" stroke-width="1"/>`
-        + `<path d="M92 100 L74 150 M108 100 L126 150" stroke="#8b95ad" stroke-width="1.5" fill="none"/>`
-        + shoe(78, boot, "#8b95ad") + shoe(108, boot, "#8b95ad");
-    } else if (stage === 5) {
-      back = `<path d="M58 96 C40 140 48 210 78 228 L100 236 L122 228 C152 210 160 140 142 96 Z" fill="#0e1624" stroke="#38bdf8" stroke-width="1.4"/>`;
-      legs = `<path d="${legL}" fill="${ink}" stroke="#1e3a5f" stroke-width="1.2"/><path d="${legR}" fill="#10141c" stroke="#1e3a5f" stroke-width="1.2"/>`;
-      body = `<path d="${torso}" fill="#101828" stroke="#38bdf8" stroke-width="1.4"/>`;
-      arms = `<path d="${armL}" fill="#101828" stroke="#38bdf8" stroke-width="1.3"/><path d="${armR}" fill="#101828" stroke="#38bdf8" stroke-width="1.3"/>`;
-      over = shoe(78, "#0e1624", "#38bdf8") + shoe(108, "#0e1624", "#38bdf8");
-    } else if (stage === 6) {
-      back = `<path d="M54 96 C34 150 44 214 76 232 L100 240 L124 232 C156 214 166 150 146 96 Z" fill="#121826" stroke="#7dd3fc" stroke-width="1.5"/>`;
-      legs = `<path d="${legL}" fill="#1a2233" stroke="#8b95ad" stroke-width="1.3"/><path d="${legR}" fill="#161c2c" stroke="#8b95ad" stroke-width="1.3"/>`;
-      body = `<path d="${torso}" fill="#121826" stroke="#7dd3fc" stroke-width="1.4"/>`
-        + `<path d="M78 100 h44 l-4 40 h-36 Z" fill="#2a3548" stroke="#c5d0e0" stroke-width="1.3"/>`;
-      arms = `<path d="${armL}" fill="#243044" stroke="#8b95ad" stroke-width="1.4"/><path d="${armR}" fill="#243044" stroke="#8b95ad" stroke-width="1.4"/>`;
-      over = `<ellipse cx="64" cy="98" rx="14" ry="9" fill="#3a465c" stroke="#7dd3fc" stroke-width="1.3"/>`
-        + `<ellipse cx="136" cy="98" rx="14" ry="9" fill="#3a465c" stroke="#7dd3fc" stroke-width="1.3"/>`
-        + `<path d="M70 228 q12 -26 10 2 q8 -18 4 4" fill="#38bdf8" opacity=".8"/>`
-        + `<path d="M112 226 q12 -28 10 2 q8 -16 4 4" fill="#7dd3fc" opacity=".75"/>`
-        + shoe(78, "#1a2233", "#7dd3fc") + shoe(108, "#1a2233", "#7dd3fc");
-    } else {
-      back = `<path d="M48 100 C28 160 36 230 70 248 L100 256 L130 248 C164 230 172 160 152 100 Z" fill="#14081c" stroke="#7c3aed" stroke-width="1.5"/>`;
-      legs = `<path d="${legL}" fill="#1a1024" stroke="#a855f7" stroke-width="1.3"/><path d="${legR}" fill="#140c1e" stroke="#a855f7" stroke-width="1.3"/>`;
-      body = `<path d="${torso}" fill="#120816" stroke="#a855f7" stroke-width="1.6"/>`
-        + `<path d="M76 98 h48 l-6 46 h-36 Z" fill="#241433" stroke="#c4b5fd" stroke-width="1.3"/>`;
-      arms = `<path d="${armL}" fill="#1a1028" stroke="#a855f7" stroke-width="1.5"/><path d="${armR}" fill="#1a1028" stroke="#a855f7" stroke-width="1.5"/>`;
-      over = `<ellipse cx="60" cy="96" rx="16" ry="10" fill="#2a1840" stroke="#c4b5fd" stroke-width="1.4"/>`
-        + `<ellipse cx="140" cy="96" rx="16" ry="10" fill="#2a1840" stroke="#c4b5fd" stroke-width="1.4"/>`
-        + `<path d="M86 92 L78 70 L100 86 L122 70 L114 92 Z" fill="#1a1028" stroke="#a855f7" stroke-width="1.3"/>`
-        + shoe(78, "#120816", "#a855f7") + shoe(108, "#120816", "#a855f7");
+    const o = outfits[stage];
+    const cloth = stdMat(o.cloth, 0, 0, o.em, o.emI);
+    const dark = stdMat(o.dark, 0, 0, o.em, o.emI * 0.4);
+    const pant = stdMat(o.pant, 0, 0, o.em, o.emI * 0.12);
+    const shoeM = stdMat(o.shoe, 0, 0, o.em, o.emI * 0.08);
+    const bareArms = stage === 2;
+    const sleeve = bareArms ? skin : cloth;
+    const glove = stage <= 2 ? skin : stdMat(stage >= 6 ? o.dark : "#2a3144", 0, 0, o.em, o.emI * 0.15);
+    const inkMat = new THREE.MeshBasicMaterial({ color: 0x12151e, side: THREE.BackSide });
+    const mark = (mesh) => { mesh.userData.ink = true; return mesh; };
+
+    const torso = mark(new THREE.Mesh(new THREE.LatheGeometry([
+      new THREE.Vector2(0.115 * waistK, 0),
+      new THREE.Vector2(0.13 * waistK, 0.07),
+      new THREE.Vector2(0.09 * waistK, 0.18),
+      new THREE.Vector2(0.145 * chestK, 0.32),
+      new THREE.Vector2(0.16 * sh, 0.43),
+      new THREE.Vector2(0.075, 0.52),
+    ], Math.max(14, seg)), cloth));
+    torso.scale.set(1, tall, 0.7);
+    torso.position.y = 0.9;
+    rig.add(torso);
+
+    function makeLeg(side) {
+      const g = new THREE.Group();
+      g.position.set(side * 0.085 * Math.max(waistK, 0.75), 0.92, 0);
+      const thigh = mark(capsule(0.07 * legK, 0.26 * tall, pant, seg));
+      thigh.position.y = -0.2 * tall;
+      const calf = mark(capsule(0.05 * legK, 0.22 * tall, pant, seg));
+      calf.position.y = -0.5 * tall;
+      const foot = mark(new THREE.Mesh(new THREE.BoxGeometry(0.1 * legK, 0.05, 0.2), shoeM));
+      foot.position.set(0, -0.68 * tall, 0.035);
+      g.add(thigh, calf, foot);
+      if (stage === 4) {
+        const pad = mark(new THREE.Mesh(new THREE.BoxGeometry(0.09 * legK, 0.045, 0.05), stdMat("#5c677c", 0, 0, "#d5deea", 0.12)));
+        pad.position.set(0, -0.32 * tall, 0.055);
+        g.add(pad);
+      }
+      if (stage === 3) {
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.48 * tall, 0.012), stdMat("#7dd3fc", 0, 0, "#7dd3fc", 0.55));
+        stripe.position.set(side * -0.015, -0.34 * tall, 0.06);
+        g.add(stripe);
+      }
+      return g;
     }
-    const neck = `<path d="M92 74 L108 74 L106 90 L94 90 Z" fill="${shade(skin, 0.9)}"/>`;
-    const head = `<ellipse cx="100" cy="${g.headCy}" rx="${g.head * 0.82}" ry="${g.head}" fill="${skin}" stroke="${shade(skin, 0.75)}" stroke-width="1.4"/>`;
-    const base = `<path d="M84 96 C80 112 86 140 90 156 L110 156 C114 140 120 112 116 96 Z" fill="#241833" stroke="#3a2458" stroke-width="1"/>`
-      + `<path d="M88 152 L80 176 L98 170 L102 170 L120 176 L112 152 Z" fill="#1a1024" stroke="#3a2458" stroke-width="1"/>`;
-    const svg = `<svg viewBox="${bust ? "36 18 128 150" : "0 0 200 280"}" width="${size}" height="${bust ? size : Math.round(size * 1.4)}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${band(stage)[lang()]}">
-      ${background(stage, edit, auraC)}
-      <g transform="translate(100,148) scale(${sc}) translate(-100,-148)">
-        ${aura(stage, g, auraC)}
-        ${back}
-        ${base}
-        ${legs}
-        ${body}
-        ${arms}
-        ${neck}
-        ${head}
-        ${hair(g, edit.hair, hairC)}
-        ${face(g, edit, skin)}
-        ${over}
-      </g>
-    </svg>`;
-    return `<div class="sb-char">${svg}</div>`;
+    rig.add(makeLeg(-1), makeLeg(1));
+
+    const shoulderY = 0.9 + 0.42 * tall;
+    function makeArm(side) {
+      const g = new THREE.Group();
+      g.position.set(side * (0.15 * sh + 0.02), shoulderY, 0);
+      g.rotation.z = side * -0.22;
+      const upper = mark(capsule(0.046 * armK, 0.22 * tall, sleeve, seg));
+      upper.position.y = -0.16 * tall;
+      const fore = mark(capsule(0.036 * armK, 0.2 * tall, sleeve, seg));
+      fore.position.y = -0.4 * tall;
+      const hand = mark(new THREE.Mesh(new THREE.SphereGeometry(0.038 * Math.max(armK, 0.75), seg, seg), glove));
+      hand.scale.set(0.85, 1.15, 0.7);
+      hand.position.y = -0.56 * tall;
+      g.add(upper, fore, hand);
+      if (stage === 1 && side < 0) {
+        const band = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.022, 0.016), stdMat("#f3ecdf"));
+        band.position.set(0, -0.32 * tall, 0.03);
+        g.add(band);
+      }
+      return g;
+    }
+    const armL = makeArm(-1);
+    const armR = makeArm(1);
+    rig.add(armL, armR);
+
+    const neck = mark(new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.048, 0.08 * tall, seg), skinShade));
+    neck.position.y = 0.9 + 0.54 * tall;
+    const head = new THREE.Group();
+    const headR = 0.122;
+    head.position.y = 0.9 + 0.7 * tall;
+    const skull = new THREE.Mesh(new THREE.SphereGeometry(headR, seg, seg), skin);
+    skull.scale.set(0.92, 1.08, 0.9);
+    head.add(skull);
+    [-1, 1].forEach((side) => {
+      const ear = new THREE.Mesh(new THREE.SphereGeometry(headR * 0.16, 8, 8), skinShade);
+      ear.position.set(side * headR * 0.95, -0.01, 0);
+      head.add(ear);
+    });
+    const nose = new THREE.Mesh(new THREE.ConeGeometry(0.012, 0.028, 6), skinShade);
+    nose.rotation.x = Math.PI / 2;
+    nose.position.set(0, -0.012, headR + 0.012);
+    head.add(nose);
+
+    const eyeKind = pick(EYES, edit.eyes).id;
+    const eyeScale = Math.max(0.85, Math.min(1.2, Number(edit.eyeScale) || 1));
+    const eyeShape = { almond: [1.05, 0.72], sharp: [1.2, 0.55], round: [0.95, 0.95], narrow: [1.15, 0.48] }[eyeKind] || [1.05, 0.72];
+    const lashMat = stdMat("#1a1c28");
+    function makeEye(side) {
+      const g = new THREE.Group();
+      g.position.set(side * 0.042, 0.016, headR * 0.9);
+      const flat = (color) => new THREE.MeshBasicMaterial({ color });
+      const white = new THREE.Mesh(new THREE.SphereGeometry(0.04 * eyeScale, 16, 12), flat("#f4f7fb"));
+      white.scale.set(eyeShape[0], eyeShape[1], 0.45);
+      const iris = new THREE.Mesh(new THREE.SphereGeometry(0.02 * eyeScale, 14, 10), flat(eyeHex));
+      iris.position.z = 0.012;
+      const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.008, 8, 8), flat("#12141c"));
+      pupil.position.z = 0.02;
+      const catchLight = new THREE.Mesh(new THREE.SphereGeometry(0.004, 6, 6), flat("#ffffff"));
+      catchLight.position.set(0.004, 0.004, 0.018);
+      const lash = new THREE.Mesh(new THREE.BoxGeometry(0.05 * eyeShape[0], 0.006, 0.006), lashMat);
+      lash.position.set(0, 0.016 * eyeShape[1], 0.006);
+      lash.rotation.z = side * -0.08;
+      g.add(white, iris, pupil, catchLight, lash);
+      return g;
+    }
+    head.add(makeEye(-1), makeEye(1));
+    [-1, 1].forEach((side) => {
+      const brow = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.006, 0.006), stdMat(hairHex));
+      brow.position.set(side * 0.042, 0.046, headR * 0.95);
+      brow.rotation.z = side * -0.22;
+      head.add(brow);
+    });
+    const smile = new THREE.Mesh(new THREE.TorusGeometry(0.016, 0.0026, 6, 10, Math.PI * 0.85), stdMat(shade(skinHex, 0.55)));
+    smile.rotation.x = Math.PI / 2.4;
+    smile.rotation.z = Math.PI;
+    smile.position.set(0, -headR * 0.48, headR * 0.92);
+    head.add(smile);
+    if (edit.face === "scar") {
+      const scar = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.04, 0.006), stdMat(shade(skinHex, 0.5)));
+      scar.position.set(0.035, 0.0, headR * 0.8);
+      scar.rotation.z = 0.4;
+      head.add(scar);
+    } else if (edit.face === "freckles") {
+      [[-0.028, -0.012], [-0.012, -0.022], [0.016, -0.01], [0.03, -0.02]].forEach(([x, y]) => {
+        const f = new THREE.Mesh(new THREE.SphereGeometry(0.0035, 6, 6), stdMat(shade(skinHex, 0.55)));
+        f.position.set(x, y, headR * 0.84);
+        head.add(f);
+      });
+    } else if (edit.face === "mark") {
+      const markGem = new THREE.Mesh(new THREE.OctahedronGeometry(0.01), stdMat(eyeHex, 0, 0, eyeHex, 0.5));
+      markGem.position.set(0, headR * 0.55, headR * 0.62);
+      head.add(markGem);
+    }
+
+    const hairMat = stdMat(hairHex, 0, 0, hairHex, 0.04);
+    const hairHi = stdMat(shade(hairHex, 1.35));
+    const cap = mark(new THREE.Mesh(new THREE.SphereGeometry(headR * 1.02, seg, seg), hairMat));
+    cap.scale.set(1.05, 0.55, 1.02);
+    cap.position.y = headR * 0.52;
+    head.add(cap);
+    const style = edit.hair || "messy";
+    if (style === "spike") {
+      for (let i = 0; i < 5; i++) {
+        const spike = mark(new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.11, 6), i % 2 ? hairHi : hairMat));
+        spike.position.set((i - 2) * 0.028, headR * 0.95, 0.01);
+        spike.rotation.z = (i - 2) * 0.2;
+        head.add(spike);
+      }
+    } else if (style === "messy") {
+      [[-0.04, 0.1, -0.2], [0.0, 0.12, 0], [0.042, 0.08, 0.25]].forEach(([x, y, rot], i) => {
+        const tuft = mark(new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.08, 6), i === 1 ? hairHi : hairMat));
+        tuft.position.set(x, headR * 0.7 + y, 0.01);
+        tuft.rotation.z = rot;
+        head.add(tuft);
+      });
+    } else if (style === "flow" || style === "long" || style === "tied") {
+      const len = style === "long" ? 0.36 : 0.18;
+      const sides = style === "tied" ? [-1] : [-1, 1];
+      sides.forEach((side) => {
+        const lock = mark(capsule(0.026, len, hairMat, Math.min(seg, 12)));
+        lock.position.set(side * headR * 0.9, -len * 0.15, -0.02);
+        head.add(lock);
+      });
+      if (style === "tied") {
+        const bun = mark(new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 10), hairMat));
+        bun.position.set(0, headR * 1.0, -0.02);
+        head.add(bun);
+      }
+    }
+    const bang = mark(new THREE.Mesh(new THREE.SphereGeometry(headR * 0.42, 10, 8), hairMat));
+    bang.scale.set(1.7, 0.38, 0.45);
+    bang.position.set(0, headR * 0.58, headR * 0.42);
+    head.add(bang);
+    rig.add(neck, head);
+
+    if (stage === 1) {
+      const hood = mark(new THREE.Mesh(new THREE.SphereGeometry(0.105, seg, seg), dark));
+      hood.scale.set(1.35, 1.05, 0.55);
+      hood.position.set(0, head.position.y + 0.02, -0.07);
+      const pocket = mark(new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.055, 0.015), dark));
+      pocket.position.set(0, 1.16, 0.1 * chestK);
+      rig.add(hood, pocket);
+    }
+    if (stage === 4) {
+      const vest = mark(new THREE.Mesh(new THREE.BoxGeometry(0.2 * sh, 0.18 * tall, 0.035), stdMat("#3a4458", 0, 0, "#d5deea", 0.08)));
+      vest.position.set(0, 1.2, 0.1);
+      rig.add(vest);
+      [-1, 1].forEach((side) => {
+        const strap = mark(new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.2 * tall, 0.012), stdMat("#e6edf5")));
+        strap.position.set(side * 0.05 * sh, 1.22, 0.115);
+        rig.add(strap);
+      });
+    }
+    if (stage >= 5) {
+      const capeMat = stdMat(stage === 7 ? "#1a0c24" : "#121a2a", 0, 0, o.em, stage === 7 ? 0.2 : 0.1);
+      capeMat.side = THREE.DoubleSide;
+      const back = mark(new THREE.Mesh(new THREE.PlaneGeometry(0.55 * sh, 1.05 * tall), capeMat));
+      back.position.set(0, 1.0, -0.16);
+      rig.add(back);
+    }
+    if (stage >= 6) {
+      const plate = mark(new THREE.Mesh(
+        new THREE.BoxGeometry(0.22 * sh, 0.16 * tall, 0.04),
+        stdMat(stage === 7 ? "#4a2870" : "#4e5e78", 0, 0, o.em, 0.25)
+      ));
+      plate.position.set(0, 1.24, 0.11);
+      rig.add(plate);
+      [-1, 1].forEach((side) => {
+        const paul = mark(new THREE.Mesh(new THREE.SphereGeometry(0.07 * armK, seg, seg), stdMat(stage === 7 ? "#4a2870" : "#4e5e78", 0, 0, o.em, 0.22)));
+        paul.scale.set(1.35, 0.55, 0.9);
+        paul.position.set(side * (0.15 * sh + 0.02), shoulderY + 0.02, 0);
+        rig.add(paul);
+      });
+    }
+    if (stage === 7) {
+      [-1, 1].forEach((side) => {
+        const col = mark(new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.08, 0.03), stdMat("#2a143c", 0, 0, "#e9d5ff", 0.3)));
+        col.position.set(side * 0.055, neck.position.y + 0.02, 0.02);
+        rig.add(col);
+      });
+    }
+
+    const inkTargets = [];
+    rig.traverse((node) => { if (node.isMesh && node.userData.ink) inkTargets.push(node); });
+    inkTargets.forEach((mesh) => {
+      const shell = new THREE.Mesh(mesh.geometry, inkMat);
+      shell.position.copy(mesh.position);
+      shell.quaternion.copy(mesh.quaternion);
+      shell.scale.copy(mesh.scale).multiplyScalar(1.045);
+      mesh.parent.add(shell);
+    });
+
+    const flames = [];
+    const bolts = [];
+    if (stage >= 6) {
+      [[-0.12, 0.02], [0.04, 0.06], [0.16, 0]].forEach(([x, z]) => {
+        const flame = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.18, 8), new THREE.MeshBasicMaterial({
+          color: stage === 7 ? "#e9d5ff" : "#bae6fd", transparent: true, opacity: 0.85,
+        }));
+        flame.position.set(x, 0.12, z);
+        flames.push(flame);
+        rig.add(flame);
+      });
+    }
+    if (stage >= 7) {
+      [[-0.42, 1.2, 0.4], [0.46, 1.35, -0.4], [-0.3, 0.55, 0.3]].forEach(([x, y, rot]) => {
+        const bolt = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.2, 0.01), new THREE.MeshBasicMaterial({ color: "#f3e8ff" }));
+        bolt.position.set(x, y, 0.1);
+        bolt.rotation.z = rot;
+        bolts.push(bolt);
+        rig.add(bolt);
+      });
+    }
+
+    const before = new THREE.Box3().setFromObject(rig);
+    rig.position.y = -before.min.y;
+    flames.forEach((flame) => { flame.position.y = before.min.y + 0.16; });
+
+    let auraLight = null;
+    let auraBase = 0;
+    if (auraI > 0) {
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.42 + auraI * 0.18, 0.01, 8, 40),
+        new THREE.MeshBasicMaterial({ color: auraHex, transparent: true, opacity: 0.35 + auraI * 0.4 })
+      );
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = 0.02;
+      root.add(ring);
+      auraLight = new THREE.PointLight(auraHex, 0.35 + auraI * 1.1, 3);
+      auraLight.position.set(0, 1.05, 0.5);
+      root.add(auraLight);
+      auraBase = auraLight.intensity;
+    }
+    return { group: root, armL, armR, head, auraLight, auraBase, flames, bolts };
+  }
+
+
+  function dropView(view) {
+    if (view.person) disposeTree(view.person);
+    if (view.back) disposeTree(view.back);
+    view.renderer.dispose();
+    view.renderer.forceContextLoss();
+    stageViews.delete(view.el);
+  }
+  function frameCamera(view, bust) {
+    if (bust) {
+      view.camera.position.set(0.42, 1.55, 1.25);
+      view.camera.lookAt(0, 1.42, 0);
+    } else {
+      view.camera.position.set(0.2, 0.95, 3.45);
+      view.camera.lookAt(0, 0.88, 0);
+    }
+  }
+  function ensureLoop() {
+    if (stageLoop) return;
+    const tick = (now) => {
+      stageLoop = requestAnimationFrame(tick);
+      const t = now * 0.001;
+      stageViews.forEach((view) => {
+        if (!view.el.isConnected) { dropView(view); return; }
+        if (view.el.offsetParent === null) return;
+        const sway = Math.sin(t * 0.75 + view.phase) * 0.12;
+        view.person.rotation.y = view.yaw + sway;
+        view.person.position.y = Math.sin(t * 1.45 + view.phase) * 0.012;
+        if (view.armL) view.armL.rotation.z = view.restL + Math.sin(t * 1.15 + view.phase) * 0.05;
+        if (view.armR) view.armR.rotation.z = view.restR - Math.sin(t * 1.15 + view.phase) * 0.05;
+        if (view.head) view.head.rotation.x = Math.sin(t * 0.9 + view.phase) * 0.04;
+        if (view.auraLight) view.auraLight.intensity = view.auraBase * (0.82 + Math.sin(t * 3.2) * 0.18);
+        view.flames.forEach((flame, i) => {
+          const p = 0.75 + Math.sin(t * 7 + i) * 0.28;
+          flame.scale.set(1, p, 1);
+        });
+        view.bolts.forEach((bolt, i) => { bolt.visible = Math.sin(t * 18 + i * 1.7) > 0.15; });
+        view.renderer.render(view.scene, view.camera);
+      });
+    };
+    stageLoop = requestAnimationFrame(tick);
+  }
+  function attachStage(el, job) {
+    if (typeof THREE === "undefined") {
+      el.textContent = "3D";
+      return;
+    }
+    stageViews.forEach((view) => { if (!view.el.isConnected) dropView(view); });
+    const w = el.clientWidth || job.size;
+    const h = el.clientHeight || (job.bust ? job.size : Math.round(job.size * 1.4));
+    const renderer = new THREE.WebGLRenderer({ antialias: w >= 120, alpha: false, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, w >= 160 ? 2 : 1));
+    renderer.setSize(w, h, false);
+    if (THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.NoToneMapping;
+    renderer.toneMappingExposure = 1;
+    el.innerHTML = "";
+    el.appendChild(renderer.domElement);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(30, w / Math.max(1, h), 0.1, 20);
+    const colors = BGS[job.stage] || BGS[1];
+    const bg = colors[job.edit.bg] || colors[0];
+    const auraC = pick(AURAS, job.edit.aura).c;
+    const glow = (AURA_I[job.stage] || 0) > 0 ? auraC : "#94a3b8";
+    scene.add(backdrop(bg, glow));
+    scene.add(new THREE.HemisphereLight(0xe7f6ff, 0x1a2438, 0.42));
+    const key = new THREE.DirectionalLight(0xfff7ee, 1.25);
+    key.position.set(0.7, 2.4, 2.6);
+    scene.add(key);
+    const fill = new THREE.DirectionalLight(0x9ecbff, 0.22);
+    fill.position.set(-2.1, 1.4, 1.2);
+    scene.add(fill);
+    const rim = new THREE.DirectionalLight(glow, 0.35 + (AURA_I[job.stage] || 0) * 0.8);
+    rim.position.set(-1.2, 2.2, -1.6);
+    scene.add(rim);
+    const ground = new THREE.Mesh(
+      new THREE.CircleGeometry(0.72, 32),
+      new THREE.MeshBasicMaterial({ color: 0x05060a, transparent: true, opacity: 0.55 })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = 0.004;
+    scene.add(ground);
+    const built = buildPerson(job.stage, job.edit, w);
+    scene.add(built.group);
+    const view = {
+      el, renderer, scene, camera, person: built.group, back: null,
+      armL: built.armL, armR: built.armR, head: built.head,
+      restL: built.armL.rotation.z, restR: built.armR.rotation.z,
+      auraLight: built.auraLight, auraBase: built.auraBase,
+      flames: built.flames, bolts: built.bolts,
+      yaw: 0, phase: Math.random() * 6,
+    };
+    const plate = scene.children.find((c) => c.geometry && c.geometry.type === "PlaneGeometry");
+    view.back = plate || null;
+    frameCamera(view, job.bust);
+    stageViews.set(el, view);
+    let drag = null;
+    renderer.domElement.addEventListener("pointerdown", (e) => {
+      drag = { x: e.clientX, yaw: view.yaw };
+      renderer.domElement.setPointerCapture(e.pointerId);
+    });
+    renderer.domElement.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      view.yaw = drag.yaw + (e.clientX - drag.x) * 0.012;
+    });
+    renderer.domElement.addEventListener("pointerup", () => { drag = null; });
+    renderer.domElement.addEventListener("pointercancel", () => { drag = null; });
+    ensureLoop();
+    renderer.render(scene, camera);
+  }
+  function renderFigure(stage, edit, size, bust) {
+    const token = "sb3d" + (++stageSeq);
+    stageQueue.push({ token, stage, edit: Object.assign({}, edit), size, bust: !!bust });
+    if (!stageScheduled) {
+      stageScheduled = true;
+      queueMicrotask(() => {
+        stageScheduled = false;
+        const batch = stageQueue.splice(0);
+        batch.forEach((job) => {
+          const el = document.querySelector('[data-sb3d="' + job.token + '"]');
+          if (el) attachStage(el, job);
+        });
+      });
+    }
+    const h = bust ? size : Math.round(size * 1.4);
+    const label = band(stage)[lang()];
+    return `<div class="sb-char sb-3d" data-sb3d="${token}" style="width:${size}px;height:${h}px" role="img" aria-label="${label}"></div>`;
   }
 
   function renderWorn(size) {
@@ -15353,7 +17467,7 @@ const StageAvatar = (function () {
   }
   return {
     BANDS, SKINS, HAIRS, HAIR_COLORS, EYES, EYE_COLORS, AURAS, FACES, AURA_I,
-    ensure, editFor, unlockedId, band, renderFigure, renderWorn, lang, pick,
+    ensure, editFor, unlockedId, band, renderFigure, renderWorn, lang, pick, BODIES,
   };
 })();
 
@@ -15367,11 +17481,11 @@ const StageBuilderUI = (function () {
       wear: "Wear this stage",
       wearing: "Wearing this stage",
       locked: "Opens at level {n}. You can look. You cannot wear it or edit it yet.",
-      open: "Clothes stay with this stage. You can change colors, the face, the eyes, and the size of each part, inside this stage’s limits.",
+      open: "Clothes and the base physique stay with this stage. Pick a body type, then change the face, hair, skin, eyes, and colors inside this stage. Drag the figure to turn it.",
+      body: "Body",
       reset: "Reset this stage",
       skin: "Skin", hair: "Hair", hairColor: "Hair color", eyes: "Eyes", eyeColor: "Eye color",
-      eyeScale: "Eye size", face: "Face", head: "Head", shoulders: "Shoulders", chest: "Chest",
-      waist: "Waist", arms: "Arms", legs: "Legs", aura: "Aura", bg: "Background",
+      eyeScale: "Eye size", face: "Face", aura: "Aura", bg: "Background",
       auraQuiet: "This stage has no aura.",
       bgNames: ["One", "Two", "Three"],
     } : {
@@ -15379,11 +17493,11 @@ const StageBuilderUI = (function () {
       wear: "Llevar esta etapa",
       wearing: "Llevas esta etapa",
       locked: "Se abre en el nivel {n}. Puedes mirarla. Todavía no puedes llevarla ni editarla.",
-      open: "La ropa es de esta etapa. Puedes cambiar colores, el rostro, los ojos y el tamaño de cada parte, dentro del límite de la etapa.",
+      open: "La ropa y el físico base son de esta etapa. Elige un tipo de cuerpo, y cambia el rostro, el pelo, la piel, los ojos y los colores dentro de esta etapa. Arrastra la figura para girarla.",
+      body: "Cuerpo",
       reset: "Restablecer esta etapa",
       skin: "Piel", hair: "Cabello", hairColor: "Color de pelo", eyes: "Ojos", eyeColor: "Color de ojos",
-      eyeScale: "Tamaño de ojos", face: "Rostro", head: "Cabeza", shoulders: "Hombros", chest: "Pecho",
-      waist: "Cintura", arms: "Brazos", legs: "Piernas", aura: "Aura", bg: "Fondo",
+      eyeScale: "Tamaño de ojos", face: "Rostro", aura: "Aura", bg: "Fondo",
       auraQuiet: "Esta etapa no tiene aura.",
       bgNames: ["Uno", "Dos", "Tres"],
     };
@@ -15496,12 +17610,7 @@ const StageBuilderUI = (function () {
     addSwatch(copy.eyeColor, StageAvatar.EYE_COLORS, "eyeColor");
     addRange(copy.eyeScale, "eyeScale", 85, 120);
     addOpts(copy.face, StageAvatar.FACES, "face");
-    addRange(copy.head, "head", 94, 106);
-    addRange(copy.shoulders, "shoulders", 92, 108);
-    addRange(copy.chest, "chest", 92, 108);
-    addRange(copy.waist, "waist", 92, 108);
-    addRange(copy.arms, "arms", 92, 108);
-    addRange(copy.legs, "legs", 92, 108);
+    addOpts(copy.body, StageAvatar.BODIES, "body");
     if ((StageAvatar.AURA_I[stage] || 0) > 0) addSwatch(copy.aura, StageAvatar.AURAS, "aura");
     else {
       const note = document.createElement("div");
@@ -15908,6 +18017,7 @@ const ForgeUI = (function () {
   if (typeof setProgressView === "function") {
     const prev = setProgressView;
     setProgressView = function (view, rerender) {
+      if (view === "forge") view = "char";
       prev(view, rerender);
       const ALL = ["char", "patterns", "stats", "forge", "inventory", "evolution", "reviews"];
       document.querySelectorAll("#progress-tabs button").forEach(b =>
