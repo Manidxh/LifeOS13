@@ -18,4 +18,14 @@ the dashboard is the overview ONLY;
 
 AJUSTES in the top three dots in the header NOt in the bottom thre dots 
 - MODO LOCAL SIN SINCRONIAZAR
-- Export copia de seguridad ()    
+- Export copia de seguridad () 
+
+
+IMAGES 
+- PROFILE
+
+
+
+SHARING QUOTE
+
+PRELOADED AVATARS

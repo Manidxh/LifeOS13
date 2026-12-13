@@ -657,6 +657,36 @@
   }
   .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--accent); }
   .field textarea { resize: vertical; min-height: 70px; }
+  /* Form sheets: label sits inside the field, short controls hug their value */
+  .overlay .field { margin-bottom: 8px; }
+  .overlay .sheet h3 { margin-bottom: 10px; }
+  .overlay .field input,
+  .overlay .field textarea,
+  .overlay .field select { padding: 8px 10px; }
+  .overlay .field textarea { min-height: 52px; }
+  .overlay .field input::placeholder,
+  .overlay .field textarea::placeholder { color: var(--text-dim); opacity: 1; }
+  .field-inline {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .field-inline > label { margin: 0; flex: 0 0 auto; white-space: nowrap; }
+  .field-inline > .input-fit {
+    width: fit-content; max-width: 100%; flex: 0 0 auto;
+  }
+  .field-inline > input[type="date"].input-fit,
+  .field-inline > input[type="time"].input-fit { field-sizing: content; }
+  .field-inline > input[type="number"].input-fit { width: 5.5rem; }
+  .field-inline > input.input-emoji {
+    width: 3.6rem; text-align: center; padding-left: 6px; padding-right: 6px;
+  }
+  .field-inline > input[type="text"]:not(.input-fit) {
+    flex: 1 1 7rem; width: auto; min-width: 0;
+  }
+  .field-inline > .chips { flex: 1 1 auto; min-width: 0; }
+  .field-hint {
+    display: block; margin-top: 4px; color: var(--text-mute);
+    font-size: .74rem; line-height: 1.35;
+  }
   .seg { display: flex; gap: 6px; flex-wrap: wrap; }
   .seg button {
     flex: 1; min-width: 70px; padding: 9px; border-radius: var(--radius-sm);
@@ -664,12 +694,41 @@
     font-size: .84rem; font-weight: 600; transition: all .15s;
   }
   .seg button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  /* Entry types: equal columns (8 → 4×2) — quick-add + full-form switcher */
+  #qa-type, .entry-type-seg {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  #qa-type button, .entry-type-seg button {
+    flex: none;
+    min-width: 0;
+    width: 100%;
+    padding: 9px 4px;
+    font-size: .78rem;
+    text-align: center;
+  }
+  /* Compact type switcher (FAB only — secondary to the contextual form) */
+  .entry-type-switch { margin: 0 0 10px; }
+  .entry-type-switch .entry-type-seg { gap: 4px; }
+  .entry-type-switch .entry-type-seg button {
+    padding: 5px 2px;
+    font-size: .68rem;
+    font-weight: 600;
+    border-radius: 8px;
+    opacity: .85;
+  }
+  .entry-type-switch .entry-type-seg button.active { opacity: 1; }
+  @media (max-width: 380px) {
+    #qa-type, .entry-type-seg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   .chips { display: flex; gap: 6px; flex-wrap: wrap; }
   .chips button {
     padding: 7px 12px; border-radius: 99px; background: var(--bg-elev-2);
     border: 1px solid var(--border); color: var(--text-dim); font-size: .8rem; font-weight: 600;
   }
   .chips button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  #h-color button { width: 28px; height: 28px; padding: 0; flex: 0 0 28px; }
   /* Toggle switch */
   .toggle { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; }
   .toggle .lbl { font-size: .88rem; }
@@ -2863,6 +2922,54 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
     .forge-row { grid-template-columns: 84px 1fr; }
   }
 
+  /* --- Creador: siete etapas (reemplaza el diseñador SVG de La Forja) --- */
+  .sb-layout { display: flex; gap: 16px; align-items: flex-start; }
+  .sb-stage {
+    flex: 0 0 240px; width: 240px; height: 340px; position: relative;
+    border-radius: var(--radius-lg); overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--anime-blue) 28%, transparent);
+    box-shadow: inset 0 0 30px rgba(0,0,0,.45), 0 10px 28px rgba(0,0,0,.35);
+    background: #0c1018;
+  }
+  .sb-preview, .sb-preview .sb-char { width: 100%; height: 100%; }
+  .sb-preview svg { display: block; width: 100%; height: 100%; }
+  .sb-caption {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+    padding: 18px 10px 8px; text-align: center;
+    background: linear-gradient(180deg, transparent, rgba(6,8,14,.88));
+  }
+  .sb-name { font: 700 .82rem/1.2 var(--font-ui); color: var(--text); }
+  .sb-levels { font: 600 .68rem/1.3 var(--font-ui); color: var(--text-dim); }
+  .sb-controls { flex: 1; min-width: 0; }
+  .sb-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .sb-chip {
+    min-width: 36px; padding: 6px 8px; border-radius: 10px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-dim);
+    font: 700 .78rem/1 var(--font-ui);
+  }
+  .sb-chip.on { color: var(--text); border-color: var(--anime-blue); background: color-mix(in srgb, var(--anime-blue) 22%, var(--bg-elev)); }
+  .sb-chip.worn { box-shadow: inset 0 -2px 0 var(--anime-violet); }
+  .sb-chip.locked { opacity: .42; }
+  .sb-note { margin: 0 0 8px; font-size: .74rem; color: var(--text-dim); line-height: 1.45; }
+  .sb-row { display: grid; grid-template-columns: 96px 1fr; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px dashed color-mix(in srgb, var(--border) 55%, transparent); }
+  .sb-row > span { font: 600 .72rem/1.2 var(--font-ui); color: var(--text-dim); }
+  .sb-opts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sb-opt {
+    padding: 5px 9px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--bg-elev-2); color: var(--text-dim); font: 600 .72rem/1.2 var(--font-ui); cursor: pointer;
+  }
+  .sb-opt.on { border-color: var(--anime-blue); color: #fff; background: color-mix(in srgb, var(--anime-blue) 26%, var(--bg-elev-2)); }
+  .sb-swatch { width: 26px; height: 26px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+  .sb-swatch.on { border-color: #fff; }
+  .sb-row input[type="range"] { width: 100%; accent-color: var(--anime-blue); }
+  .sb-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .sb-editor.is-locked { opacity: .48; pointer-events: none; }
+  @media (max-width: 980px) {
+    .sb-layout { flex-direction: column; align-items: stretch; }
+    .sb-stage { width: min(100%, 280px); height: 320px; margin: 0 auto; }
+    .sb-row { grid-template-columns: 84px 1fr; }
+  }
+
   /* --- Inventario Forge --- */
   .inv-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
   .inv-tabs button { padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-dim); font: 600 .74rem/1 var(--font-ui); cursor: pointer; }
@@ -3246,7 +3353,7 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
          de modo que cada pestaña muestra únicamente su propio panel. -->
     <div class="seg goals-tabs" id="progress-tabs" role="tablist" aria-label="Personaje" style="margin-bottom:14px; flex-wrap:wrap">
       <button data-pv="char" class="active" data-i18n="progress.tabChar">Personaje</button>
-      <button data-pv="forge" data-i18n="forge.tab">La Forja</button>
+      <button data-pv="forge" data-i18n="forge.tab">Creador</button>
       <button data-pv="inventory" data-i18n="forge.invTab">Inventario</button>
       <button data-pv="evolution" data-i18n="forge.evoTab">Evolución</button>
       <button data-pv="patterns" data-i18n="analysis.title">Análisis</button>
@@ -3365,32 +3472,24 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
       </div>
       <div id="stats-center"></div>
     </div>
-    <!-- ===== v10 Character Forge: La Forja (creator) ===== -->
+    <!-- ===== Creador: siete etapas. Reemplaza el diseñador SVG de La Forja. ===== -->
     <div class="goals-view hidden" id="progress-view-forge">
-      <div class="forge-banner" id="forge-banner">
-        <span class="fb-ic">⚒️</span>
-        <p data-i18n-html="forge.banner"><b>LifeOS Character Forge</b> — Diseña tu avatar de dark fantasy. Cada cambio se ve al instante; tu progreso real desbloquea nuevas piezas.</p>
-        <label class="toggle-row" style="flex:0 0 auto"><input type="checkbox" id="forge-enabled"> <span data-i18n="forge.activate">Activar</span></label>
-      </div>
-      <div class="forge-layout">
-        <div class="forge-stage" id="forge-stage" aria-label="Vista previa del personaje">
-          <span class="forge-stage-badge" id="forge-stage-badge">NV 1</span>
-          <div id="forge-preview"></div>
-          <div class="forge-stage-name" id="forge-stage-name">—</div>
+      <div class="sb-layout">
+        <div class="sb-stage" id="sb-stage">
+          <div id="sb-preview"></div>
+          <div class="sb-caption">
+            <div class="sb-name" id="sb-name"></div>
+            <div class="sb-levels" id="sb-levels"></div>
+          </div>
         </div>
-        <div class="forge-controls">
-          <div class="forge-tabs" id="forge-tabs" role="tablist"></div>
-          <div class="forge-pane" id="forge-pane"></div>
-          <div class="forge-actions">
-            <button class="btn" id="forge-save-look" data-i18n="forge.saveLook">Guardar apariencia</button>
-            <button class="btn ghost" id="forge-reset-look" data-i18n="forge.resetLook">Restablecer</button>
-            <button class="btn ghost" id="forge-random" data-i18n="forge.random">🎲 Aleatorio</button>
+        <div class="sb-controls">
+          <div class="sb-chips" id="sb-chips" role="tablist" aria-label="Etapas"></div>
+          <p class="sb-note" id="sb-note"></p>
+          <div id="sb-editor"></div>
+          <div class="sb-actions">
+            <button class="btn" id="sb-wear" type="button"></button>
+            <button class="btn ghost" id="sb-reset" type="button"></button>
           </div>
-          <div class="forge-presets-head" style="margin-top:14px;display:flex;align-items:center;gap:8px">
-            <h3 style="margin:0;font:700 .78rem/1 var(--font-ui);color:var(--text-dim)" data-i18n="forge.presetsTitle">Conjuntos guardados</h3>
-            <button class="btn ghost btn-sm" id="forge-preset-add" data-i18n="forge.presetAdd">＋ Guardar actual</button>
-          </div>
-          <div class="forge-presets" id="forge-presets"></div>
         </div>
       </div>
     </div>
@@ -3853,18 +3952,19 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
   <div class="sheet">
     <h3 data-i18n="quickadd.title">Añadir rápido</h3>
     <div class="field">
-      <label data-i18n="quickadd.type">Tipo</label>
-      <div class="seg" id="qa-type">
+      <div class="seg" id="qa-type" role="group" data-i18n-aria="quickadd.type" aria-label="Tipo">
         <button data-v="task" class="active" data-i18n="quickadd.task">Tarea</button>
         <button data-v="habit" data-i18n="quickadd.habit">Hábito</button>
         <button data-v="goal" data-i18n="quickadd.goal">Objetivo</button>
+        <button data-v="project" data-i18n="quickadd.project">Proyecto</button>
         <button data-v="note" data-i18n="quickadd.note">Nota</button>
+        <button data-v="session" data-i18n="quickadd.session">Sesión</button>
+        <button data-v="journal" data-i18n="quickadd.journal">Diario</button>
         <button data-v="expense" data-i18n="quickadd.expense">Gasto</button>
       </div>
     </div>
     <div class="field">
-      <label data-i18n="quickadd.what">¿Qué?</label>
-      <input id="qa-input" type="text" placeholder="Ej. Llamar al dentista" autocomplete="off">
+      <input id="qa-input" type="text" placeholder="Ej. Llamar al dentista" autocomplete="off" aria-label="¿Qué?">
     </div>
     <div class="field" id="qa-today-wrap">
       <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
@@ -3873,8 +3973,7 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
       </label>
     </div>
     <div class="field" id="qa-prio-wrap">
-      <label data-i18n="quickadd.priority">Prioridad</label>
-      <div class="chips" id="qa-prio">
+      <div class="chips" id="qa-prio" role="group" data-i18n-aria="quickadd.priority" aria-label="Prioridad">
         <button data-v="1">🔥 1</button>
         <button data-v="2">2</button>
         <button data-v="3" class="active">3</button>
@@ -3893,22 +3992,22 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
 <div class="overlay" id="overlay-goal">
   <div class="sheet">
     <h3 id="goal-form-title" data-i18n="goalform.titleNew">Nuevo objetivo</h3>
-    <div class="field"><label data-i18n="goalform.title">Título</label><input id="g-title" type="text"></div>
-    <div class="field"><label data-i18n="goalform.desc">Descripción</label><textarea id="g-desc"></textarea></div>
-    <div class="field"><label data-i18n="goalform.type">Tipo</label>
-      <div class="seg" id="g-type">
+    <div class="field"><input id="g-title" type="text" data-i18n-ph="goalform.title" placeholder="Título" aria-label="Título"></div>
+    <div class="field"><textarea id="g-desc" data-i18n-ph="goalform.desc" placeholder="Descripción" aria-label="Descripción"></textarea></div>
+    <div class="field">
+      <div class="seg" id="g-type" role="group" data-i18n-aria="goalform.type" aria-label="Tipo">
         <button data-v="outcome" class="active" data-i18n="goalform.outcome">Resultado</button>
         <button data-v="process" data-i18n="goalform.process">Proceso</button>
         <button data-v="habit_goal" data-i18n="goalform.habitgoal">Hábito</button>
       </div>
     </div>
-    <div class="field"><label data-i18n="goalform.priority">Prioridad</label>
-      <div class="chips" id="g-prio">
+    <div class="field">
+      <div class="chips" id="g-prio" role="group" data-i18n-aria="goalform.priority" aria-label="Prioridad">
         <button data-v="1">🔥 1</button><button data-v="2">2</button>
         <button data-v="3" class="active">3</button><button data-v="4">4</button><button data-v="5">5</button>
       </div>
     </div>
-    <div class="field"><label data-i18n="goalform.date">Fecha objetivo (opcional)</label><input id="g-date" type="date"></div>
+    <div class="field field-inline"><label for="g-date" data-i18n="goalform.date">Fecha objetivo (opcional)</label><input id="g-date" class="input-fit" type="date"></div>
     <div class="btn-row">
       <button class="btn ghost" data-close data-i18n="goalform.cancel">Cancelar</button>
       <button class="btn full" id="g-save" data-i18n="goalform.save">Guardar</button>
@@ -3920,33 +4019,31 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
 <div class="overlay" id="overlay-habit">
   <div class="sheet">
     <h3 id="habit-form-title" data-i18n="habitform.titleNew">Nuevo hábito</h3>
-    <div class="field"><label data-i18n="habitform.name">Nombre</label><input id="h-name" type="text" placeholder="Ej. Meditación"></div>
-    <div class="field"><label data-i18n="habitform.emoji">Emoji</label><input id="h-emoji" type="text" maxlength="4" value="✅"></div>
-    <div class="field"><label data-i18n="habitform.frequency">Frecuencia</label>
-      <div class="seg" id="h-freq">
+    <div class="field"><input id="h-name" type="text" data-i18n-ph="habitform.name" placeholder="Nombre" aria-label="Nombre"></div>
+    <div class="field field-inline"><label for="h-emoji" data-i18n="habitform.emoji">Emoji</label><input id="h-emoji" class="input-fit input-emoji" type="text" maxlength="4" value="✅"></div>
+    <div class="field">
+      <div class="seg" id="h-freq" role="group" data-i18n-aria="habitform.frequency" aria-label="Frecuencia">
         <button data-v="daily" class="active" data-i18n="habitform.daily">Diario</button>
         <button data-v="weekly" data-i18n="habitform.weekly">Semanal</button>
         <button data-v="custom" data-i18n="habitform.custom">Días sueltos</button>
       </div>
     </div>
-    <div class="field" id="h-days-wrap" style="display:none">
-      <label data-i18n="habitform.days">Días</label>
-      <div class="chips" id="h-days">
+    <div class="field field-inline" id="h-days-wrap" style="display:none">
+      <label id="h-days-label" data-i18n="habitform.days">Días</label>
+      <div class="chips" id="h-days" role="group" aria-labelledby="h-days-label">
         <button data-v="1">L</button><button data-v="2">M</button><button data-v="3">X</button>
         <button data-v="4">J</button><button data-v="5">V</button><button data-v="6">S</button><button data-v="7">D</button>
       </div>
     </div>
-    <div class="field"><label data-i18n="habitform.target">Objetivo diario</label>
-      <div style="display:flex;gap:8px;align-items:center">
-        <input id="h-target" type="number" min="1" value="1" style="flex:1">
-        <input id="h-unit" type="text" placeholder="veces / min / pág" style="flex:1">
-      </div>
+    <div class="field field-inline">
+      <label for="h-target" data-i18n="habitform.target">Objetivo diario</label>
+      <input id="h-target" class="input-fit" type="number" min="1" value="1">
+      <input id="h-unit" type="text" placeholder="veces / min / pág" aria-label="veces / min / pág">
     </div>
-    <div class="field"><label data-i18n="habitform.minimum">Mínimo para cumplir el día</label>
-      <input id="h-min" type="number" min="0" value="1">
-    </div>
-    <div class="field"><label data-i18n="habitform.color">Color</label>
-      <div class="chips" id="h-color">
+    <div class="field field-inline"><label for="h-min" data-i18n="habitform.minimum">Mínimo para cumplir el día</label><input id="h-min" class="input-fit" type="number" min="0" value="1"></div>
+    <div class="field field-inline">
+      <label id="h-color-label" data-i18n="habitform.color">Color</label>
+      <div class="chips" id="h-color" role="group" aria-labelledby="h-color-label">
         <button data-v="#6366f1" style="background:#6366f1" class="active"></button>
         <button data-v="#22c55e" style="background:#22c55e"></button>
         <button data-v="#f59e0b" style="background:#f59e0b"></button>
@@ -3957,11 +4054,11 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
     </div>
     <!-- F8: recordatorio local del hábito (se dispara con NotifyService si está permitido) -->
     <div class="field">
-      <label data-i18n="habitform.reminder">Recordatorio (opcional)</label>
-      <div style="display:flex;gap:8px;align-items:center">
-        <input id="h-reminder" type="time" style="flex:1">
-        <small style="flex:1.4;color:var(--text-mute)" data-i18n="habitform.reminderHint">Solo si activaste las notificaciones en Ajustes.</small>
+      <div class="field-inline">
+        <label for="h-reminder" data-i18n="habitform.reminder">Recordatorio (opcional)</label>
+        <input id="h-reminder" class="input-fit" type="time">
       </div>
+      <small class="field-hint" data-i18n="habitform.reminderHint">Solo si activaste las notificaciones en Ajustes.</small>
     </div>
     <div class="btn-row">
       <button class="btn ghost" data-close data-i18n="habitform.cancel">Cancelar</button>
@@ -3974,17 +4071,17 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
 <div class="overlay" id="overlay-task">
   <div class="sheet">
     <h3 id="task-form-title" data-i18n="taskform.titleNew">Nueva tarea</h3>
-    <div class="field"><label data-i18n="taskform.title">Título</label><input id="t-title" type="text"></div>
-    <div class="field"><label data-i18n="taskform.notes">Notas (opcional)</label><textarea id="t-notes"></textarea></div>
-    <div class="field"><label data-i18n="taskform.priority">Prioridad</label>
-      <div class="chips" id="t-prio">
+    <div class="field"><input id="t-title" type="text" data-i18n-ph="taskform.title" placeholder="Título" aria-label="Título"></div>
+    <div class="field"><textarea id="t-notes" data-i18n-ph="taskform.notes" placeholder="Notas (opcional)" aria-label="Notas (opcional)"></textarea></div>
+    <div class="field">
+      <div class="chips" id="t-prio" role="group" data-i18n-aria="taskform.priority" aria-label="Prioridad">
         <button data-v="1">🔥 1</button><button data-v="2">2</button>
         <button data-v="3" class="active">3</button><button data-v="4">4</button><button data-v="5">5</button>
       </div>
     </div>
-    <div class="field"><label data-i18n="taskform.schedule">Programar para</label><input id="t-date" type="date"></div>
-    <div class="field"><label data-i18n="taskform.goal">Vincular a objetivo (opcional)</label>
-      <select id="t-goal"><option value="">—</option></select>
+    <div class="field field-inline"><label for="t-date" data-i18n="taskform.schedule">Programar para</label><input id="t-date" class="input-fit" type="date"></div>
+    <div class="field">
+      <select id="t-goal"><option value="">Vincular a objetivo (opcional)</option></select>
     </div>
     <div class="btn-row">
       <button class="btn ghost" data-close data-i18n="taskform.cancel">Cancelar</button>
@@ -3997,9 +4094,9 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
 <div class="overlay" id="overlay-learning">
   <div class="sheet">
     <h3 data-i18n="learning.formTitle">Sesión de estudio</h3>
-    <div class="field"><label data-i18n="learning.subject">Materia / tema</label><input id="l-subject" type="text" placeholder="Ej. Inglés, Piano, React..."></div>
-    <div class="field"><label data-i18n="learning.minutes">Minutos</label><input id="l-minutes" type="number" min="1" value="30"></div>
-    <div class="field"><label data-i18n="learning.notes">Notas (opcional)</label><textarea id="l-notes"></textarea></div>
+    <div class="field"><input id="l-subject" type="text" data-i18n-ph="learning.subject" placeholder="Materia / tema" aria-label="Materia / tema"></div>
+    <div class="field field-inline"><label for="l-minutes" data-i18n="learning.minutes">Minutos</label><input id="l-minutes" class="input-fit" type="number" min="1" value="30"></div>
+    <div class="field"><textarea id="l-notes" data-i18n-ph="learning.notes" placeholder="Notas (opcional)" aria-label="Notas (opcional)"></textarea></div>
     <div class="btn-row">
       <button class="btn ghost" data-close data-i18n="learning.cancel">Cancelar</button>
       <button class="btn full" id="l-save" data-i18n="learning.save">Registrar</button>
@@ -4011,10 +4108,10 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
 <div class="overlay" id="overlay-knowledge">
   <div class="sheet">
     <h3 data-i18n="knowledge.formTitle">Nueva nota</h3>
-    <div class="field"><label data-i18n="knowledge.titleField">Título</label><input id="kn-title" type="text" placeholder="Ej. Idea para proyecto"></div>
-    <div class="field"><label data-i18n="knowledge.contentField">Contenido</label><textarea id="kn-content" rows="5" placeholder="Escribe aquí..."></textarea></div>
-    <div class="field"><label data-i18n="knowledge.tagsField">Etiquetas (separadas por coma)</label><input id="kn-tags" type="text" placeholder="idea, trabajo"></div>
-    <div class="field"><label data-i18n="knowledge.urlField">URL (opcional)</label><input id="kn-url" type="text" placeholder="https://..."></div>
+    <div class="field"><input id="kn-title" type="text" data-i18n-ph="knowledge.titleField" placeholder="Título" aria-label="Título"></div>
+    <div class="field"><textarea id="kn-content" rows="4" data-i18n-ph="knowledge.contentField" placeholder="Contenido" aria-label="Contenido"></textarea></div>
+    <div class="field"><input id="kn-tags" type="text" data-i18n-ph="knowledge.tagsField" placeholder="Etiquetas (separadas por coma)" aria-label="Etiquetas (separadas por coma)"></div>
+    <div class="field"><input id="kn-url" type="text" data-i18n-ph="knowledge.urlField" placeholder="URL (opcional)" aria-label="URL (opcional)"></div>
     <div class="btn-row">
       <button class="btn ghost" data-close data-i18n="common.cancel">Cancelar</button>
       <button class="btn full" id="kn-save" data-i18n="common.save">Guardar</button>
@@ -4042,15 +4139,15 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
 <div class="overlay" id="overlay-finance">
   <div class="sheet">
     <h3 data-i18n="finance.formTitle">Movimiento</h3>
-    <div class="field"><label data-i18n="finance.type">Tipo</label>
-      <div class="seg" id="fin-type">
+    <div class="field">
+      <div class="seg" id="fin-type" role="group" data-i18n-aria="finance.type" aria-label="Tipo">
         <button data-v="expense" class="active" data-i18n="finance.expense">Gasto</button>
         <button data-v="income" data-i18n="finance.income">Ingreso</button>
       </div>
     </div>
-    <div class="field"><label data-i18n="finance.amount">Importe</label><input id="fin-amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
-    <div class="field"><label data-i18n="finance.category">Categoría</label><input id="fin-category" type="text" placeholder="Ej. Comida, Transporte, Sueldo"></div>
-    <div class="field"><label data-i18n="finance.note">Nota (opcional)</label><input id="fin-note" type="text"></div>
+    <div class="field field-inline"><label for="fin-amount" data-i18n="finance.amount">Importe</label><input id="fin-amount" class="input-fit" type="number" min="0" step="0.01" placeholder="0.00"></div>
+    <div class="field"><input id="fin-category" type="text" data-i18n-ph="finance.category" placeholder="Categoría" aria-label="Categoría"></div>
+    <div class="field"><input id="fin-note" type="text" data-i18n-ph="finance.note" placeholder="Nota (opcional)" aria-label="Nota (opcional)"></div>
     <div class="btn-row">
       <button class="btn ghost" data-close data-i18n="common.cancel">Cancelar</button>
       <button class="btn full" id="fin-save" data-i18n="common.save">Guardar</button>
@@ -4062,13 +4159,13 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
 <div class="overlay" id="overlay-journal">
   <div class="sheet">
     <h3 data-i18n="journal.formTitle">Nueva entrada</h3>
-    <div class="field"><label data-i18n="journal.mood">Estado de ánimo</label>
-      <div class="chips" id="j-mood">
+    <div class="field">
+      <div class="chips" id="j-mood" role="group" data-i18n-aria="journal.mood" aria-label="Estado de ánimo">
         <button data-v="😴">😴</button><button data-v="😕">😕</button><button data-v="😐">😐</button>
         <button data-v="🙂" class="active">🙂</button><button data-v="😊">😊</button><button data-v="🤩">🤩</button>
       </div>
     </div>
-    <div class="field"><label data-i18n="journal.text">¿Cómo ha ido el día?</label><textarea id="j-text" style="min-height:120px"></textarea></div>
+    <div class="field"><textarea id="j-text" style="min-height:120px" data-i18n-ph="journal.text" placeholder="¿Cómo ha ido el día?" aria-label="¿Cómo ha ido el día?"></textarea></div>
     <div class="btn-row">
       <button class="btn ghost" data-close data-i18n="journal.cancel">Cancelar</button>
       <button class="btn full" id="j-save" data-i18n="journal.save">Guardar</button>
@@ -4080,9 +4177,9 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
 <div class="overlay" id="overlay-project">
   <div class="sheet">
     <h3 data-i18n="projects.formTitle">Nuevo proyecto</h3>
-    <div class="field"><label data-i18n="projects.name">Nombre</label><input id="p-name" type="text" placeholder="Ej. Lanzar blog personal"></div>
-    <div class="field"><label data-i18n="projects.desc">Descripción</label><textarea id="p-desc"></textarea></div>
-    <div class="field"><label data-i18n="projects.target">Fecha objetivo</label><input id="p-date" type="date"></div>
+    <div class="field"><input id="p-name" type="text" data-i18n-ph="projects.name" placeholder="Nombre" aria-label="Nombre"></div>
+    <div class="field"><textarea id="p-desc" data-i18n-ph="projects.desc" placeholder="Descripción" aria-label="Descripción"></textarea></div>
+    <div class="field field-inline"><label for="p-date" data-i18n="projects.target">Fecha objetivo</label><input id="p-date" class="input-fit" type="date"></div>
     <div class="btn-row">
       <button class="btn ghost" data-close data-i18n="projects.cancel">Cancelar</button>
       <button class="btn full" id="p-save" data-i18n="projects.save">Crear</button>
@@ -4684,8 +4781,8 @@ const I18N = {
     "account.connected":"Cuenta conectada","account.login":"Iniciar sesión","account.logout":"Cerrar sesión",
     "sync.offline":"Local","sync.syncing":"Sincronizando","sync.synced":"Sincronizado","sync.error":"Error de sync",
     "sync.migrated":"Datos migrados a la nube","sync.signedOut":"Sesión cerrada — modo local",
-    "quickadd.title":"Añadir rápido","quickadd.type":"Tipo","quickadd.task":"Tarea","quickadd.habit":"Hábito","quickadd.goal":"Objetivo","quickadd.note":"Nota","quickadd.expense":"Gasto",
-    "quickadd.taskPh":"Ej. Llamar al dentista","quickadd.habitPh":"Ej. Meditar 10 min","quickadd.goalPh":"Ej. Aprender japonés","quickadd.notePh":"Título de la nota","quickadd.expensePh":"Categoría monto (ej: Comida 12.50)",
+    "quickadd.title":"Añadir rápido","quickadd.type":"Tipo","quickadd.task":"Tarea","quickadd.habit":"Hábito","quickadd.goal":"Objetivo","quickadd.project":"Proyecto","quickadd.note":"Nota","quickadd.session":"Sesión","quickadd.journal":"Diario","quickadd.expense":"Gasto",
+    "quickadd.taskPh":"Ej. Llamar al dentista","quickadd.habitPh":"Ej. Meditar 10 min","quickadd.goalPh":"Ej. Aprender japonés","quickadd.projectPh":"Ej. Lanzar LifeOS","quickadd.notePh":"Título de la nota","quickadd.sessionPh":"Ej. Inglés 30","quickadd.journalPh":"¿Cómo ha ido el día?","quickadd.expensePh":"Categoría monto (ej: Comida 12.50)",
     "quickadd.what":"¿Qué?","quickadd.scheduleToday":"Programar para hoy","quickadd.priority":"Prioridad",
     "quickadd.cancel":"Cancelar","quickadd.save":"Añadir",
     "goalform.titleNew":"Nuevo objetivo","goalform.title":"Título","goalform.desc":"Descripción","goalform.type":"Tipo",
@@ -4694,6 +4791,7 @@ const I18N = {
     "habitform.titleNew":"Nuevo hábito","habitform.name":"Nombre","habitform.emoji":"Emoji","habitform.frequency":"Frecuencia",
     "habitform.daily":"Diario","habitform.weekly":"Semanal","habitform.custom":"Días sueltos","habitform.days":"Días",
     "habitform.target":"Objetivo diario","habitform.minimum":"Mínimo para cumplir el día","habitform.color":"Color",
+    "habitform.reminder":"Recordatorio (opcional)","habitform.reminderHint":"Solo si activaste las notificaciones en Ajustes.",
     "habitform.cancel":"Cancelar","habitform.save":"Guardar",
     "taskform.titleNew":"Nueva tarea","taskform.title":"Título","taskform.notes":"Notas (opcional)","taskform.priority":"Prioridad",
     "taskform.schedule":"Programar para","taskform.goal":"Vincular a objetivo (opcional)","taskform.cancel":"Cancelar","taskform.save":"Guardar",
@@ -4757,7 +4855,7 @@ const I18N = {
     "customize.save":"Guardar","customize.saved":"Panel actualizado",
     "widget.challenge":"Desafío del día","widget.focus":"Objetivo en foco","widget.tasks":"Tareas de hoy","widget.habits":"Hábitos de hoy",
     /* v10 — Character Forge */
-    "forge.tab":"La Forja","forge.invTab":"Inventario","forge.evoTab":"Evolución",
+    "forge.tab":"Creador","forge.invTab":"Inventario","forge.evoTab":"Evolución",
     "forge.banner":"<b>LifeOS Character Forge</b> — Diseña tu avatar de dark fantasy. Cada cambio se ve al instante; tu progreso real desbloquea nuevas piezas.",
     "forge.activate":"Activar","forge.enabledToast":"Personaje Forge activado","forge.disabledToast":"Personaje clásico restaurado",
     "forge.stageBadge":"ETAPA {n}/7 · NV {lv}",
@@ -4917,8 +5015,8 @@ const I18N = {
     "account.connected":"Account connected","account.login":"Log in","account.logout":"Log out",
     "sync.offline":"Local","sync.syncing":"Syncing","sync.synced":"Synced","sync.error":"Sync error",
     "sync.migrated":"Data migrated to the cloud","sync.signedOut":"Logged out — local mode",
-    "quickadd.title":"Quick add","quickadd.type":"Type","quickadd.task":"Task","quickadd.habit":"Habit","quickadd.goal":"Goal","quickadd.note":"Note","quickadd.expense":"Expense",
-    "quickadd.taskPh":"e.g. Call the dentist","quickadd.habitPh":"e.g. Meditate 10 min","quickadd.goalPh":"e.g. Learn Japanese","quickadd.notePh":"Note title","quickadd.expensePh":"Category amount (e.g: Food 12.50)",
+    "quickadd.title":"Quick add","quickadd.type":"Type","quickadd.task":"Task","quickadd.habit":"Habit","quickadd.goal":"Goal","quickadd.project":"Project","quickadd.note":"Note","quickadd.session":"Session","quickadd.journal":"Journal","quickadd.expense":"Expense",
+    "quickadd.taskPh":"e.g. Call the dentist","quickadd.habitPh":"e.g. Meditate 10 min","quickadd.goalPh":"e.g. Learn Japanese","quickadd.projectPh":"e.g. Launch LifeOS","quickadd.notePh":"Note title","quickadd.sessionPh":"e.g. English 30","quickadd.journalPh":"How was your day?","quickadd.expensePh":"Category amount (e.g: Food 12.50)",
     "quickadd.what":"What?","quickadd.scheduleToday":"Schedule for today","quickadd.priority":"Priority",
     "quickadd.cancel":"Cancel","quickadd.save":"Add",
     "goalform.titleNew":"New goal","goalform.title":"Title","goalform.desc":"Description","goalform.type":"Type",
@@ -4927,6 +5025,7 @@ const I18N = {
     "habitform.titleNew":"New habit","habitform.name":"Name","habitform.emoji":"Emoji","habitform.frequency":"Frequency",
     "habitform.daily":"Daily","habitform.weekly":"Weekly","habitform.custom":"Custom days","habitform.days":"Days",
     "habitform.target":"Daily target","habitform.minimum":"Minimum to count the day","habitform.color":"Color",
+    "habitform.reminder":"Reminder (optional)","habitform.reminderHint":"Only if you turned notifications on in Settings.",
     "habitform.cancel":"Cancel","habitform.save":"Save",
     "taskform.titleNew":"New task","taskform.title":"Title","taskform.notes":"Notes (optional)","taskform.priority":"Priority",
     "taskform.schedule":"Schedule for","taskform.goal":"Link to goal (optional)","taskform.cancel":"Cancel","taskform.save":"Save",
@@ -4991,7 +5090,7 @@ const I18N = {
     "widget.review":"Daily review","widget.quote":"Quote of the day","widget.nextAction":"Next action","widget.goals":"Active goals",
     "widget.missions":"Today's missions","widget.xpToday":"Today's progress","widget.extch":"Active challenges",
     /* v10 — Character Forge */
-    "forge.tab":"The Forge","forge.invTab":"Inventory","forge.evoTab":"Evolution",
+    "forge.tab":"Builder","forge.invTab":"Inventory","forge.evoTab":"Evolution",
     "forge.banner":"<b>LifeOS Character Forge</b> — Design your dark-fantasy avatar. Every change shows instantly; your real progress unlocks new pieces.",
     "forge.activate":"Enable","forge.enabledToast":"Forge character enabled","forge.disabledToast":"Classic character restored",
     "forge.stageBadge":"STAGE {n}/7 · LV {lv}",
@@ -6484,7 +6583,12 @@ function t(key) {
 }
 function applyI18n() {
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
-  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.setAttribute("placeholder", t(el.dataset.i18nPh)); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+    const text = t(el.dataset.i18nPh);
+    el.setAttribute("placeholder", text);
+    el.setAttribute("aria-label", text);
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
   document.querySelectorAll("[data-i18n-title]").forEach(el => { el.setAttribute("title", t(el.dataset.i18nTitle)); }); // F7
   document.documentElement.lang = state.profile.locale;
   document.getElementById("btn-lang").textContent = state.profile.locale.toUpperCase();
@@ -8336,6 +8440,10 @@ function renderCharacterAsset(form, size, animState, asset, evo) {
 
 // Resuelve qué renderizar para una forma: avatar subido > asset > SVG procedural
 function resolveCharacterRender(form, size, animState, evo) {
+  // 0) Creador: la etapa que llevas es el avatar del perfil.
+  if (typeof StageAvatar !== "undefined") {
+    return StageAvatar.renderWorn(size, animState);
+  }
   // 1) Avatar subido por el usuario (precedencia máxima)
   if (typeof state !== "undefined" && state && state.game && state.game.avatarImg) {
     return renderAvatarImage(form, size, animState, state.game.avatarImg);
@@ -12117,6 +12225,9 @@ function openKnowledgeForm(editId) {
   document.getElementById("kn-content").value = x ? (x.content || "") : "";
   document.getElementById("kn-tags").value = x ? (x.tags || []).join(", ") : "";
   document.getElementById("kn-url").value = x ? (x.url || "") : "";
+  if (typeof mountEntryTypeSwitcher === "function") {
+    mountEntryTypeSwitcher("overlay-knowledge", "note", !editId && consumeEntryTypeSwitcher());
+  }
   openOverlay("overlay-knowledge");
   setTimeout(() => document.getElementById("kn-title").focus(), 100);
 }
@@ -12189,6 +12300,9 @@ function openFinanceForm() {
   document.getElementById("fin-note").value = "";
   finType = "expense";
   document.querySelectorAll("#fin-type button").forEach(b => b.classList.toggle("active", b.dataset.v === "expense"));
+  if (typeof mountEntryTypeSwitcher === "function") {
+    mountEntryTypeSwitcher("overlay-finance", "expense", consumeEntryTypeSwitcher());
+  }
   openOverlay("overlay-finance");
   setTimeout(() => document.getElementById("fin-amount").focus(), 100);
 }
@@ -13105,30 +13219,169 @@ document.querySelectorAll(".overlay").forEach(o => o.addEventListener("click", e
 
 /* Quick Add */
 let qaType = "task", qaPrio = 3;
-document.querySelectorAll("#qa-type button").forEach(b => b.onclick = () => {
-  document.querySelectorAll("#qa-type button").forEach(x => x.classList.remove("active"));
-  b.classList.add("active"); qaType = b.dataset.v;
-  // Mostrar "programar para hoy" solo en task; prioridad solo en task/habit/goal
+const QA_TYPES = ["task", "habit", "goal", "project", "note", "session", "journal", "expense"];
+
+function syncQuickAddTypeUI() {
+  document.querySelectorAll("#qa-type button").forEach(x =>
+    x.classList.toggle("active", x.dataset.v === qaType));
   document.getElementById("qa-today-wrap").style.display = qaType === "task" ? "block" : "none";
-  document.getElementById("qa-prio-wrap").style.display = (qaType === "task" || qaType === "habit" || qaType === "goal") ? "block" : "none";
-  // Placeholder dinámico
+  document.getElementById("qa-prio-wrap").style.display =
+    (qaType === "task" || qaType === "habit" || qaType === "goal") ? "block" : "none";
   const ph = {
     task: t("quickadd.taskPh") || "Ej. Llamar al dentista",
     habit: t("quickadd.habitPh") || "Ej. Meditar 10 min",
     goal: t("quickadd.goalPh") || "Ej. Aprender japonés",
+    project: t("quickadd.projectPh") || "Ej. Lanzar LifeOS",
     note: t("quickadd.notePh") || "Título de la nota",
+    session: t("quickadd.sessionPh") || "Ej. Inglés 30",
+    journal: t("quickadd.journalPh") || "¿Cómo ha ido el día?",
     expense: t("quickadd.expensePh") || "Categoría monto (ej: Comida 12.50)"
   };
-  document.getElementById("qa-input").placeholder = ph[qaType] || "";
+  const qaInput = document.getElementById("qa-input");
+  qaInput.placeholder = ph[qaType] || "";
+  qaInput.setAttribute("aria-label", ph[qaType] || t("quickadd.what"));
+}
+
+function setQuickAddType(type) {
+  qaType = QA_TYPES.includes(type) ? type : "task";
+  syncQuickAddTypeUI();
+}
+
+/** Prefer the type that matches the current page / tab. */
+function getContextualQuickAddType() {
+  const page = document.body.dataset.page
+    || document.querySelector(".page:not(.hidden)")?.id?.replace(/^page-/, "");
+
+  if (page === "goals") {
+    const view = typeof goalsActiveView === "string" ? goalsActiveView : "goals";
+    if (view === "tasks") return "task";
+    if (view === "projects") return "project";
+    return "goal";
+  }
+  if (page === "knowledge") {
+    const view = typeof knowledgeActiveView === "string" ? knowledgeActiveView : "notes";
+    return view === "sessions" ? "session" : "note";
+  }
+
+  const map = {
+    today: "task",
+    tasks: "task",
+    habits: "habit",
+    learning: "session",
+    journal: "journal",
+    projects: "project",
+    finance: "expense",
+  };
+  return map[page] || "task";
+}
+
+document.querySelectorAll("#qa-type button").forEach(b => b.onclick = () => {
+  setQuickAddType(b.dataset.v);
 });
 document.querySelectorAll("#qa-prio button").forEach(b => b.onclick = () => {
   document.querySelectorAll("#qa-prio button").forEach(x => x.classList.remove("active"));
   b.classList.add("active"); qaPrio = parseInt(b.dataset.v);
 });
-document.getElementById("btn-quick-add").onclick = () => {
+
+function openQuickAdd(preferredType) {
+  setQuickAddType(preferredType || getContextualQuickAddType());
   document.getElementById("qa-input").value = "";
   openOverlay("overlay-quickadd");
   setTimeout(() => document.getElementById("qa-input").focus(), 100);
+}
+
+/** Full create forms that can host the shared entry-type switcher. */
+const ENTRY_TYPE_OVERLAYS = {
+  task: "overlay-task",
+  habit: "overlay-habit",
+  goal: "overlay-goal",
+  project: "overlay-project",
+  note: "overlay-knowledge",
+  session: "overlay-learning",
+  journal: "overlay-journal",
+  expense: "overlay-finance",
+};
+
+function closeEntryOverlays() {
+  Object.values(ENTRY_TYPE_OVERLAYS).forEach(id => closeOverlay(id));
+  closeOverlay("overlay-quickadd");
+}
+
+/** When true, the next create form shows the compact FAB type switcher. */
+let entryTypeSwitcherPending = false;
+function armEntryTypeSwitcher() { entryTypeSwitcherPending = true; }
+function consumeEntryTypeSwitcher() {
+  const show = entryTypeSwitcherPending;
+  entryTypeSwitcherPending = false;
+  return show;
+}
+
+function openEntryFormByType(type) {
+  const kind = QA_TYPES.includes(type) ? type : "task";
+  armEntryTypeSwitcher();
+  const openers = {
+    task: () => window.openTaskForm && window.openTaskForm(),
+    habit: () => window.openHabitForm && window.openHabitForm(),
+    goal: () => window.openGoalForm && window.openGoalForm(),
+    project: () => typeof openProjectForm === "function" && openProjectForm(),
+    note: () => typeof openKnowledgeForm === "function" && openKnowledgeForm(),
+    session: () => typeof openLearningForm === "function" && openLearningForm(),
+    journal: () => typeof openJournalForm === "function" && openJournalForm(),
+    expense: () => typeof openFinanceForm === "function" && openFinanceForm(),
+  };
+  (openers[kind] || openers.task)();
+}
+
+function mountEntryTypeSwitcher(overlayId, activeType, show) {
+  const overlay = document.getElementById(overlayId);
+  if (!overlay) return;
+  const sheet = overlay.querySelector(".sheet");
+  if (!sheet) return;
+  let bar = sheet.querySelector(".entry-type-switch");
+  if (!show) {
+    if (bar) bar.style.display = "none";
+    return;
+  }
+  if (!bar) {
+    bar = document.createElement("div");
+    bar.className = "entry-type-switch field";
+    bar.innerHTML =
+      `<div class="seg entry-type-seg" role="group" data-i18n-aria="quickadd.type" aria-label="${t("quickadd.type") || "Tipo"}">` +
+      QA_TYPES.map(v =>
+        `<button type="button" data-v="${v}" data-i18n="quickadd.${v}">${t("quickadd." + v) || v}</button>`
+      ).join("") +
+      `</div>`;
+    const h3 = sheet.querySelector("h3");
+    if (h3) h3.insertAdjacentElement("afterend", bar);
+    else sheet.prepend(bar);
+    bar.querySelectorAll("button[data-v]").forEach(btn => {
+      btn.onclick = () => {
+        const next = btn.dataset.v;
+        if (next === bar.dataset.activeType) return;
+        closeEntryOverlays();
+        openEntryFormByType(next);
+      };
+    });
+  }
+  bar.style.display = "";
+  bar.dataset.activeType = activeType;
+  const typeSeg = bar.querySelector(".entry-type-seg");
+  if (typeSeg) typeSeg.setAttribute("aria-label", t("quickadd.type") || "Tipo");
+  bar.querySelectorAll("button[data-v]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.v === activeType);
+    btn.textContent = t("quickadd." + btn.dataset.v) || btn.dataset.v;
+  });
+}
+
+/** FAB: Hoy → quick-add; other screens → contextual full form + compact type switcher. */
+document.getElementById("btn-quick-add").onclick = () => {
+  const page = document.body.dataset.page
+    || document.querySelector(".page:not(.hidden)")?.id?.replace(/^page-/, "");
+  if (!page || page === "today") {
+    openQuickAdd();
+    return;
+  }
+  openEntryFormByType(getContextualQuickAddType());
 };
 document.getElementById("qa-save").onclick = () => {
   const v = document.getElementById("qa-input").value.trim();
@@ -13140,8 +13393,18 @@ document.getElementById("qa-save").onclick = () => {
     state.habits.push({ id: uid(), name: v, emoji: "✅", freq: "daily", days: [], target: 1, min: 1, unit: "veces", color: "#6366f1" });
   } else if (qaType === "goal") {
     state.goals.push({ id: uid(), title: v, desc: "", type: "outcome", status: "active", priority: qaPrio, date: null, createdAt: Date.now() });
+  } else if (qaType === "project") {
+    state.projects.push({ id: uid(), name: v, desc: "", date: null, status: "active", createdAt: Date.now() });
   } else if (qaType === "note") {
     state.knowledge.push({ id: uid(), title: v, content: "", tags: [], url: "", createdAt: Date.now() });
+  } else if (qaType === "session") {
+    // "Inglés 30" → subject + minutes; bare title defaults to 30 min
+    const m = v.match(/^(.+?)\s+(\d+)\s*$/);
+    const subject = m ? m[1].trim() : v;
+    const minutes = m ? parseInt(m[2], 10) : 30;
+    state.learnings.push({ id: uid(), subject, minutes: minutes || 30, notes: "", date: todayStr(), ts: Date.now() });
+  } else if (qaType === "journal") {
+    state.journal.push({ id: uid(), mood: "🙂", text: v, date: todayStr(), ts: Date.now() });
   } else if (qaType === "expense") {
     // Parsear "categoría monto" — el último token numérico es el monto
     const m = v.match(/^(.+?)\s+(-?\d+(?:[.,]\d+)?)\s*$/);
@@ -13175,6 +13438,7 @@ window.openGoalForm = function(editId) {
   document.querySelectorAll("#g-prio button").forEach(b => b.classList.toggle("active", parseInt(b.dataset.v) === gPrio));
   document.querySelectorAll("#g-type button").forEach(b => b.classList.toggle("active", b.dataset.v === gType));
   document.getElementById("g-save").textContent = g ? t("common.save") : t("goals.add");
+  mountEntryTypeSwitcher("overlay-goal", "goal", !editId && consumeEntryTypeSwitcher());
   openOverlay("overlay-goal");
   setTimeout(() => document.getElementById("g-title").focus(), 100);
 };
@@ -13223,9 +13487,10 @@ window.openHabitForm = function(editId) {
   document.querySelectorAll("#h-freq button").forEach(b => b.classList.toggle("active", b.dataset.v === hFreq));
   document.querySelectorAll("#h-days button").forEach(b => b.classList.toggle("active", hDays.includes(parseInt(b.dataset.v))));
   document.querySelectorAll("#h-color button").forEach(b => b.classList.toggle("active", b.dataset.v === hColor));
-  document.getElementById("h-days-wrap").style.display = hFreq === "custom" ? "block" : "none";
+  document.getElementById("h-days-wrap").style.display = hFreq === "custom" ? "flex" : "none";
   document.getElementById("h-reminder").value = h && h.reminder ? h.reminder : "";
   document.getElementById("h-save").textContent = h ? t("common.save") : t("habits.add");
+  mountEntryTypeSwitcher("overlay-habit", "habit", !editId && consumeEntryTypeSwitcher());
   openOverlay("overlay-habit");
   setTimeout(() => document.getElementById("h-name").focus(), 100);
 };
@@ -13233,7 +13498,7 @@ document.getElementById("btn-add-habit").onclick = () => window.openHabitForm();
 document.querySelectorAll("#h-freq button").forEach(b => b.onclick = () => {
   document.querySelectorAll("#h-freq button").forEach(x => x.classList.remove("active"));
   b.classList.add("active"); hFreq = b.dataset.v;
-  document.getElementById("h-days-wrap").style.display = hFreq === "custom" ? "block" : "none";
+  document.getElementById("h-days-wrap").style.display = hFreq === "custom" ? "flex" : "none";
   if (hFreq !== "custom") hDays = [];
 });
 document.querySelectorAll("#h-days button").forEach(b => b.onclick = () => {
@@ -13291,10 +13556,11 @@ window.openTaskForm = function(editId) {
   tPrio = x ? x.prio : 3;
   document.querySelectorAll("#t-prio button").forEach(b => b.classList.toggle("active", parseInt(b.dataset.v) === tPrio));
   const sel = document.getElementById("t-goal");
-  sel.innerHTML = `<option value="">${t("common.none")}</option>` +
+  sel.innerHTML = `<option value="">${t("taskform.goal")}</option>` +
     state.goals.map(g => `<option value="${g.id}">${escapeHtml(g.title)}</option>`).join("");
   if (x && x.goalId) sel.value = x.goalId;
   document.getElementById("t-save").textContent = x ? t("common.save") : t("tasks.add");
+  mountEntryTypeSwitcher("overlay-task", "task", !editId && consumeEntryTypeSwitcher());
   openOverlay("overlay-task");
   setTimeout(() => document.getElementById("t-title").focus(), 100);
 };
@@ -13340,6 +13606,7 @@ function openLearningForm(editId) {
   document.getElementById("l-minutes").value = l ? l.minutes : 30;
   document.getElementById("l-notes").value = l ? (l.notes || "") : "";
   document.getElementById("l-save").textContent = l ? t("common.save") : t("learning.add");
+  mountEntryTypeSwitcher("overlay-learning", "session", !editId && consumeEntryTypeSwitcher());
   openOverlay("overlay-learning");
   setTimeout(() => document.getElementById("l-subject").focus(), 100);
 }
@@ -13380,6 +13647,7 @@ function openJournalForm(editId, prefill) {
   jMood = j ? (j.mood || "🙂") : "🙂";
   document.querySelectorAll("#j-mood button").forEach(b => b.classList.toggle("active", b.dataset.v === jMood));
   document.getElementById("j-save").textContent = j ? t("common.save") : t("journal.add");
+  mountEntryTypeSwitcher("overlay-journal", "journal", !editId && consumeEntryTypeSwitcher());
   openOverlay("overlay-journal");
   setTimeout(() => document.getElementById("j-text").focus(), 100);
 }
@@ -13410,6 +13678,7 @@ function openProjectForm(editId) {
   document.getElementById("p-desc").value = p ? (p.desc || "") : "";
   document.getElementById("p-date").value = p && p.date ? p.date : "";
   document.getElementById("p-save").textContent = p ? t("common.save") : t("projects.add");
+  mountEntryTypeSwitcher("overlay-project", "project", !editId && consumeEntryTypeSwitcher());
   openOverlay("overlay-project");
   setTimeout(() => document.getElementById("p-name").focus(), 100);
 }
@@ -14690,6 +14959,606 @@ const StatsCenter = (function () {
    inventario con filtros y requisitos, evolución con historial,
    y gestión de presets. Toda la persistencia pasa por saveState().
    ============================================================ */
+/* ============================================================
+   CREADOR — siete etapas.
+   La app define el físico, la ropa y la presencia de cada etapa.
+   Dentro de una etapa desbloqueada se edita un poco: colores,
+   rostro, ojos y el tamaño de las partes, dentro del límite
+   de esa etapa. La ropa no se cambia. Nunca hay desnudo:
+   la base es ropa interior y la etapa va encima.
+   ============================================================ */
+const StageAvatar = (function () {
+  const BANDS = [
+    { id: 1, min: 1, max: 14, es: "Civil", en: "Civilian" },
+    { id: 2, min: 15, max: 28, es: "Llano", en: "Plain" },
+    { id: 3, min: 29, max: 42, es: "Atleta", en: "Athlete" },
+    { id: 4, min: 43, max: 57, es: "Táctico", en: "Tactical" },
+    { id: 5, min: 58, max: 71, es: "Umbral", en: "Threshold" },
+    { id: 6, min: 72, max: 85, es: "Placas", en: "Plate" },
+    { id: 7, min: 86, max: 100, es: "Soberano", en: "Sovereign" },
+  ];
+  const PHYS = {
+    1: { sh: 26, chest: 22, waist: 18, hip: 20, arm: 6.4, leg: 8, head: 15.2 },
+    2: { sh: 31, chest: 27, waist: 21, hip: 23, arm: 7.6, leg: 9.2, head: 15.6 },
+    3: { sh: 36, chest: 32, waist: 23, hip: 25, arm: 8.8, leg: 10.4, head: 15.8 },
+    4: { sh: 42, chest: 38, waist: 27, hip: 29, arm: 10.4, leg: 12.2, head: 16.2 },
+    5: { sh: 47, chest: 43, waist: 30, hip: 32, arm: 11.6, leg: 13.4, head: 16.4 },
+    6: { sh: 53, chest: 49, waist: 34, hip: 36, arm: 13.2, leg: 15, head: 16.8 },
+    7: { sh: 60, chest: 56, waist: 38, hip: 40, arm: 15, leg: 16.8, head: 17.2 },
+  };
+  const AURA_I = { 1: 0, 2: 0, 3: 0.14, 4: 0.22, 5: 0.58, 6: 0.8, 7: 1 };
+  const AURA_DEFAULT = { 1: "blue", 2: "blue", 3: "steel", 4: "steel", 5: "blue", 6: "blue", 7: "violet" };
+  const SKINS = [
+    { id: "porcelain", c: "#f0d2bc" }, { id: "warm", c: "#e0b08a" }, { id: "olive", c: "#c4966a" },
+    { id: "amber", c: "#a67c52" }, { id: "umber", c: "#7a5340" }, { id: "deep", c: "#5c3a2e" },
+  ];
+  const HAIRS = [
+    { id: "crop", es: "Corto", en: "Crop" }, { id: "messy", es: "Revuelto", en: "Messy" },
+    { id: "flow", es: "Melena", en: "Flow" }, { id: "spike", es: "Alzado", en: "Spikes" },
+    { id: "long", es: "Largo", en: "Long" }, { id: "tied", es: "Recogido", en: "Tied" },
+  ];
+  const HAIR_COLORS = [
+    { id: "raven", c: "#1c2238" }, { id: "ash", c: "#8b93a7" }, { id: "silver", c: "#d5dbe8" },
+    { id: "brown", c: "#6b3f2a" }, { id: "wine", c: "#7a2438" }, { id: "ink", c: "#0e1018" },
+  ];
+  const EYES = [
+    { id: "almond", es: "Almendrados", en: "Almond", w: 6.6, h: 3.1 },
+    { id: "sharp", es: "Rasgados", en: "Sharp", w: 7.2, h: 2.3 },
+    { id: "round", es: "Redondos", en: "Round", w: 6, h: 3.8 },
+    { id: "narrow", es: "Estrechos", en: "Narrow", w: 6.8, h: 1.9 },
+  ];
+  const EYE_COLORS = [
+    { id: "amber", c: "#f5b942" }, { id: "brown", c: "#6b3e2e" }, { id: "grey", c: "#9aa4b8" },
+    { id: "green", c: "#3d9a6a" }, { id: "blue", c: "#3aa0d8" }, { id: "violet", c: "#8b6cf0" },
+  ];
+  const AURAS = [
+    { id: "steel", c: "#7dd3fc" }, { id: "blue", c: "#38bdf8" }, { id: "violet", c: "#a855f7" },
+    { id: "gold", c: "#fbbf24" }, { id: "white", c: "#e2e8f0" },
+  ];
+  const FACES = [
+    { id: "none", es: "Ninguno", en: "None" }, { id: "scar", es: "Cicatriz", en: "Scar" },
+    { id: "freckles", es: "Pecas", en: "Freckles" }, { id: "mark", es: "Marca", en: "Mark" },
+  ];
+  const BGS = {
+    1: ["#1b2230", "#141820", "#241c16"],
+    2: ["#12151c", "#1a1e28", "#0e1218"],
+    3: ["#101820", "#0e1a22", "#16141c"],
+    4: ["#14171e", "#1a1c22", "#10141a"],
+    5: ["#0c1424", "#101828", "#0a1020"],
+    6: ["#0c1428", "#101420", "#081018"],
+    7: ["#16081e", "#1a0a22", "#0c0614"],
+  };
+
+  function shade(hex, f) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex || "#888888");
+    if (!m) return "#888888";
+    const n = parseInt(m[1], 16);
+    const ch = (v) => Math.max(0, Math.min(255, Math.round(v)));
+    const r = ch(((n >> 16) & 255) * f), g = ch(((n >> 8) & 255) * f), b = ch((n & 255) * f);
+    return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+  }
+  function pick(list, id) { return list.find((x) => x.id === id) || list[0]; }
+  function lang() { return (state.profile && state.profile.locale === "en") ? "en" : "es"; }
+  function levelNow() {
+    try { return levelProgress(state.game.xp).level; } catch (_) { return 1; }
+  }
+  function unlockedId() {
+    const lv = levelNow();
+    let id = 1;
+    BANDS.forEach((b) => { if (lv >= b.min) id = b.id; });
+    return id;
+  }
+  function band(id) { return BANDS.find((b) => b.id === id) || BANDS[0]; }
+  function defaults(stage) {
+    return {
+      skin: "warm", hair: "messy", hairColor: "raven",
+      eyes: "sharp", eyeColor: "amber", face: "none",
+      eyeScale: 1, head: 1, shoulders: 1, chest: 1, waist: 1, arms: 1, legs: 1,
+      aura: AURA_DEFAULT[stage] || "blue", bg: 0,
+    };
+  }
+  function ensure() {
+    const c = (typeof Forge !== "undefined") ? Forge.ensureCharacter() : (state.game.character = state.game.character || {});
+    if (!c.builder || typeof c.builder !== "object") c.builder = { worn: null, edits: {} };
+    if (!c.builder.edits || typeof c.builder.edits !== "object") c.builder.edits = {};
+    const open = unlockedId();
+    if (!c.builder.worn || c.builder.worn > open || c.builder.worn < 1) c.builder.worn = open;
+    return c.builder;
+  }
+  function editFor(stage) {
+    const d = defaults(stage);
+    const saved = ensure().edits[stage] || ensure().edits[String(stage)] || {};
+    const out = Object.assign(d, saved);
+    out.bg = Math.max(0, Math.min(2, Number(out.bg) || 0));
+    return out;
+  }
+  function geom(stage, edit) {
+    const b = PHYS[stage];
+    const clamp = (v, a, z) => Math.max(a, Math.min(z, Number(v) || 1));
+    return {
+      sh: b.sh * clamp(edit.shoulders, 0.92, 1.08),
+      chest: b.chest * clamp(edit.chest, 0.92, 1.08),
+      waist: b.waist * clamp(edit.waist, 0.92, 1.08),
+      hip: b.hip * clamp(edit.waist, 0.92, 1.08),
+      arm: b.arm * clamp(edit.arms, 0.92, 1.08),
+      leg: b.leg * clamp(edit.legs, 0.92, 1.08),
+      head: b.head * clamp(edit.head, 0.94, 1.06),
+      eye: clamp(edit.eyeScale, 0.85, 1.2),
+      cx: 100, headCy: 52, shoulderY: 76, hipY: 156, footY: 236,
+    };
+  }
+  function torso(g, fill, stroke, top, bot, inflate) {
+    const s = g.sh + inflate, w = g.waist + inflate * 0.5, h = g.hip * 0.48 + inflate * 0.35, cx = g.cx;
+    return `<path d="M${cx - s} ${top} C ${cx - s - 2} ${top + 18} ${cx - w} ${bot - 22} ${cx - h} ${bot} L ${cx + h} ${bot} C ${cx + w} ${bot - 22} ${cx + s + 2} ${top + 18} ${cx + s} ${top} C ${cx + s * 0.25} ${top - 7} ${cx - s * 0.25} ${top - 7} ${cx - s} ${top} Z" fill="${fill}" stroke="${stroke}" stroke-width="1.35"/>`;
+  }
+  function arm(g, side, fill, stroke, widen) {
+    const s = side, w = g.arm * (widen || 1), cx = g.cx;
+    const x0 = cx + s * (g.sh - 1);
+    const x1 = cx + s * (g.sh * 0.58);
+    const y0 = g.shoulderY + 8, y1 = g.shoulderY + 56;
+    return `<path d="M${x0 - s * w * 0.1} ${y0} C ${x0 + s * w} ${y0 + 16} ${x1 + s * w * 0.3} ${y1 - 12} ${x1} ${y1} L ${x1 - s * w * 0.8} ${y1 + 1} C ${x1 - s * w * 0.9} ${y1 - 14} ${x0 - s * w * 0.15} ${y0 + 20} ${x0 - s * w * 0.85} ${y0 + 2} Z" fill="${fill}" stroke="${stroke}" stroke-width="1.15"/>`;
+  }
+  function leg(g, side, fill, stroke, flare) {
+    const s = side, cx = g.cx, x = cx + s * (g.hip * 0.28), w = g.leg * (flare || 1);
+    return `<path d="M${x - w * 0.42} ${g.hipY - 2} L ${x - w * 0.5} ${g.footY} L ${x + w * 0.72} ${g.footY} L ${x + w * 0.38} ${g.hipY} Z" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
+  }
+  function shoe(g, side, fill, stroke) {
+    const s = side, x = g.cx + s * (g.hip * 0.28), y = g.footY;
+    return `<path d="M${x - g.leg * 0.55} ${y - 8} L ${x - g.leg * 0.7} ${y + 4} L ${x + g.leg * 0.95} ${y + 4} L ${x + g.leg * 0.55} ${y - 6} Z" fill="${fill}" stroke="${stroke}" stroke-width="1.1"/>`;
+  }
+  function hand(g, side, skin) {
+    const s = side, x = g.cx + s * (g.sh * 0.58), y = g.shoulderY + 60;
+    return `<ellipse cx="${x}" cy="${y}" rx="${Math.max(4, g.arm * 0.48)}" ry="${Math.max(5, g.arm * 0.62)}" fill="${skin}" stroke="${shade(skin, 0.72)}" stroke-width="1"/>`;
+  }
+  function underwear(g) {
+    return torso(g, "#241833", "#3a2458", g.shoulderY + 4, g.hipY - 6, -1)
+      + `<path d="M${g.cx - g.hip * 0.5} ${g.hipY - 6} L ${g.cx - g.leg * 0.9} ${g.hipY + 26} L ${g.cx - 3} ${g.hipY + 18} L ${g.cx + 3} ${g.hipY + 18} L ${g.cx + g.leg * 0.9} ${g.hipY + 26} L ${g.cx + g.hip * 0.5} ${g.hipY - 6} Z" fill="#1a1024" stroke="#3a2458" stroke-width="1"/>`;
+  }
+  function outfit(stage, g) {
+    const ink = "#12141c", seam = "#2a3148", steel = "#8b95ad", steelD = "#3d465c";
+    let back = "", legs = "", body = "", arms = "", extra = "", hands = "";
+    const skin = pick(SKINS, g.skinId).c;
+    if (stage === 1) {
+      legs = leg(g, -1, "#3c465c", "#2a3348", 1.05) + leg(g, 1, "#343e54", "#2a3348", 1.05);
+      body = torso(g, "#8b93a3", "#5c6578", g.shoulderY - 2, g.hipY + 8, 4);
+      arms = arm(g, -1, "#8b93a3", "#5c6578", 1.25) + arm(g, 1, "#7e8798", "#5c6578", 1.25);
+      back = `<path d="M${g.cx - g.head * 0.95} ${g.headCy + 4} C ${g.cx - g.head * 1.15} ${g.headCy - g.head} ${g.cx} ${g.headCy - g.head - 8} ${g.cx + g.head * 1.15} ${g.headCy - 2} C ${g.cx + g.head} ${g.headCy + 8} ${g.cx + g.sh * 0.4} ${g.shoulderY} ${g.cx} ${g.shoulderY + 2} C ${g.cx - g.sh * 0.4} ${g.shoulderY} ${g.cx - g.head} ${g.headCy + 8} ${g.cx - g.head * 0.95} ${g.headCy + 4} Z" fill="#6d7588" stroke="#4e5668" stroke-width="1.2"/>`;
+      extra = `<path d="M${g.cx - g.sh * 0.7} ${g.shoulderY + 52} q 6 3 10 0 l 1 7 q -7 3 -12 0 Z" fill="#efe6d6" stroke="#d9d0c0" stroke-width="1"/>`;
+      hands = hand(g, -1, skin) + hand(g, 1, skin);
+      extra += shoe(g, -1, "#d9dde6", "#aeb6c6") + shoe(g, 1, "#cfd4df", "#aeb6c6");
+    } else if (stage === 2) {
+      legs = leg(g, -1, "#1a1e28", seam) + leg(g, 1, "#161a22", seam);
+      body = torso(g, "#1c2030", "#3a4158", g.shoulderY + 2, g.hipY - 2, 1);
+      arms = arm(g, -1, skin, shade(skin, 0.75), 1) + arm(g, 1, skin, shade(skin, 0.75), 1);
+      hands = hand(g, -1, skin) + hand(g, 1, skin);
+      extra = shoe(g, -1, "#3a2e24", "#241c16") + shoe(g, 1, "#332820", "#241c16");
+    } else if (stage === 3) {
+      legs = leg(g, -1, "#141820", "#243044", 0.95) + leg(g, 1, "#12161e", "#243044", 0.95)
+        + `<path d="M${g.cx - g.hip * 0.42} ${g.hipY + 8} L ${g.cx - g.hip * 0.5} ${g.footY - 8}" stroke="#38bdf8" stroke-width="2" fill="none"/>`
+        + `<path d="M${g.cx + g.hip * 0.42} ${g.hipY + 8} L ${g.cx + g.hip * 0.5} ${g.footY - 8}" stroke="#38bdf8" stroke-width="2" fill="none"/>`;
+      body = torso(g, "#10141c", "#38bdf8", g.shoulderY, g.hipY + 2, 1);
+      arms = arm(g, -1, "#10141c", "#38bdf8", 1.05) + arm(g, 1, "#10141c", "#38bdf8", 1.05);
+      hands = hand(g, -1, "#1c2433") + hand(g, 1, "#1c2433");
+      extra = shoe(g, -1, "#10141c", "#38bdf8") + shoe(g, 1, "#10141c", "#38bdf8");
+    } else if (stage === 4) {
+      legs = leg(g, -1, "#1a1e28", steelD, 1.15) + leg(g, 1, "#161a22", steelD, 1.15);
+      body = torso(g, ink, steelD, g.shoulderY + 6, g.hipY - 8, 0)
+        + torso(g, "#2a3144", steel, g.shoulderY - 2, g.hipY - 28, 3);
+      arms = arm(g, -1, "#1a1e28", steelD, 1.15) + arm(g, 1, "#1a1e28", steelD, 1.15);
+      hands = hand(g, -1, "#1a1e28") + hand(g, 1, "#1a1e28");
+      const kx = g.hip * 0.28;
+      extra = `<rect x="${g.cx - kx - g.leg * 0.7}" y="${g.hipY + 28}" width="${g.leg * 1.3}" height="14" rx="3" fill="${steelD}" stroke="${steel}" stroke-width="1"/>`
+        + `<rect x="${g.cx + kx - g.leg * 0.55}" y="${g.hipY + 28}" width="${g.leg * 1.3}" height="14" rx="3" fill="${steelD}" stroke="${steel}" stroke-width="1"/>`
+        + `<path d="M${g.cx - 8} ${g.shoulderY + 10} L ${g.cx - g.sh * 0.7} ${g.hipY - 30} M${g.cx + 8} ${g.shoulderY + 10} L ${g.cx + g.sh * 0.7} ${g.hipY - 30}" stroke="${steel}" stroke-width="1.4" fill="none"/>`
+        + shoe(g, -1, "#2a241c", steelD) + shoe(g, 1, "#241e18", steelD);
+    } else if (stage === 5) {
+      legs = leg(g, -1, ink, "#1e3a5f") + leg(g, 1, "#10141c", "#1e3a5f");
+      back = coatBack(g, "#10141c", "#38bdf8", g.footY - 28);
+      body = torso(g, "#0e1420", "#38bdf8", g.shoulderY + 4, g.hipY + 6, 0);
+      arms = arm(g, -1, "#10141c", "#38bdf8", 1.2) + arm(g, 1, "#10141c", "#38bdf8", 1.2);
+      hands = hand(g, -1, "#1a2436") + hand(g, 1, "#1a2436");
+      extra = shoe(g, -1, "#0e1420", "#38bdf8") + shoe(g, 1, "#0e1420", "#38bdf8");
+    } else if (stage === 6) {
+      legs = leg(g, -1, "#1a2233", steel, 1.05) + leg(g, 1, "#161c2c", steel, 1.05);
+      back = coatBack(g, "#121826", "#7dd3fc", g.footY - 18);
+      body = torso(g, "#121826", "#7dd3fc", g.shoulderY + 2, g.hipY + 10, 1)
+        + torso(g, "#2a3548", steel, g.shoulderY + 6, g.hipY - 16, -2);
+      arms = arm(g, -1, "#243044", steel, 1.35) + arm(g, 1, "#243044", steel, 1.35);
+      hands = hand(g, -1, "#243044") + hand(g, 1, "#243044");
+      extra = pauldron(g, -1, "#3a465c", "#7dd3fc") + pauldron(g, 1, "#3a465c", "#7dd3fc")
+        + `<path d="M${g.cx - 28} ${g.footY - 6} q 10 -22 8 0 q 8 -18 4 2" fill="#38bdf8" opacity=".75"/>`
+        + `<path d="M${g.cx + 10} ${g.footY - 4} q 10 -24 8 0 q 8 -16 4 2" fill="#7dd3fc" opacity=".7"/>`
+        + shoe(g, -1, "#1a2233", "#7dd3fc") + shoe(g, 1, "#1a2233", "#7dd3fc");
+    } else {
+      legs = leg(g, -1, "#1a1024", "#7c3aed", 1.08) + leg(g, 1, "#140c1e", "#7c3aed", 1.08);
+      back = `<path d="M${g.cx - g.sh - 18} ${g.shoulderY} C ${g.cx - g.sh - 36} ${g.hipY} ${g.cx - g.sh - 10} ${g.footY + 6} ${g.cx - 8} ${g.footY + 8} L ${g.cx + 8} ${g.footY + 8} C ${g.cx + g.sh + 10} ${g.footY + 6} ${g.cx + g.sh + 36} ${g.hipY} ${g.cx + g.sh + 18} ${g.shoulderY} Z" fill="#14081c" stroke="#7c3aed" stroke-width="1.3"/>`;
+      body = torso(g, "#120816", "#a855f7", g.shoulderY - 2, g.hipY + 16, 2)
+        + torso(g, "#241433", "#c4b5fd", g.shoulderY + 8, g.hipY - 10, -4);
+      arms = arm(g, -1, "#1a1028", "#a855f7", 1.45) + arm(g, 1, "#1a1028", "#a855f7", 1.45);
+      hands = hand(g, -1, "#1a1028") + hand(g, 1, "#1a1028");
+      extra = pauldron(g, -1, "#2a1840", "#c4b5fd") + pauldron(g, 1, "#2a1840", "#c4b5fd")
+        + `<path d="M${g.cx - 14} ${g.shoulderY + 10} L ${g.cx - 18} ${g.headCy + g.head * 0.92} L ${g.cx} ${g.shoulderY + 16} L ${g.cx + 18} ${g.headCy + g.head * 0.92} L ${g.cx + 14} ${g.shoulderY + 10} Z" fill="#1a1028" stroke="#a855f7" stroke-width="1.2"/>`
+        + shoe(g, -1, "#120816", "#a855f7") + shoe(g, 1, "#120816", "#a855f7");
+    }
+    return { back, legs, body, arms, extra, hands };
+  }
+  function coatBack(g, fill, stroke, hem) {
+    const s = g.sh + 10;
+    return `<path d="M${g.cx - s} ${g.shoulderY - 2} C ${g.cx - s - 12} ${g.hipY} ${g.cx - s - 4} ${hem - 10} ${g.cx - g.hip * 0.2} ${hem} L ${g.cx} ${hem + 10} L ${g.cx + g.hip * 0.2} ${hem} C ${g.cx + s + 4} ${hem - 10} ${g.cx + s + 12} ${g.hipY} ${g.cx + s} ${g.shoulderY - 2} Z" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>`;
+  }
+  function pauldron(g, side, fill, stroke) {
+    const s = side, x = g.cx + s * (g.sh - 2), y = g.shoulderY + 2;
+    return `<ellipse cx="${x}" cy="${y}" rx="${g.arm * 1.15}" ry="${g.arm * 0.72}" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>`;
+  }
+  function hair(g, style, color) {
+    const hi = shade(color, 1.28), cx = g.cx, y = g.headCy, rx = g.head * 0.9, ry = g.head;
+    const cap = `<path d="M${cx - rx} ${y + 2} C ${cx - rx - 2} ${y - ry - 4} ${cx + rx + 2} ${y - ry - 4} ${cx + rx} ${y + 2} C ${cx + rx * 0.45} ${y - ry * 0.15} ${cx - rx * 0.45} ${y - ry * 0.15} ${cx - rx} ${y + 2} Z" fill="${color}"/>`;
+    if (style === "crop") return cap + `<path d="M${cx - rx * 0.2} ${y - ry + 2} l 3 -7 l 4 6 l 4 -8 l 4 7 l 3 -5" fill="${hi}"/>`;
+    if (style === "spike") return `<path d="M${cx - rx} ${y} L ${cx - rx * 0.7} ${y - ry - 10} L ${cx - rx * 0.3} ${y - ry + 2} L ${cx} ${y - ry - 14} L ${cx + rx * 0.35} ${y - ry + 1} L ${cx + rx * 0.75} ${y - ry - 9} L ${cx + rx} ${y} Z" fill="${color}"/>`;
+    if (style === "flow") return cap + `<path d="M${cx - rx} ${y} C ${cx - rx - 6} ${y + 28} ${cx - rx + 2} ${y + 46} ${cx - rx * 0.4} ${y + 40}" stroke="${color}" stroke-width="7" fill="none" stroke-linecap="round"/>` + `<path d="M${cx + rx} ${y} C ${cx + rx + 6} ${y + 28} ${cx + rx - 2} ${y + 46} ${cx + rx * 0.4} ${y + 40}" stroke="${shade(color, 0.8)}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+    if (style === "long") return cap + `<path d="M${cx - rx + 1} ${y + 2} C ${cx - rx - 4} ${y + 36} ${cx - rx + 6} ${y + 70} ${cx - 8} ${y + 78}" stroke="${color}" stroke-width="8" fill="none" stroke-linecap="round"/>` + `<path d="M${cx + rx - 1} ${y + 2} C ${cx + rx + 4} ${y + 36} ${cx + rx - 6} ${y + 70} ${cx + 8} ${y + 78}" stroke="${shade(color, 0.82)}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+    if (style === "tied") return cap + `<circle cx="${cx}" cy="${y - ry - 1}" r="4.5" fill="${color}"/>` + `<path d="M${cx} ${y - ry + 2} C ${cx + 6} ${y + 10} ${cx + 2} ${y + 36} ${cx + 8} ${y + 52}" stroke="${color}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    return cap + `<path d="M${cx - rx * 0.8} ${y - ry * 0.2} l -4 -8 l 6 2" fill="${hi}"/>` + `<path d="M${cx + rx * 0.55} ${y - ry * 0.35} l 5 -9 l 2 7" fill="${hi}"/>` + `<path d="M${cx - rx} ${y + 4} q -6 10 -2 16" stroke="${shade(color, 0.8)}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  }
+  function face(g, edit, skin) {
+    const e = pick(EYES, edit.eyes);
+    const iris = pick(EYE_COLORS, edit.eyeColor).c;
+    const w = e.w * g.eye, h = e.h * g.eye;
+    const y = g.headCy + 1;
+    const eye = (x) => `<g>
+      <path d="M${x - w / 2} ${y} q ${w / 2} ${-h} ${w} 0 q ${-w / 2} ${h * 0.85} ${-w} 0 Z" fill="#0c1018"/>
+      <ellipse cx="${x}" cy="${y}" rx="${h * 0.55}" ry="${h * 0.5}" fill="${iris}"/>
+      <circle cx="${x}" cy="${y}" r="${h * 0.24}" fill="#0b0e14"/>
+      <circle cx="${x + h * 0.16}" cy="${y - h * 0.16}" r="${h * 0.12}" fill="#fff"/>
+    </g>`;
+    let detail = "";
+    if (edit.face === "scar") detail = `<path d="M${g.cx + g.head * 0.35} ${g.headCy - 2} l 4 10" stroke="${shade(skin, 0.55)}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+    else if (edit.face === "freckles") detail = `<g fill="${shade(skin, 0.62)}"><circle cx="${g.cx - 6}" cy="${y + 6}" r=".7"/><circle cx="${g.cx - 3.5}" cy="${y + 7.2}" r=".6"/><circle cx="${g.cx + 4}" cy="${y + 6.6}" r=".6"/><circle cx="${g.cx + 7}" cy="${y + 5.6}" r=".7"/></g>`;
+    else if (edit.face === "mark") detail = `<path d="M${g.cx} ${g.headCy - g.head * 0.55} l 3 5 l -3 5 l -3 -5 Z" fill="${iris}" opacity=".9"/>`;
+    const mouth = `<path d="M${g.cx - 4} ${g.headCy + g.head * 0.42} q 4 2.2 8 0" fill="none" stroke="${shade(skin, 0.55)}" stroke-width="1.2" stroke-linecap="round"/>`;
+    return eye(g.cx - 7.2) + eye(g.cx + 7.2) + mouth + detail;
+  }
+  function aura(stage, g, color) {
+    const i = AURA_I[stage] || 0;
+    if (i <= 0) return "";
+    const bolts = stage >= 7 ? `<g stroke="${color}" fill="none" stroke-width="1.7" opacity=".9">
+      <path d="M28 46 l 10 16 -7 3 12 20"/><path d="M172 40 l -9 14 7 3 -11 18"/>
+      <path d="M22 130 l 12 14 -8 2 10 16"/><path d="M178 118 l -11 12 8 2 -12 16"/></g>` : "";
+    const ring = stage >= 5 ? `<ellipse cx="100" cy="150" rx="${58 + i * 16}" ry="${78 + i * 18}" fill="none" stroke="${color}" stroke-width="${1 + i}" opacity="${0.35 + i * 0.25}"/>` : "";
+    return `<ellipse cx="100" cy="150" rx="${50 + i * 20}" ry="${70 + i * 24}" fill="${color}" opacity="${0.08 + i * 0.12}"/>${ring}${bolts}`;
+  }
+  function background(stage, edit, auraColor) {
+    const colors = BGS[stage] || BGS[1];
+    const base = colors[edit.bg] || colors[0];
+    const glow = AURA_I[stage] > 0 ? auraColor : "#94a3b8";
+    const id = "sbbg" + Math.random().toString(36).slice(2, 9);
+    return `<rect width="200" height="280" fill="${base}"/>
+      <radialGradient id="${id}" cx="50%" cy="32%" r="65%">
+        <stop offset="0%" stop-color="${glow}" stop-opacity="${0.18 + AURA_I[stage] * 0.35}"/>
+        <stop offset="70%" stop-color="${base}" stop-opacity="0"/>
+      </radialGradient>
+      <rect width="200" height="280" fill="url(#${id})"/>
+      <ellipse cx="100" cy="250" rx="62" ry="10" fill="#000" opacity=".35"/>`;
+  }
+  function renderFigure(stage, edit, size, bust) {
+    const skin = pick(SKINS, edit.skin).c;
+    const hairC = pick(HAIR_COLORS, edit.hairColor).c;
+    const auraC = pick(AURAS, edit.aura).c;
+    const clamp = (v, a, z) => Math.max(a, Math.min(z, Number(v) || 1));
+    const stageSc = [0.9, 0.98, 1.05, 1.12, 1.18, 1.26, 1.34][stage - 1] || 1;
+    const sc = stageSc * clamp(edit.shoulders, 0.94, 1.06);
+    const g = {
+      cx: 100, headCy: 58, head: 20 * clamp(edit.head, 0.94, 1.06),
+      eye: clamp(edit.eyeScale, 0.85, 1.2) * 1.25,
+      shoulderY: 88, hipY: 162, footY: 236,
+      sh: 34 * clamp(edit.chest, 0.92, 1.08),
+      arm: 11 * clamp(edit.arms, 0.92, 1.08),
+      leg: 12 * clamp(edit.legs, 0.92, 1.08),
+      hip: 26 * clamp(edit.waist, 0.92, 1.08),
+      waist: 22 * clamp(edit.waist, 0.92, 1.08),
+      skinId: edit.skin,
+    };
+    const ink = "#141820", line = "#2c3448";
+    const jeans = "#3d4a63", boot = "#2a241c";
+    const legL = `M86 ${g.hipY} L78 ${g.footY - 8} L98 ${g.footY - 8} L96 ${g.hipY} Z`;
+    const legR = `M104 ${g.hipY} L102 ${g.footY - 8} L122 ${g.footY - 8} L114 ${g.hipY} Z`;
+    const torso = `M68 92 C64 110 74 140 80 ${g.hipY} L120 ${g.hipY} C126 140 136 110 132 92 C120 84 80 84 68 92 Z`;
+    const armL = `M66 96 C52 108 46 132 50 150 L62 152 C64 132 70 112 78 100 Z`;
+    const armR = `M134 96 C148 108 154 132 150 150 L138 152 C136 132 130 112 122 100 Z`;
+    const shoe = (x, fill, stroke) => `<path d="M${x} ${g.footY - 10} L${x - 8} ${g.footY} L${x + 16} ${g.footY} L${x + 10} ${g.footY - 12} Z" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
+    let back = "", legs = "", body = "", arms = "", over = "";
+    if (stage === 1) {
+      back = `<path d="M78 62 C70 36 100 28 122 40 C130 52 128 70 120 78 L100 84 L80 76 Z" fill="#7d8799" stroke="#5c6678" stroke-width="1.3"/>`;
+      legs = `<path d="${legL}" fill="${jeans}" stroke="#2c384c" stroke-width="1.2"/><path d="${legR}" fill="#364256" stroke="#2c384c" stroke-width="1.2"/>`;
+      body = `<path d="${torso}" fill="#8b93a3" stroke="#5c6578" stroke-width="1.3"/>`;
+      arms = `<path d="${armL}" fill="#8b93a3" stroke="#5c6578" stroke-width="1.2"/><path d="${armR}" fill="#7e8798" stroke="#5c6578" stroke-width="1.2"/>`;
+      over = `<path d="M88 118 h24 v16 h-24 Z" fill="#7a8496" stroke="#5c6578" stroke-width="1"/>`
+        + `<path d="M48 146 q8 4 14 0 l1 8 q-10 4 -16 0 Z" fill="#efe6d6" stroke="#d5ccbc" stroke-width="1"/>`
+        + shoe(78, "#f4f6fb", "#c5ccd8") + shoe(108, "#e7ebf3", "#c5ccd8");
+    } else if (stage === 2) {
+      legs = `<path d="${legL}" fill="${ink}" stroke="${line}" stroke-width="1.2"/><path d="${legR}" fill="#10141c" stroke="${line}" stroke-width="1.2"/>`;
+      body = `<path d="${torso}" fill="#1c2230" stroke="#3a4258" stroke-width="1.3"/>`;
+      arms = `<path d="${armL}" fill="${skin}" stroke="${shade(skin, 0.75)}" stroke-width="1.2"/><path d="${armR}" fill="${skin}" stroke="${shade(skin, 0.75)}" stroke-width="1.2"/>`;
+      over = shoe(78, boot, "#1a140e") + shoe(108, "#241c16", "#1a140e");
+    } else if (stage === 3) {
+      legs = `<path d="${legL}" fill="${ink}" stroke="#16324a" stroke-width="1.2"/><path d="${legR}" fill="#10141c" stroke="#16324a" stroke-width="1.2"/>`
+        + `<path d="M84 ${g.hipY + 6} L80 ${g.footY - 16}" stroke="#38bdf8" stroke-width="2.4" fill="none"/>`
+        + `<path d="M116 ${g.hipY + 6} L120 ${g.footY - 16}" stroke="#38bdf8" stroke-width="2.4" fill="none"/>`;
+      body = `<path d="${torso}" fill="#10141c" stroke="#38bdf8" stroke-width="1.5"/>`;
+      arms = `<path d="${armL}" fill="#10141c" stroke="#38bdf8" stroke-width="1.3"/><path d="${armR}" fill="#10141c" stroke="#38bdf8" stroke-width="1.3"/>`;
+      over = shoe(78, "#10141c", "#38bdf8") + shoe(108, "#10141c", "#38bdf8");
+    } else if (stage === 4) {
+      legs = `<path d="${legL}" fill="#1a1e28" stroke="#3d465c" stroke-width="1.3"/><path d="${legR}" fill="#161a22" stroke="#3d465c" stroke-width="1.3"/>`;
+      body = `<path d="${torso}" fill="${ink}" stroke="#3d465c" stroke-width="1.2"/>`
+        + `<path d="M72 96 h56 l-6 46 h-44 Z" fill="#2c3548" stroke="#8b95ad" stroke-width="1.3"/>`;
+      arms = `<path d="${armL}" fill="#1a1e28" stroke="#3d465c" stroke-width="1.3"/><path d="${armR}" fill="#1a1e28" stroke="#3d465c" stroke-width="1.3"/>`;
+      over = `<path d="M74 188 h22 v12 h-22 Z" fill="#3d465c" stroke="#8b95ad" stroke-width="1"/>`
+        + `<path d="M104 188 h22 v12 h-22 Z" fill="#3d465c" stroke="#8b95ad" stroke-width="1"/>`
+        + `<path d="M92 100 L74 150 M108 100 L126 150" stroke="#8b95ad" stroke-width="1.5" fill="none"/>`
+        + shoe(78, boot, "#8b95ad") + shoe(108, boot, "#8b95ad");
+    } else if (stage === 5) {
+      back = `<path d="M58 96 C40 140 48 210 78 228 L100 236 L122 228 C152 210 160 140 142 96 Z" fill="#0e1624" stroke="#38bdf8" stroke-width="1.4"/>`;
+      legs = `<path d="${legL}" fill="${ink}" stroke="#1e3a5f" stroke-width="1.2"/><path d="${legR}" fill="#10141c" stroke="#1e3a5f" stroke-width="1.2"/>`;
+      body = `<path d="${torso}" fill="#101828" stroke="#38bdf8" stroke-width="1.4"/>`;
+      arms = `<path d="${armL}" fill="#101828" stroke="#38bdf8" stroke-width="1.3"/><path d="${armR}" fill="#101828" stroke="#38bdf8" stroke-width="1.3"/>`;
+      over = shoe(78, "#0e1624", "#38bdf8") + shoe(108, "#0e1624", "#38bdf8");
+    } else if (stage === 6) {
+      back = `<path d="M54 96 C34 150 44 214 76 232 L100 240 L124 232 C156 214 166 150 146 96 Z" fill="#121826" stroke="#7dd3fc" stroke-width="1.5"/>`;
+      legs = `<path d="${legL}" fill="#1a2233" stroke="#8b95ad" stroke-width="1.3"/><path d="${legR}" fill="#161c2c" stroke="#8b95ad" stroke-width="1.3"/>`;
+      body = `<path d="${torso}" fill="#121826" stroke="#7dd3fc" stroke-width="1.4"/>`
+        + `<path d="M78 100 h44 l-4 40 h-36 Z" fill="#2a3548" stroke="#c5d0e0" stroke-width="1.3"/>`;
+      arms = `<path d="${armL}" fill="#243044" stroke="#8b95ad" stroke-width="1.4"/><path d="${armR}" fill="#243044" stroke="#8b95ad" stroke-width="1.4"/>`;
+      over = `<ellipse cx="64" cy="98" rx="14" ry="9" fill="#3a465c" stroke="#7dd3fc" stroke-width="1.3"/>`
+        + `<ellipse cx="136" cy="98" rx="14" ry="9" fill="#3a465c" stroke="#7dd3fc" stroke-width="1.3"/>`
+        + `<path d="M70 228 q12 -26 10 2 q8 -18 4 4" fill="#38bdf8" opacity=".8"/>`
+        + `<path d="M112 226 q12 -28 10 2 q8 -16 4 4" fill="#7dd3fc" opacity=".75"/>`
+        + shoe(78, "#1a2233", "#7dd3fc") + shoe(108, "#1a2233", "#7dd3fc");
+    } else {
+      back = `<path d="M48 100 C28 160 36 230 70 248 L100 256 L130 248 C164 230 172 160 152 100 Z" fill="#14081c" stroke="#7c3aed" stroke-width="1.5"/>`;
+      legs = `<path d="${legL}" fill="#1a1024" stroke="#a855f7" stroke-width="1.3"/><path d="${legR}" fill="#140c1e" stroke="#a855f7" stroke-width="1.3"/>`;
+      body = `<path d="${torso}" fill="#120816" stroke="#a855f7" stroke-width="1.6"/>`
+        + `<path d="M76 98 h48 l-6 46 h-36 Z" fill="#241433" stroke="#c4b5fd" stroke-width="1.3"/>`;
+      arms = `<path d="${armL}" fill="#1a1028" stroke="#a855f7" stroke-width="1.5"/><path d="${armR}" fill="#1a1028" stroke="#a855f7" stroke-width="1.5"/>`;
+      over = `<ellipse cx="60" cy="96" rx="16" ry="10" fill="#2a1840" stroke="#c4b5fd" stroke-width="1.4"/>`
+        + `<ellipse cx="140" cy="96" rx="16" ry="10" fill="#2a1840" stroke="#c4b5fd" stroke-width="1.4"/>`
+        + `<path d="M86 92 L78 70 L100 86 L122 70 L114 92 Z" fill="#1a1028" stroke="#a855f7" stroke-width="1.3"/>`
+        + shoe(78, "#120816", "#a855f7") + shoe(108, "#120816", "#a855f7");
+    }
+    const neck = `<path d="M92 74 L108 74 L106 90 L94 90 Z" fill="${shade(skin, 0.9)}"/>`;
+    const head = `<ellipse cx="100" cy="${g.headCy}" rx="${g.head * 0.82}" ry="${g.head}" fill="${skin}" stroke="${shade(skin, 0.75)}" stroke-width="1.4"/>`;
+    const base = `<path d="M84 96 C80 112 86 140 90 156 L110 156 C114 140 120 112 116 96 Z" fill="#241833" stroke="#3a2458" stroke-width="1"/>`
+      + `<path d="M88 152 L80 176 L98 170 L102 170 L120 176 L112 152 Z" fill="#1a1024" stroke="#3a2458" stroke-width="1"/>`;
+    const svg = `<svg viewBox="${bust ? "36 18 128 150" : "0 0 200 280"}" width="${size}" height="${bust ? size : Math.round(size * 1.4)}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${band(stage)[lang()]}">
+      ${background(stage, edit, auraC)}
+      <g transform="translate(100,148) scale(${sc}) translate(-100,-148)">
+        ${aura(stage, g, auraC)}
+        ${back}
+        ${base}
+        ${legs}
+        ${body}
+        ${arms}
+        ${neck}
+        ${head}
+        ${hair(g, edit.hair, hairC)}
+        ${face(g, edit, skin)}
+        ${over}
+      </g>
+    </svg>`;
+    return `<div class="sb-char">${svg}</div>`;
+  }
+
+  function renderWorn(size) {
+    const data = ensure();
+    return renderFigure(data.worn, editFor(data.worn), size || 80, (size || 80) < 120);
+  }
+  return {
+    BANDS, SKINS, HAIRS, HAIR_COLORS, EYES, EYE_COLORS, AURAS, FACES, AURA_I,
+    ensure, editFor, unlockedId, band, renderFigure, renderWorn, lang, pick,
+  };
+})();
+
+const StageBuilderUI = (function () {
+  let preview = 1;
+  let wired = false;
+  function tpack() {
+    const en = StageAvatar.lang() === "en";
+    return en ? {
+      levels: "Levels",
+      wear: "Wear this stage",
+      wearing: "Wearing this stage",
+      locked: "Opens at level {n}. You can look. You cannot wear it or edit it yet.",
+      open: "Clothes stay with this stage. You can change colors, the face, the eyes, and the size of each part, inside this stage’s limits.",
+      reset: "Reset this stage",
+      skin: "Skin", hair: "Hair", hairColor: "Hair color", eyes: "Eyes", eyeColor: "Eye color",
+      eyeScale: "Eye size", face: "Face", head: "Head", shoulders: "Shoulders", chest: "Chest",
+      waist: "Waist", arms: "Arms", legs: "Legs", aura: "Aura", bg: "Background",
+      auraQuiet: "This stage has no aura.",
+      bgNames: ["One", "Two", "Three"],
+    } : {
+      levels: "Niveles",
+      wear: "Llevar esta etapa",
+      wearing: "Llevas esta etapa",
+      locked: "Se abre en el nivel {n}. Puedes mirarla. Todavía no puedes llevarla ni editarla.",
+      open: "La ropa es de esta etapa. Puedes cambiar colores, el rostro, los ojos y el tamaño de cada parte, dentro del límite de la etapa.",
+      reset: "Restablecer esta etapa",
+      skin: "Piel", hair: "Cabello", hairColor: "Color de pelo", eyes: "Ojos", eyeColor: "Color de ojos",
+      eyeScale: "Tamaño de ojos", face: "Rostro", head: "Cabeza", shoulders: "Hombros", chest: "Pecho",
+      waist: "Cintura", arms: "Brazos", legs: "Piernas", aura: "Aura", bg: "Fondo",
+      auraQuiet: "Esta etapa no tiene aura.",
+      bgNames: ["Uno", "Dos", "Tres"],
+    };
+  }
+  function paintCharacters() {
+    if (typeof CharacterRenderer === "undefined") return;
+    CharacterRenderer.repaintAll();
+    CharacterRenderer.paintBig();
+  }
+  function setKey(stage, key, value, rebuild) {
+    if (stage > StageAvatar.unlockedId()) return;
+    const b = StageAvatar.ensure();
+    const next = Object.assign({}, StageAvatar.editFor(stage), { [key]: value });
+    b.edits[stage] = next;
+    saveState();
+    if (rebuild === false) {
+      const host = document.getElementById("sb-preview");
+      if (host) host.innerHTML = StageAvatar.renderFigure(stage, next, 240, false);
+    } else render();
+    if (b.worn === stage) paintCharacters();
+  }
+  function wear(stage) {
+    if (stage > StageAvatar.unlockedId()) return;
+    StageAvatar.ensure().worn = stage;
+    saveState();
+    render();
+    paintCharacters();
+  }
+  function resetStage(stage) {
+    if (stage > StageAvatar.unlockedId()) return;
+    const b = StageAvatar.ensure();
+    delete b.edits[stage];
+    delete b.edits[String(stage)];
+    saveState();
+    render();
+    if (b.worn === stage) paintCharacters();
+  }
+  function chips(open, worn, copy) {
+    const host = document.getElementById("sb-chips");
+    if (!host) return;
+    host.innerHTML = "";
+    StageAvatar.BANDS.forEach((b) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sb-chip" + (preview === b.id ? " on" : "") + (worn === b.id ? " worn" : "") + (b.id > open ? " locked" : "");
+      btn.textContent = String(b.id);
+      btn.title = b[StageAvatar.lang()];
+      btn.onclick = () => { preview = b.id; render(); };
+      host.appendChild(btn);
+    });
+  }
+  function opt(label, on, fn) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "sb-opt" + (on ? " on" : "");
+    b.textContent = label;
+    b.onclick = fn;
+    return b;
+  }
+  function row(label, node) {
+    const el = document.createElement("div");
+    el.className = "sb-row";
+    el.innerHTML = `<span>${label}</span>`;
+    const slot = document.createElement("div");
+    slot.className = "sb-opts";
+    slot.appendChild(node);
+    el.appendChild(slot);
+    return el;
+  }
+  function editor(stage, edit, locked, copy) {
+    const host = document.getElementById("sb-editor");
+    if (!host) return;
+    host.classList.toggle("is-locked", locked);
+    host.innerHTML = "";
+    const L = StageAvatar.lang();
+    const addOpts = (label, list, key, name) => {
+      const wrap = document.createElement("div");
+      wrap.className = "sb-opts";
+      list.forEach((it) => {
+        wrap.appendChild(opt(name ? it[name] || it[L] : it[L], edit[key] === it.id, () => setKey(stage, key, it.id)));
+      });
+      host.appendChild(row(label, wrap));
+    };
+    const addSwatch = (label, list, key) => {
+      const wrap = document.createElement("div");
+      wrap.className = "sb-opts";
+      list.forEach((it) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "sb-swatch" + (edit[key] === it.id ? " on" : "");
+        b.style.background = it.c;
+        b.onclick = () => setKey(stage, key, it.id);
+        wrap.appendChild(b);
+      });
+      host.appendChild(row(label, wrap));
+    };
+    const addRange = (label, key, min, max) => {
+      const input = document.createElement("input");
+      input.type = "range";
+      input.min = String(min);
+      input.max = String(max);
+      input.value = String(Math.round((Number(edit[key]) || 1) * 100));
+      input.oninput = () => setKey(stage, key, Number(input.value) / 100, false);
+      host.appendChild(row(label, input));
+    };
+    addSwatch(copy.skin, StageAvatar.SKINS, "skin");
+    addOpts(copy.hair, StageAvatar.HAIRS, "hair");
+    addSwatch(copy.hairColor, StageAvatar.HAIR_COLORS, "hairColor");
+    addOpts(copy.eyes, StageAvatar.EYES, "eyes");
+    addSwatch(copy.eyeColor, StageAvatar.EYE_COLORS, "eyeColor");
+    addRange(copy.eyeScale, "eyeScale", 85, 120);
+    addOpts(copy.face, StageAvatar.FACES, "face");
+    addRange(copy.head, "head", 94, 106);
+    addRange(copy.shoulders, "shoulders", 92, 108);
+    addRange(copy.chest, "chest", 92, 108);
+    addRange(copy.waist, "waist", 92, 108);
+    addRange(copy.arms, "arms", 92, 108);
+    addRange(copy.legs, "legs", 92, 108);
+    if ((StageAvatar.AURA_I[stage] || 0) > 0) addSwatch(copy.aura, StageAvatar.AURAS, "aura");
+    else {
+      const note = document.createElement("div");
+      note.className = "sb-row";
+      note.innerHTML = `<span>${copy.aura}</span><div class="sb-opts"><span style="font-size:.72rem;color:var(--text-mute)">${copy.auraQuiet}</span></div>`;
+      host.appendChild(note);
+    }
+    const bgs = document.createElement("div");
+    bgs.className = "sb-opts";
+    copy.bgNames.forEach((name, i) => {
+      bgs.appendChild(opt(name, edit.bg === i, () => setKey(stage, "bg", i)));
+    });
+    host.appendChild(row(copy.bg, bgs));
+  }
+  function render() {
+    const host = document.getElementById("sb-preview");
+    if (!host) return;
+    const data = StageAvatar.ensure();
+    const open = StageAvatar.unlockedId();
+    if (!preview || preview < 1 || preview > 7) preview = data.worn;
+    const stage = preview;
+    const edit = StageAvatar.editFor(stage);
+    const b = StageAvatar.band(stage);
+    const copy = tpack();
+    const locked = stage > open;
+    host.innerHTML = StageAvatar.renderFigure(stage, edit, 240, false);
+    const name = document.getElementById("sb-name");
+    const levels = document.getElementById("sb-levels");
+    if (name) name.textContent = b[StageAvatar.lang()];
+    if (levels) levels.textContent = copy.levels + " " + b.min + "–" + b.max;
+    const note = document.getElementById("sb-note");
+    if (note) note.textContent = locked ? copy.locked.replace("{n}", b.min) : copy.open;
+    chips(open, data.worn, copy);
+    editor(stage, edit, locked, copy);
+    const wearBtn = document.getElementById("sb-wear");
+    const resetBtn = document.getElementById("sb-reset");
+    if (wearBtn) {
+      wearBtn.disabled = locked || data.worn === stage;
+      wearBtn.textContent = data.worn === stage ? copy.wearing : copy.wear;
+    }
+    if (resetBtn) {
+      resetBtn.disabled = locked;
+      resetBtn.textContent = copy.reset;
+    }
+  }
+  function init() {
+    if (wired) return;
+    wired = true;
+    const wearBtn = document.getElementById("sb-wear");
+    const resetBtn = document.getElementById("sb-reset");
+    if (wearBtn) wearBtn.onclick = () => wear(preview);
+    if (resetBtn) resetBtn.onclick = () => resetStage(preview);
+    preview = StageAvatar.ensure().worn;
+  }
+  return { init, render };
+})();
+
 const ForgeUI = (function () {
   const L = () => state.profile.locale === "en" ? "en" : "es";
   const CAT_GROUPS = [
@@ -14987,7 +15856,7 @@ const ForgeUI = (function () {
   /* ---------- Render maestro (según pestaña) ---------- */
   function render(view) {
     const v = view || (typeof progressActiveView !== "undefined" ? progressActiveView : "char");
-    if (v === "forge") { renderTabs(); renderPane(); paintPreview(); renderPresets(); }
+    if (v === "forge") { if (typeof StageBuilderUI !== "undefined") StageBuilderUI.render(); }
     else if (v === "inventory") { renderInvTabs(); renderInvGrid(); }
     else if (v === "evolution") { renderEvolution(); }
   }
@@ -15033,6 +15902,7 @@ const ForgeUI = (function () {
 
 /* ---- Wiring del Forge con la navegación existente ---- */
 (function wireForge() {
+  if (typeof StageBuilderUI !== "undefined") StageBuilderUI.init();
   if (typeof ForgeUI !== "undefined") ForgeUI.init();
   // Ampliar setProgressView (v9 lo sobrescribió; aquí lo envolvemos de nuevo)
   if (typeof setProgressView === "function") {
