@@ -1,0 +1,7 @@
+.tools/
+.cursor/
+imagenes de referencia/
+*.zip
+.DS_Store
+Thumbs.db
+mani.md
